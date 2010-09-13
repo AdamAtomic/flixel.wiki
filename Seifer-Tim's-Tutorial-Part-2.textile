@@ -171,7 +171,7 @@ bc.             if(dead)
                 return;
             }
 
-p. **FlxObject** has a "_dead_" variable which is _true_ when the sprite's _health_ is brought to 0. All this check is saying is:
+p. **FlxSprite** has a "_dead_" variable (inherited from FlxObject) which is _true_ when the sprite's _health_ is brought to 0. All this check is saying is:
 If this _sprite_ (the player) is marked as "_dead_", check to see if it's finished _animating_. If it is done _animating_, set this _sprite's 'exists' property_ to _false_, which will _remove_ it from the game. If the _sprite_ is _still animating_, simply call the _FlxSprite update function_, and in either case, _exit this function_ without going through the rest of the code.
 
 p. 13:.Next, we know that if the _player_ got past the first _if statement_ that the _player_ is still alive. When the _player_ gets hurt by an _enemy_, we want a few things to happen: we want him to _lose a health point_, and then we want him to be _invincible for a few seconds_ so that the _player_ can get their bearing.
