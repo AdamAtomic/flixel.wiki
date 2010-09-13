@@ -78,6 +78,7 @@ _NOTE: Hosted on the forums._
 "Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459 _(pre version 1.36)_
 "AS3 sfxr":http://flixel.org/forums/index.php?topic=362
 "Making slopes":http://flixel.org/forums/index.php?topic=65
+"Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
 
 h1(#games). *GAMES ON GITHUB*
 
