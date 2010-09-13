@@ -2,6 +2,9 @@ h1. *Flixel Basic Platformer Game Tutorial*
 
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
+bq. **+Sorry:+  _I kinda messed up this guide a little bit, because i was porting it to version 2.x.
+I hope you don't mind, if i keep updating it, because i don't think a lot of people will keep their old flixel sources. However, this tutorial is for newcomers. So they'll be using the newest source anyway. -getjack_**
+
 bq. **+Please Note:+  _This tutorial was recently updated for flixel 1.4x (at the time of this writing: 1.47).  Please visit "this":http://flixel.org/forums/index.php?topic=684.0 thread for help or to report errors. -Rybar_**
 
 h2(#contents). Contents: 
