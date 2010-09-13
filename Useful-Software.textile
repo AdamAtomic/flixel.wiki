@@ -60,3 +60,7 @@ Very useful 8 bit sound effect generator. An "online version":http://www.superfl
 
 "Milky Tracker":http://www.milkytracker.net/ (_all platforms -- free_)
 Fast Tracker based, Protracker compatible 8 bit music tracker.
+
+h2(#general). General
+"Mac-How.net":http://www.mac-how.net/ (_Mac OS -- free_)
+A compliation of user created how-to's for Mac users.
