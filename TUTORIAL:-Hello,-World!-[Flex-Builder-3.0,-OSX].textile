@@ -193,7 +193,7 @@ h1. *APPENDIX A: The Flixel Logo*
 
 Don't want to show the flixel logo?  Just want to change its color?  No problem.  Just extend the FlxGame constructor like so:
 
-<pre>super(320,240,PlayState,2,0xff000000,false0xffffffff);</pre>
+<pre>super(320,240,PlayState,2,0xff000000,false,0xffffffff);</pre>
 
 Note the three new variables - these are the background color, whether or not to show the logo at all, and the logo color.  The format of the colors looks pretty crazy, but it's not too bad - it's a hex (think web colors) representation of 32-bit color values, that is, Red, Green, Blue, and Alpha.  However, the order is a little unpredictable - it's actually *0xAARRGGBB*, _not_ 0xRRGGBBAA like you might expect.
 
