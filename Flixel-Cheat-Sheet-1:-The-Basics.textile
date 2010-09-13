@@ -60,7 +60,7 @@ Again, bros, Flixel is not magical!  Thankfully, this is really easy to do too, 
 
 <pre>var tilemap:FlxTilemap = new FlxTilemap();
 tilemap.follow(); //the easy way
-FlxG.follow(0,0,tilemap.width,tilemap.height); //the hard way</pre>
+FlxG.followBounds(0,0,tilemap.width,tilemap.height); //the hard way</pre>
 
 h1. *How do I make my player collide with my tilemap?*
 
