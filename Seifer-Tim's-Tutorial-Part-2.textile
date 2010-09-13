@@ -319,12 +319,12 @@ p. Your code should look like this:
             if (FlxG.keys.LEFT)
 			{
 				facing = LEFT;
-				acceleration.x -= _move_speed * FlxG.elapsed;
+				velocity.x -= _move_speed * FlxG.elapsed;
 			}
 			else if (FlxG.keys.RIGHT)
 			{
 				facing = RIGHT;
-				acceleration.x += _move_speed * FlxG.elapsed;
+				velocity.x += _move_speed * FlxG.elapsed;
 			}
 			//jumping
 			if (FlxG.keys.justPressed("X") && velocity.y == 0)
@@ -1131,12 +1131,12 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
                         if (FlxG.keys.LEFT)
 			{
 				facing = LEFT;
-				acceleration.x -= _move_speed * FlxG.elapsed;
+				velocity.x -= _move_speed * FlxG.elapsed;
 			}
 			else if (FlxG.keys.RIGHT)
 			{
 				facing = RIGHT;
-				acceleration.x += _move_speed * FlxG.elapsed;
+				velocity.x += _move_speed * FlxG.elapsed;
 			}
 			//jumping
 			if (FlxG.keys.justPressed("X") && velocity.y == 0)
