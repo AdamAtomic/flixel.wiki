@@ -1,6 +1,6 @@
 h1. *Flixel Basic Game Tutorial*
 
-bq. **+Please Note:+  _This tutorial is being updated for flixel 1.4x (at the time of this writing: 1.47).  Currently the code in all sections should work with flixel 1.47, but some of the explanations may still need updated. Feel free to pitch in! -Rybar_**
+bq. **+Please Note:+  _This tutorial was recently updated for flixel 1.4x (at the time of this writing: 1.47).  Please visit this "this":http://flixel.org/forums/index.php?topic=684.0 thread for help or to report errors. -Rybar_**
 
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
