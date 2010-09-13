@@ -73,6 +73,7 @@ h1(#tips). *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
+"MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/mochiservices
 "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
 "Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
 "flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
