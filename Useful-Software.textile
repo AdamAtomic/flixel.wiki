@@ -22,6 +22,9 @@ A complete, cross-platform solution. Supports *animations, layers, palettes*.
 "Pencil":http://www.pencil-animation.org/ (_windows, mac and linux -- free_)
 This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
 
+"SWF2SpriteSheet":http://flixel.org/forums/index.php?topic=1467 (_windows -- free_)
+This is a really useful utility that converts SWF vector graphics to a PNG sprite sheet.
+
 h2(#tile). Tilemap Editors
 
 "Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
