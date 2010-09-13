@@ -136,9 +136,9 @@ addAnimation("stopped", [0]);
 addAnimation("hurt", [2,7],10);
 addAnimation("dead", [7,7,7],5);
 
-10:  Finally, we'll set "facing" to True, which says that the player is facing to the right:
+10:  Finally, we'll set "facing" to RIGHT, which says that the player is facing -you guessed it- to the right:
 
-bc. facing = true;
+bc. facing = RIGHT;
 
 p. and that's it for the **constructor**.
 
@@ -441,7 +441,8 @@ p. 9. Next, we're going to set up the **Player object**:
 
 bc.             _player = new Player(48, 448);
 
-p. this is just saying that our **_player variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
+p. this is just saying that our **_player variable** is going to be a **player object**, and it's going to start at 48,448 on the map.
+p. Note: the players initial position will change depending on the map you built. You will want to make sure it doesn't intersect a platform tile on your map.
 
 p. 10. Now we're going to attach the player to the Sprites layer:
 
@@ -455,8 +456,8 @@ bc.             FlxG.follow(_player,2.5);
 
 p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
 
-bc.             _map = new FlxTilemap(new DataMap, ImgTiles, 1);
-            lyrStage.add(_map);
+bc.            _map = new FlxTilemap;
+			_map.loadMap(new DataMap, ImgTiles, 16)
 
 p. 13. Finally, we attach our **layers** (in order) to the **State**:
 
@@ -956,10 +957,9 @@ p. That's it for this Class! Your _NinjaStar.as_ file should look like this:
             height = 5;
             offset.x = 6;
             offset.y = 6;
-            addAnimation("normal", [0]);
-            //_sparks = FlxG.state.add(new FlxEmitter(0,0,0,0,null,-0.1,-150,150,-200,0,-720,720,400,0,ImgSpark,10,true,PlayState.lyrSprites)) as FlxEmitter;            
+            addAnimation("normal", [0]);      
             _sparks = FlxG.state.add(new FlxEmitter(X, Y, -0.1)) as FlxEmitter;
-			_sparks.createSprites(ImgSpark, 10, true, PlayState.lyrSprites);
+	    _sparks.createSprites(ImgSpark, 10, true, PlayState.lyrSprites);
             exists = false;
         }
         override public function hitFloor(Contact:FlxCore=null):Boolean
@@ -1047,11 +1047,11 @@ bc.             else if (_attack_counter > 0)
                 play("attack");
             }
 
-p. 8.  For the **throwStar function** , we're going to do a couple of things. First, we need it to receive the direction we want to face to first determine which way to throw the _star_ . "**facing**" is a _variable_ built into **FlxSprite** . If an object is '**facing** ' to the right, then it's _true_ , otherwise, it's _false_ . We pass **facing** to this function, and use it to determine which direction the _star_ will move.
+p. 8.  For the **throwStar function** , we're going to do a couple of things. First, we need it to receive the direction we want to face to first determine which way to throw the _star_ . "**facing**" is a _uint variable_ built into **FlxSprite** with static constants created for directions LEFT and RIGHT . If an object is '**facing** ' to the right, then it's 1 or RIGHT , otherwise (in this case), it's 0 or LEFT. **FlxSprite** also has constants set for UP and DOWN, but we aren't handling those here.   We pass **facing** to this function, and use it to determine which direction the _star_ will move.
 Then we're going to see if we have any _stars_ that we can reuse: _stars_ that are in our _array of stars_ , but aren't currently on the _screen_ . If we do, we're going to use one of those _stars_ , or we'll make a _new star_ if we have to.
 Then we set the _star's velocity_ , and add our _star_ to the **lyrSprites layer** , so it starts moving in the direction specified.
 
-bc. private function throwStar( dir:Boolean ):void
+bc. private function throwStar( dir:uint ):void
         {
             var XVelocity:Number;
             if (dir == RIGHT) XVelocity = 200;
