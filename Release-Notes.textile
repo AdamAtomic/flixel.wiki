@@ -1,5 +1,24 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+h1. *v2.33*
+
+<pre>> New class!  FlxMonitor.as
+	- Stores and averages a window of values
+> FlxConsole updates
+	- Developer console now shows millisecond timing
+	  for a variety of processes
+	- Game updates, game rendering, flash idle time, etc
+> FlxG.framerate is a getter/setter now
+	- Change SWF framerate at any time</pre>
+
+h1. *v2.32*
+
+<pre>Stability patch, converted back to 60 FPS SWF using onEnterFrame instead of a Timer.</pre>
+
+h1. *v2.31*
+
+<pre>Mostly bug fixes and optimizations - turns out it was unstable :(</pre>
+
 h1. *v2.30*
 
 <pre>> Flex SDK 4 text compatibility resolved
