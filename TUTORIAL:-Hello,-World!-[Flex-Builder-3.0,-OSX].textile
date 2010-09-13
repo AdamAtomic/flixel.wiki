@@ -1,6 +1,8 @@
 So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
 
-The first, most basic project you can make is, of course, Hello World!
+_NOTE: My Flash-coding weapon of choice is something called Flex Builder.  Flex Builder is both a standalone app and plug-in for the popular Java-based IDE Eclipse.  I prefer the plug-in version personally, but they're pretty comparable.  The best thing about Flex Builder is that even though Adobe makes it, it's pretty great, and buying a Flex Builder license gets you access to either version of the software on both Windows and Mac.  Pretty rad!  You can easily find out more about Flex Builder by getting your google on._
+
+The first, most basic project you can make is, of course, Hello World!  So, without further ado...
 
 
 h1. *STEP 1: Creating a New Project*
