@@ -16,6 +16,7 @@ Here is where to post about features you would like to see in upcoming flixel ve
 Still having problems? Ask the experienced users.
 * "Adobe Resources":http://www.adobe.com/support/documentation/en/flex/
 Adobe provides lot's of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
+* "Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
@@ -81,8 +82,6 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 * [[Hover buttons]]
 * [[Make a game with multiple languages]]
 * [[Animated cursor]]
-
-"Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 _NOTE: Hosted on the forums._
 * "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
