@@ -108,6 +108,7 @@ _NOTE: Hosted on the forums._
 * "Pixel perfect overlap":http://flixel.org/forums/index.php?topic=1380
 * "State loading screen":http://flixel.org/forums/index.php?topic=1535
 * "Dialog class":http://flixel.org/forums/index.php?topic=1835
+* "Moving TileBlocks":http://flixel.org/forums/index.php?topic=1836
 
 
 h1(#games). *GAMES ON GITHUB*
