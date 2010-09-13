@@ -1,5 +1,7 @@
 h1. *Flixel Basic Game Tutorial*
 
+h3. Note: This tutorial is currently being updated for flixel 1.4x.  Currently Parts I-III (this page) are complete. 
+
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
 h2. Contents:
