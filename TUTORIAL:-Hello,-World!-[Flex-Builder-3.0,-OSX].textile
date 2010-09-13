@@ -9,6 +9,7 @@ h1. *INTRO: What are we doing?*
 The first, most basic project you can make is, of course, Hello World!  I am going to walk you through all the menus and line changes, but ultimately we are creating these two files:
 
 *HelloWorld.as*
+
 <pre>package {
 	import org.flixel.*; //Allows you to refer to flixel objects in your code
 	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
@@ -23,6 +24,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 }</pre>
 
 *PlayState.as*
+
 <pre>package
 {
 	import org.flixel.*;
