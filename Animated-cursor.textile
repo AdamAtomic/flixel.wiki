@@ -1,17 +1,17 @@
 Do you want to create an animated cursor?
 
-<pre>package blahblahblah
+<pre>package
 {
 	import org.flixel.*;
 
-	[Embed blahblahblah]
+	[Embed(source="../../../../../media/graphics/gameCursor.png")] private var imgGameCursor:Class;
 
 	public class AnimatedCursor extends FlxSprite
 	{
 		public function AnimatedCursor()
 		{
 			super();
-			loadGraphic(embedblahblahblah, true);
+			loadGraphic(imgGameCursor, true);
 			addAnimation("normal", [0, 1,etc], 5);
 		}
 		
