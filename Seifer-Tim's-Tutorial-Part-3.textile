@@ -2,6 +2,8 @@ h1. *Flixel Basic Platformer Game Tutorial*
 
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
+bq. **+Please Note:+  _This tutorial was recently updated for flixel 1.4x (at the time of this writing: 1.47).  Please visit "this":http://flixel.org/forums/index.php?topic=684.0 thread for help or to report errors. -Rybar_**
+
 h2(#contents). Contents: 
 
 [flixel]http://flixel.org
