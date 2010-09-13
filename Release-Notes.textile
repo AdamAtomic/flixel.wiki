@@ -14,7 +14,8 @@ h1. *v2.23*
 	- follow() has new parameter Border
 		> specify more or fewer tiles to be visible around edge of map
 		> handy for blocking things off or adding visual padding
-> included some light game loop optimization</pre>
+> included some light game loop optimization
+> fixed site locking in the preloader</pre>
 
 h1. *v2.22*
 
