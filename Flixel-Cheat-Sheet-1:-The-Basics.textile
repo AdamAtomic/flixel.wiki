@@ -12,13 +12,22 @@ h1. *How do I play music?*
 
 <pre>FlxG.playMusic(MyEmbeddedSound);</pre>
 
+h1. *Why isn't anything happening??*
+
+It's really, really easy (I still do it) to simply forget to call super.update() or super.render() whenever you override these methods in your class extensions.  "super" is Flash's way of referring to the class you are extending.  So if you are extending "FlxSprite":http://flixel.org/docs/org/flixel/FlxSprite.html and you add some custom movement code or AI to your "update()":http://flixel.org/docs/org/flixel/FlxSprite.html#update() function, chances are NOTHING WILL HAPPEN if you forget to call super.update() somewhere in that function.
+
+<pre>override public function update():void
+{
+	//Animation and movement code usually goes up here
+
+	super.update();
+
+	//Sometimes it is useful to put code AFTER the update too,
+	// since super.update() does all the actual movement
+	// updates and stuff for you.
+}</pre>
 
 
-Q - Why isn't anything happening??
-> It's really easy to forget to call super.update() or super.render()
-  when you override one of those methods in your extended class.
-  Make sure you call them, otherwise your object might not move,
-  animate, or appear!
 
 Q - Why are my calculations so unreliable?
 > You may need to factor in the amount of time that it takes Flash and flixel to render the frame.  For example, instead of doing timer--; try timer -= FlxG.elapsed;
