@@ -266,7 +266,7 @@ p. Your code should look like this:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
 
     public class Player extends FlxSprite
     {
@@ -398,7 +398,7 @@ p. 1.  You should already have the _PlayState.as_ file in your **com\Tutorial** 
 
 p. 2.  First, import the **Flixel** library right after the initial _package declaration_: 
 
-bc. import com.adamatomic.flixel.*;
+bc. import org.flixel.*;
 
 p. 3.  **Extend PlayState** by adding 
 
@@ -482,7 +482,7 @@ p. At this point, your _PlayState.as_ file should look like this:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
 
     public class PlayState extends FlxState
     {
@@ -548,7 +548,7 @@ p. 2.  Next we define the **package structure**, _import_ all of **Fixel** , and
 
 bc. package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
     public class Enemy extends FlxSprite
     {
 
@@ -711,7 +711,7 @@ p. This is what your final _Enemy.as_ class file will look like:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
     public class Enemy extends FlxSprite
     {
         [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
@@ -932,7 +932,7 @@ p. That's it for this Class! Your _NinjaStar.as_ file should look like this:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
 
     public class NinjaStar extends FlxSprite
     {
@@ -1004,12 +1004,12 @@ p. 1.  We now need to change the _Player.as_ file to allow the player to actuall
 
 p. 2.  We need to add 2 more _variables_ to the top of the _class_ . First, a **FlxArray** which will connect to the **Array** we will later setup in **PlayState** to hold all of the _stars_ the _player_ throws. Then we'll also need a _counter_ to track when the player can throw another _star_ - we want to create a pause. 
 
-bc.         private var _stars:FlxArray;
+bc.         private var _stars:Array;
         private var _attack_counter:Number = 0;
 
 3:  Next, we're going to need to pass the _Array of stars_ to the **Player object** when it _initializes_ . So, change the top of the **constructor class** to this:
 
-bc. private function  Player(X:Number,Y:Number,Stars:FlxArray):void
+bc. private function  Player(X:Number,Y:Number,Stars:Array):void
 
 4: Somewhere within the **constructor**, after "**super** ", we need to actually connect the **Stars array** we pass into the **constructor** to the **_stars array** we created.
 
@@ -1064,7 +1064,7 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
 
     public class Player extends FlxSprite
     {
@@ -1073,10 +1073,10 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
         private var _jump_power:int = 800;   
         public var _max_health:int = 10;
         public var _hurt_counter:Number = 0;
-        private var _stars:FlxArray;
+        private var _stars:Array;
         private var _attack_counter:Number = 0;
 
-        public function  Player(X:Number,Y:Number,Stars:FlxArray):void
+        public function  Player(X:Number,Y:Number,Stars:Array):void
         {
             super(ImgPlayer, X, Y, true, true);
 
@@ -1207,11 +1207,11 @@ h3(#playstateupdate). Updating the Playstate
 
 p. 1.  We need to make a few changes to _PlayState.as_ , so open that file. Somewhere in your _variable declarations_ we want to add a **new FlxArray** to hold all the _stars_ our _player_ is going to throw. 
 
-bc. private var _pStars:FlxArray;
+bc. private var _pStars:Array;
 
 p. 2.  Somewhere within the **constructor**, before you _initialize_ the **Player object**, we want to setup this **FlxArray** :
 
-bc. _pStars = new FlxArray;
+bc. _pStars = new Array;
             for (var n:int = 0; n < 40; n += 1)
             {
                 _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
@@ -1244,7 +1244,7 @@ Your _PlayState.as_ should look like this:
 
 <pre> package com.Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
 
     public class PlayState extends FlxState
     {
@@ -1253,9 +1253,9 @@ Your _PlayState.as_ should look like this:
 
         private var _p:Player;
         private var _map:FlxTilemap;
-        private var _pStars:FlxArray;
+        private var _pStars:Array;
 
-        private var _e:FlxArray;
+        private var _e:Array;
 
         public static var lyrStage:FlxLayer;
         public static var lyrSprites:FlxLayer;
@@ -1269,7 +1269,7 @@ Your _PlayState.as_ should look like this:
             lyrSprites = new FlxLayer;
             lyrHUD = new FlxLayer;
 
-            _pStars = new FlxArray;
+            _pStars = new Array;
             for (var n:int = 0; n < 40; n += 1)
             {
                 _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
@@ -1289,7 +1289,7 @@ Your _PlayState.as_ should look like this:
             this.add(lyrSprites);
             this.add(lyrHUD);
 
-            _e = new FlxArray;
+            _e = new Array;
             _e.add(lyrSprites.add(new Enemy(432, 320, _p)));
         }
 
