@@ -2,6 +2,6 @@ This was posted by Asterick from Mochi Services
 
 Hello everyone.  I'm the flash guy over at MochiMedia and our CEO had mentioned that people on our forums were saying that they were having difficulty integrating our APIs into the Flixel platform.  To accommodate this.  I threw together a VERY basic example of how to integrate our stuff into your titles.  To do this, I modified the "Mode" demo that the developers had thrown together.  I did not actually modify the game itself, only added a 'store' menu, ads (ung, I know), showed how to show and hide the mouse when the store is visible, as well as added the login widget to the title.
 
-http://media.sublab.net/flixel.zip
+"Download example":http://media.sublab.net/flixel.zip
 
 Enjoy!  This example was made for FlashDevelop, but mxmlc veterans should have no problem building this elsewhere.
