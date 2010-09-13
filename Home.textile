@@ -101,6 +101,7 @@ _NOTE: Hosted on the forums._
 * "FLEX SDK Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
 * "Pathfinding":http://flixel.org/forums/index.php?topic=1514
 * "Iso and Hex tiles":http://flixel.org/forums/index.php?topic=966
+* "Pixel perfect overlap":http://flixel.org/forums/index.php?topic=1380
 
 
 h1(#games). *GAMES ON GITHUB*
