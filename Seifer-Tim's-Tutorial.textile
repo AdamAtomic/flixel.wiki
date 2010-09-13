@@ -133,10 +133,13 @@ p. So, underneath where it says:
 bc. public function Tutorial():void
       {
 
-p. Add these 2 lines of code:
+p. Add these:
 
 bc. 	super(320,240,MenuState,2);
-	super.setLogoFX(0xFFFFFFFF);
+
+<!--super.setLogoFX(0xFFFFFFFF);
+setLogoFX isn't in FlxGame anymore
+Needs a fix!-->
 
 p. As you type this, **FlashDevelop** should pop up a **tooltip** to help you see what each %{color:blue; font-weight:bold;}parameter%[7] is.
 
@@ -148,36 +151,36 @@ p. So, the first %{color:blue; font-weight:bold;}parameter%[7] we send over is @
 
 p. "InitialState" is going to be the %{color:red; font-weight:bold;}State class%[8] we want to start our game with - in our case it will be **MenuState** - we'll need to create this later. @Zoom@ we've set to @2@, which is going to make everything we put in our game twice as big.  Now our **true resolution** will fill the size of the window we had created at the beginning.  Keep this in mind when making your own games.  Your **true resolution** and your **zoom** will determine the **size** of the **flash player window** you need to create.
 
-p. Next, we call the setLogoFX function in %{color:red; font-weight:bold;}FlxGame%[5]. This controls the appearance of the Flixel Logo that appears when the game first starts. We're setting the color to white.
-
-bc. super.setLogoFX(0xFFFFFFFF);
+<!--Next, we call the setLogoFX function in %{color:red; font-weight:bold;}FlxGame%[5]. This controls the appearance of the Flixel Logo that appears when the game first starts. We're setting the color to white.
+super.setLogoFX(0xFFFFFFFF);
+See above-->
 
 p. Colors in Flixel are usually expressed in this way: @0xAARRGGBB@ where @AA@ is the @alpha transparency@, @RR@ is red, @GG@ is green, and @BB@ is blue.  When the game starts, we want to see the Flixel logo as white on black. 
 
 bq. **Note** _For a more in depth explanation of colors in Actionscript, visit "this article":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/_
 
-p. 13. Now that we are pretty much done with the Tutorial class, now would be a good time to create the %{color:blue; font-weight:bold;}preloader class%[4].  Right click the src folder in the project tree, Create a new %{color:blue; font-weight:bold;}class%[1], and name it %{color:blue; font-weight:bold;}Preloader%[4].  It should look much like the Tutorial file did when it was first created.  This time we will %{color:blue; font-weight:bold;}import%[2] a single specific part of flixel only.   Somewhere after the first @{@ and before @public class Preloader@, add a new line and type:
+p. 12. Now that we are pretty much done with the Tutorial class, now would be a good time to create the %{color:blue; font-weight:bold;}preloader class%[4].  Right click the src folder in the project tree, Create a new %{color:blue; font-weight:bold;}class%[1], and name it %{color:blue; font-weight:bold;}Preloader%[4].  It should look much like the Tutorial file did when it was first created.  This time we will %{color:blue; font-weight:bold;}import%[2] a single specific part of flixel only.   Somewhere after the first @{@ and before @public class Preloader@, add a new line and type:
 
-bc. import org.flixel.data.FlxFactory;
+bc. import org.flixel.FlxPreloader;
 
 p. This is %{color:blue; font-weight:bold;}importing%[2] only one specific %{color:blue; font-weight:bold;}class%[1] from the flixel library, which saves memory from loading unnecessary %{color:blue; font-weight:bold;}classes%[1] that will not be used for the particular %{color:blue; font-weight:bold;}class%[1].  Now we need to make this %{color:blue; font-weight:bold;}class%[1] an extension of the %{color:blue; font-weight:bold;}class%[1] we just %{color:blue; font-weight:bold;}imported%[2], just like we extended Tutorial to %{color:red; font-weight:bold;}FlxGame%[5] earlier.
 
-p. 14. To make this %{color:blue; font-weight:bold;}class%[1] into an extension of FlxFactory, look for the line that says @public class Preloader@.  At the end of this line, add on two words:
+p. 13. To make this %{color:blue; font-weight:bold;}class%[1] into an extension of FlxPreloader, look for the line that says @public class Preloader@.  At the end of this line, add on two words:
 
-bc. extends FlxFactory
+bc. extends FlxPreloader
 
 p. This will be a very common action throughout this tutorial and when you are making your own games that use Flixel's library, so remember these steps.  Next we need to set this %{color:blue; font-weight:bold;}class%[1] up to perform its duties.
 
-p. 15. Add these two lines of code to the %{color:blue; font-weight:bold;}constructor function%[6] within the %{color:blue; font-weight:bold;}class%[1]:
+p. 14. Add these two lines of code to the %{color:blue; font-weight:bold;}constructor function%[6] within the %{color:blue; font-weight:bold;}class%[1]:
 
 bc. 	className = "Tutorial";
 	super();
 
 p. This is telling the %{color:blue; font-weight:bold;}preloader%[4] to gather the files from your game into memory and run the loading screen.  Whenever you make your own game, the name of the main %{color:blue; font-weight:bold;}class%[1] that is set to **Always Compile** would replace whatever is after @className@.  This is all that needs to be done for the %{color:blue; font-weight:bold;}preloader%[4].  It is recommended that you keep this file handy for future usage, since it is very easily transferred.
 
-p. 16. We're almost done with the initial setup. We need to setup our **MenuState class** next. Add a new folder to the **src** folder, and name it **com**.  Within this newly created folder, make one more folder called **Tutorial**. Add a new %{color:blue; font-weight:bold;}class%[1] to this folder, and name it **MenuState.as**,
+p. 15. We're almost done with the initial setup. We need to setup our **MenuState class** next. Add a new folder to the **src** folder, and name it **com**.  Within this newly created folder, make one more folder called **Tutorial**. Add a new %{color:blue; font-weight:bold;}class%[1] to this folder, and name it **MenuState.as**,
 
-p. 17. Returning to your **Tutorial.as** file - right underneath your %{color:blue; font-weight:bold;}import%[2], add a new line and enter:
+p. 16. Returning to your **Tutorial.as** file - right underneath your %{color:blue; font-weight:bold;}import%[2], add a new line and enter:
 
 bc. import com.Tutorial.MenuState;
 
@@ -201,8 +204,7 @@ bc.. package
     {
         public function Tutorial():void
         {
-             super(320, 240, MenuState, 2)
-	     super.setLogoFX(0xFFFFFFFF);
+             super(320, 240, MenuState, 2);
         }  
     }
 }
@@ -310,8 +312,8 @@ bc. override public function update():void
 {
     if (FlxG.keys.pressed("X"))
     {
-        FlxG.flash(0xffffffff, 0.75);
-        FlxG.fade(0xff000000, 1, onFade);
+        FlxG.flash.start(0xffffffff, 0.75);
+        FlxG.fade.start(0xff000000, 1, onFade);
     }            
     super.update();
 }
@@ -371,10 +373,10 @@ bc.. package com.Tutorial
         }
         override public function update():void
         {
-            if (FlxG.keys.X)
+            if (FlxG.keys.pressed("X"))
             {
-                FlxG.flash(0xffffffff, 0.75);
-                FlxG.fade(0xff000000, 1, onFade);
+                FlxG.flash.start(0xffffffff, 0.75);
+                FlxG.fade.start(0xff000000, 1, onFade);
             }
             super.update();
         }
