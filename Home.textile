@@ -18,7 +18,6 @@ h1(#introduction). *TOURS & INTRODUCTIONS*
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
 "What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
-"Release Notes":http://wiki.github.com/AdamAtomic/flixel/release-notes _(stay up to date with flixel changes)_
 "Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 "ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
 "How Colors Work in ActionScript":http://flixel.org/forums/index.php?topic=179
