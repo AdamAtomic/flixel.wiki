@@ -45,7 +45,7 @@ p. 1.  Start by creating a _new Class file_ in the **com\Tutorial directory**, n
 
 p. 2.  Import "Flixel":flixel 's stuff: 
 
-bc. import com.adamatomic.flixel.*;
+bc. import org.flixel.*;
 
 p. 3.  Tell this Class to extend the FlxSprite class: 
 
@@ -75,9 +75,17 @@ bc. public function Player(X:Number,Y:Number):void
 
 p. 7.  On the first line inside the **constructor**, we need to call the **constructor** of the **FlxSprite class** this class is extended from:
 
-bc. super(ImgPlayer, X, Y, true, true);
+bc. super(X,Y);
 
-p. If you look up the definition of **FlxSprite** in the documentation, you'll see that we're passing the image to use for this sprite, the x and y coordinates for this sprite, and we're setting "_animated_" and "_reverse_" to _True_.
+p. Next we call FlxSprites loadGraphic function:
+
+bc. loadGraphic(ImgPlayer, true, true, 16, 16); 
+
+p. FlashDevelop should pop up the constructor as you type this in:
+
+bc. public function loadGraphic(Graphic:Class,Animated:Boolean=false,Reverse:Boolean=false,Width:uint=0,Height:uint=0,Unique:Boolean=false):FlxSprite
+
+p. So lets walk though what's happening here: We're passing our image (ImgPlayer) as "Graphic". We're then passing "true" for the Animated boolean, because we will in fact be animating the sprite.  Next is the Reverse Boolean is set to true; this is telling FlxSprite that our image is reversible to represent facing left or right on screen. Width and Height are set to 16, and the last parameter, "Unique" sets whether or not the graphic should be a unique instance in the graphics cache. It's set to false be default, and we'll leave it that way.
 
 p. 8.  Next, we're going to initialize our _player_ with a bunch of information. The **FlxSprite class** is already setup with a lot of _variables_ that we can use for various things:
 
