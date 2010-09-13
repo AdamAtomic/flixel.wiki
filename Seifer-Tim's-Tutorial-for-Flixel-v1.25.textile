@@ -4,8 +4,8 @@ p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi
 
 h2(#contents). Contents:
 
-| "I. Introduction":#intro | "II. Getting Started":#starting | "III. Creating the Menu":#menustate |
-| "IV. Getting Ready for the Playstate":#playstate | "V. Adding the Enemy to the Game":#enemies | "VI. Fighting the Enemies":#defend |
+| "I. Introduction":#intro | "II. Getting Started":#starting | "III. Creating the Menu":#menucreate ==<br>==    "i. MenuState":#menustate |
+| "IV. Getting Ready for the Playstate":#playcreate ==<br>==    "i. Player":#player ==<br>==    "ii. Tilemaps - Creating the Game World":#tilemaps ==<br>==    "iii. Setting up the Playstate":#playstate | "V. Adding the Enemy to the Game":#enemies | "VI. Fighting the Enemies":#defend |
 | "VII. The Enemies Fight Back!":#fight | "VIII. Keeping Score":#score | "IX. Spawning Enemies":#spawn | 
 
 h2(#intro).  I. Introduction
@@ -179,7 +179,7 @@ p. As of right now, your complete _Tutorial.as_ file should look like this:
 
 p>. "Back to Contents":#contents
 
-h2(#menustate). III. Creating the Menu
+h2(#menucreate). III. Creating the Menu
 
 p. Now that we have your project starting properly, it's time to move on to making your first State - specifically a FlxState for your main Menu.
 
@@ -191,7 +191,7 @@ p. In this Tutorial we are going to create two basic states.  The **MenuState**,
 | _You can kind of think of **States** as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the **MenuState** track, and they will drive around and around in circles on that track. When we switch to the **PlayState**, they will teleport over to the **PlayState** track, which is larger and has more checkpoints and obstacles than the **MenuState**. When the player dies or quits the game, they get teleported back to the **MenuState** track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc. ==<br>==
 If any of this confuses you, you will feel better once we dig in and start going over the states.  If at the end you are still confused, consume the pill that comes with this Tutorial, and everything will feel much better._ |
 
-h3. The Menu State
+h3(#menustate). The Menu State
 
 p. 1.  Since you already created a new class named *MenuState* earlier, **FlashDevelop** has created the basic framework for you. Open up this file now, and you'll see the following:
 
@@ -256,7 +256,7 @@ p. 7:  We now need to tell the game what to do each time it 'updates'. Most prog
 
 bc. Start:
 wait for something to happen
-Go back to start[/code]
+Go back to start
 
 p. In our case, **Flixel's game loop** is mostly going to be handling a lot of stuff for us, so we won't have to worry about it, but we do want to be able to do things while this loop is running, so we use the "update" function.
 
@@ -340,7 +340,7 @@ p. So your _MenuState.as_ file should look like this:
 
 p>. "Back to Contents":#contents
 
-h2(#playstate). IV: Getting Ready for the PlayState
+h2(#playcreate). IV: Getting Ready for the PlayState
 
 p. As you now know, the **MenusState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
 
@@ -348,7 +348,9 @@ p. Before we create this wonderful _class file_, we should create some content t
 
 p. The first two pieces we will need to create to add to our **PlayState** are a _Tilemap_ for the floors and walls, and a _Player object_ to jump around on them.
 
-h3. The Player
+p>. "Back to Contents":#contents
+
+h3(#player). The Player
 
 p. For our Tutorial, and probably for most games made with **Flixel**, you're going to be dealing with "**Sprites**". Essentially, a _sprite_ is simply an object that will be on the screen for the player to interact with in some way. The little guy that the player moves and jumps and collects stuff is the **Player sprite**. **Enemies** that the **Player** can collide with are also _sprites_. For the most part, _Sprites_ behave independently of one another (except when colliding), but we have to define how each type of _sprite_ will move, look, and interact with the game.
 
@@ -375,7 +377,7 @@ p. If you look in your project's directory, under "data", you'll probably see a 
 
 p. Save your player's sprite graphic to this folder ("data") as "Player.png"
 
-[b]Creating the Player Class File[/b]
+h3. Creating the Player Class File
 
 p. Now that we have our _Player Graphic_, we need to build an object to contain all of our _Player's information_. This will be the **Player Class**.
 
@@ -448,7 +450,7 @@ addAnimation("jump", [2]);
 addAnimation("attack", [4,5,6],10);
 addAnimation("stopped", [0]);
 addAnimation("hurt", [2,7],10);
-addAnimation("dead", [7,7,7],5);[/code]
+addAnimation("dead", [7,7,7],5);
 
 10:  Finally, we'll set "facing" to True, which says that the player is facing to the right:
 
@@ -488,7 +490,7 @@ Our  _==_hurt_counter== variable_ is going to be used to find out if the player 
 bc. if (_hurt_counter > 0)
             {
                 _hurt_counter -= FlxG.elapsed*3;
-            }[/code]
+            }
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/bullet_error.png! | **Important:** |
 | _Notice instead of simply subtracting from *_hurt_counter* we are using some funky *FlxG.elapsed*3* thing.  Why is that you ask?  *FlxG.elapsed* is a variable that represents *REAL time* in seconds ( or fractions of a second ) since the last *FULL GAME FRAME*.  We do this to keep everything that needs to remain accurate for every computer, no matter how fast, since it is time based. ==<br>==
@@ -678,6 +680,166 @@ p. Your code should look like this:
 }
 </pre>
 
+p>. "Back to Contents":#contents
 
-|/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
+h3(#tilemaps). Tilemaps - Creating the Game World
+
+p. Now we need something for the _player_ to stand on. Make a new _image document_ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 _block sprites_:
+!http://timsworld.nfshost.com/images/tut_pics/Tiles.png!
+
+p. You might not realize it, but the first tile we want to keep 'blank'.
+The first tile is **not** going to collide with _sprites_, but the rest are. In the future, you can make some neat effects by having more than 1 _non-colliding tile_ .
+
+p. *Tiles* work similarly to the _Player's graphics_: every square block will be assigned a number, starting at 0. You can make as many tiles as you want. Save this file as "**Tiles.png**" in the **data** directory.
+
+p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the _game screen_, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
+!http://timsworld.nfshost.com/images/tut_pics/mappy_new_map.png!
+
+p. Once you start your new map, _Import_ your **tiles.png** file, and go wild! Just make sure that there are no gaps along the edge of the map - we don't want anywhere where the player can leave the map.
+!http://timsworld.nfshost.com/images/tut_pics/mappy_screen.png!
+
+p. Once you finish making your map, save it, and then you can choose "**Custom->Export Flixel Tilemap**". Name it "**map.txt**" and save it to your **src\data** directory. When it asks for a number to adjust the tiles by, leave it at "-1".
+
+p. And there you go! You now have everything ready to start setting up the PlayState!
+
+p>. "Back to Contents":#contents
+
+h3(#playstate). Setting up the PlayState
+
+p. The **PlayState** is going to be our _State_ that says: "_The player is currently playing the game_", ie, they're not on the **Menu Screen**, etc.
+
+p. 1.  You should already have the _PlayState.as_ file in your **com\Tutorial** directory, open it up now.
+
+p. 2.  First, import the **Flixel** library right after the initial _package declaration_: 
+
+bc. import com.adamatomic.flixel.*;
+
+p. 3.  **Extend PlayState** by adding 
+
+bc. extends FlxState
+
+p. to the end of the _public class_ declaration.
+
+p. 4.  Next, we need to _Embed_ the assets we want to use in the _state_. In our case we want to embed 2 files: the **Tiles.png** and the **Map.txt** . In a new row after the _Class declaration_ add:
+
+bc. [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+[Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+p. What this does is actually include a file into the finished SWF(Small Web File) file that's created, while assigning it a name so it can be accessed programmatically. We can do this for _images, sounds, and much more_ later on.
+
+p. 5.  We also need to define 2 of the _objects_ that are going to live in our **PlayState** : the **Player** and the **map** . **Flixel** has a class called **FlxTilemap** which lets you pass it a map (like the one we created with **Mappy**), and some other _parameters_ and then draws them on the _screen_. When we define a _variable_ to hold the **FlxTilemap**, we can also do some other things (like test _collision_) with that _Object_ . The _Player object_ is going to be a **Player class** , which we created earlier. In a new row right beneath the Embeds, add: 
+
+bc. private var _p:Player;
+private var _map:FlxTilemap;
+
+p. 6. Finally, we're going to define 3 **FlxLayers** to display our items in. **FlxLayers** let you specify the order that you want to display your graphics in. Anything placed in the topmost layer will be shown above everything in the other layers.
+
+bc.         public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+p. 7. Now, within the **PlayState constuctor**, the first thing we want to do is call the **FlxState constructor** by saying:
+
+bc. super();
+
+p. 8. Next, we need to _initialize_ some of our _variables_ that we defined earlier:
+First, the **layers**:
+
+bc.             lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+p. This is telling the system to make a **new FlxLayer object** for each of our _layers_, and assign them to the _variables_ we specified.
+
+p. 9. Next, we're going to set up the **Player object**:
+
+bc.             _p = new Player(48, 448);
+
+p. this is just saying that our **_p variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
+
+p. 10. Now we're going to attach the player to the Sprites layer:
+
+bc. lyrSprites.add(_p);
+
+p. 11. Next, we want the game's _camera_ to follow the p_layer_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience:
+
+bc.             FlxG.follow(_player,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
+
+bc.             _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+p. 13. Finally, we attach our **layers** (in order) to the **State**:
+
+bc.             this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);[/code]
+
+p. You may notice that we did not put anything into **lyrHUD** - we'll add score and health to that layer later on.
+
+p. 14. Now we need to _override_ the _update function_ of **FlxState**, so add this _function_ to **PlayState**:
+
+bc. override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+        }
+
+p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **tilemap object**.
+
+p. Once this is done, you can test your project, and you should be able to run around the map you created!
+
+p. At this point, your _PlayState.as_ file should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class PlayState extends FlxState
+    {
+        [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+        [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+        private var _p:Player;
+        private var _map:FlxTilemap;
+
+        public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+        public function PlayState():void
+        {
+            super();
+
+            lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+            _p = new Player(48, 448);
+            lyrSprites.add(_p);
+
+            FlxG.follow(_p,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+            _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+            this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);
+        }
+
+        override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+        }
+    }    
+} </pre>
+
+|/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! !http://timsworld.nfshost.com/images/tut_pics/bullet_error.png!  | **Programming Tip:** |
 | _ _ |
