@@ -2,6 +2,17 @@
 
 Welcome to the flixel wiki!  Eventually this will be the central site for every flixel tour, tutorial, tip and/or trick ever made by anyone in the history of making things.  For now, it is still in its early stages, but I'm working on setting a basic style and quality standard that should at least help get things started.  If you have already written a tutorial on the forums or on your blog, I hope you will consider taking the time to adapt it to the official wiki, where it can thrive and flourish!
 
+
+*Resources*
+* "Release Notes":http://wiki.github.com/AdamAtomic/flixel/release-notes 
+Stay up to date with flixel changes.
+* "Bug Tracking":http://github.com/AdamAtomic/flixel/issues
+Experiencing a bug, or want to help wipe them out?
+* "Feature Requests":http://flixel.org/forums/index.php?board=4
+Here is where to post about features you would like to see in upcoming flixel versions.
+* "Help Forum":http://flixel.org/forums/index.php?board=1
+Still having problems? Ask the experienced users.
+
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
