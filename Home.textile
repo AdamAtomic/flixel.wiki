@@ -4,6 +4,8 @@ Welcome to the flixel wiki!  Eventually this will be the central site for every 
 
 
 *Resources*
+* "Official Documentation":http://flixel.org/docs/
+Official ASDocs for the flixel framework.
 * "Release Notes":http://wiki.github.com/AdamAtomic/flixel/release-notes 
 Stay up to date with flixel changes.
 * "Bug Tracking":http://github.com/AdamAtomic/flixel/issues
