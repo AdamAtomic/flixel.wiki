@@ -12,6 +12,7 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 "How Colors Work in ActionScript":http://flixel.org/forums/index.php?topic=179
 "Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
+"Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software
 
 h1(#beginner). *BEGINNER TUTORIALS*
 
