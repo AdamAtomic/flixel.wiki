@@ -355,7 +355,7 @@ p. 8. Underneath the %{color:blue; font-weight:bold;}constructor%[6], we add a n
 
 bc. private function onFade():void
 {
-      FlxG.switchState(PlayState);
+			FlxG.state = new PlayState();
 }
 
 p. This %{color:blue; font-weight:bold;}function%[3] will be called after the fade command is finished. All it will do is switch the current %{color:red; font-weight:bold;}state%[8] from **MenuState** to **PlayState**.
@@ -400,7 +400,7 @@ bc.. package com.Tutorial
         }
         private function onFade():void
         {
-            FlxG.switchState(PlayState);
+			FlxG.state = new PlayState();
         }
     }
 }
