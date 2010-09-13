@@ -2,7 +2,7 @@ h1. *NOTES & DISCLAIMERS*
 
 So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
 
-_NOTE: This is the mxmlc version of"Adam's Hello, World! tutorial":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx._
+_NOTE: This is the mxmlc version of "Adam's Hello, World! tutorial":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx._
 
 h1. *INTRO: What are we doing?*
 
