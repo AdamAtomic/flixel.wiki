@@ -102,6 +102,7 @@ _NOTE: Hosted on the forums._
 * "Pathfinding":http://flixel.org/forums/index.php?topic=1514
 * "Iso and Hex tiles":http://flixel.org/forums/index.php?topic=966
 * "Pixel perfect overlap":http://flixel.org/forums/index.php?topic=1380
+* "State loading screen":http://flixel.org/forums/index.php?topic=1535
 
 
 h1(#games). *GAMES ON GITHUB*
