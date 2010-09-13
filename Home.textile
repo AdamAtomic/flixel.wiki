@@ -20,6 +20,8 @@ Adobe provides lots of documentation on ActionScript 3, and sometimes your probl
 Little logos for your website or game title screens or whatever!
 * "Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software
 A collection of pixel, tilemap, and audio editing software.
+* "Flash Game Dojo":http://flashgamedojo.com/
+A site community-powered knowledge base for actionscript and game dev in general.
 
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
