@@ -29,6 +29,7 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 * "Create a Flash platform game with Flixel and Adobe Flex":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx
 * "Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 * "ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
+* "Flixel 2.0 Tutorial":http://www.creativeapplications.net/flash/flixel-2-tutorial-flash-tutorials-games/
 * "How Colors Work in ActionScript":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/
 * "Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
 * "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
