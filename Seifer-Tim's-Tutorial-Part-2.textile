@@ -13,7 +13,7 @@ h2(#contents). Contents:
 |\3=. **PART 3** |
 |^.  "VII. The Enemies Fight Back!":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#enemyattack |^. "VIII. Keeping Score":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#score ==<br>== "i.  Health":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#playerhealth | "IX. Spawning Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#spawn | 
 
-h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect. -Rybar  
+h3. Note: All the code in this tutorial should work with Flixel 1.47, but some of the explanations may still need updated.  -Rybar 
 
 
 h2(#playcreate). IV: Getting Ready for the PlayState
@@ -1312,7 +1312,7 @@ Your _PlayState.as_ should look like this:
         {
             super.update();
             //map collisions
-            _map.collide(_p);
+            _map.collide(_player);
             _map.collideArray(_e);
             _map.collideArray(_pStars);
 
