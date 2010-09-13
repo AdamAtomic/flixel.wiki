@@ -67,7 +67,7 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-_EVENTUAL SCIENCE??_
+"Tutorial: Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
 
 h1(#tips). *TIP & TRICKS*
 
