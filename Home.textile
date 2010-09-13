@@ -105,3 +105,6 @@ These are complete, open-source game projects that are available for fork and do
 * "Mode":http://github.com/AdamAtomic/Mode ( "example":http://adamatomic.com/mode )
 * "FlxBloom":http://github.com/AdamAtomic/FlxBloom ( "example":http://flixel.org/flxbloom )
 * "FlxBlur":http://github.com/AdamAtomic/FlxBlur ("example":http://flixel.org/flxblur )
+
+
+==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
