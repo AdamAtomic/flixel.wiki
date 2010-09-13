@@ -75,7 +75,7 @@ bc. extends FlxSprite
 
 p. 4.  We're only going to embed one file right now:
 
-bc. [Embed(source='../../data/Player.png')] private var ImgPlayer:Class;
+bc. [Embed(source=../../org/flixel/data/Player.png')] private var ImgPlayer:Class;
 
 p. 5.  Next we need to define some _variables_. We want to set some _constants_ to be used later on in the code:
 
@@ -274,7 +274,7 @@ p. Your code should look like this:
 
     public class Player extends FlxSprite
     {
-        [Embed(source='../../data/Player.png')] private var ImgPlayer:Class;
+        [Embed(source='../../org/flixel/data/Player.png')] private var ImgPlayer:Class;
 
         private var _move_speed:int = 400;
         private var _jump_power:int = 800;   
@@ -297,7 +297,8 @@ p. Your code should look like this:
             width = 8;
             height = 14;
             offset.x = 4;
-            offset.y = 2;addAnimation("normal", [0, 1, 2, 3], 10);
+            offset.y = 2;
+            addAnimation("normal", [0, 1, 2, 3], 10);
             addAnimation("jump", [2]);
             addAnimation("attack", [4,5,6],10);
             addAnimation("stopped", [0]);
@@ -414,8 +415,29 @@ p. to the end of the _public class_ declaration.
 
 p. 4.  Next, we need to _Embed_ the assets we want to use in the _state_. In our case we want to embed 2 files: the **Tiles.png** and the **Map.txt** . In a new row after the _Class declaration_ add:
 
-bc. [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
-[Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+bc. [Embed(source = '../../org/flixel/data/Tiles.png')] private var ImgTiles:Class;
+[Embed(source = '../../org/flixel/data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+p. You can this as an example map.txt:
+
+bc. 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 
 p. What this does is actually include a file into the finished SWF(Small Web File) file that's created, while assigning it a name so it can be accessed programmatically. We can do this for _images, sounds, and much more_ later on.
 
@@ -424,11 +446,11 @@ p. 5.  We also need to define 2 of the _objects_ that are going to live in our *
 bc. private var _player:Player;
 private var _map:FlxTilemap;
 
-p. 6. Finally, we're going to define 3 **FlxLayers** to display our items in. **FlxLayers** let you specify the order that you want to display your graphics in. Anything placed in the topmost layer will be shown above everything in the other layers.
+p. 6. Finally, we're going to define 3 **FlxGroup** to display our items in. **FlxGroup** let you specify the order that you want to display your graphics in. Anything placed in the topmost layer will be shown above everything in the other layers.
 
-bc.         public static var lyrStage:FlxLayer;
-        public static var lyrSprites:FlxLayer;
-        public static var lyrHUD:FlxLayer;
+bc.         public static var lyrStage:FlxGroup;
+        public static var lyrSprites:FlxGroup;
+        public static var lyrHUD:FlxGroup;
 
 p. 7. Now, within the **PlayState constuctor**, the first thing we want to do is call the **FlxState constructor** by saying:
 
@@ -437,11 +459,11 @@ bc. super();
 p. 8. Next, we need to _initialize_ some of our _variables_ that we defined earlier:
 First, the **layers**:
 
-bc.             lyrStage = new FlxLayer;
-            lyrSprites = new FlxLayer;
-            lyrHUD = new FlxLayer;
+bc.             lyrStage = new FlxGroup;
+            lyrSprites = new FlxGroup;
+            lyrHUD = new FlxGroup;
 
-p. This is telling the system to make a **new FlxLayer object** for each of our _layers_, and assign them to the _variables_ we specified.
+p. This is telling the system to make a **new FlxGroup object** for each of our _layers_, and assign them to the _variables_ we specified.
 
 p. 9. Next, we're going to set up the **Player object**:
 
@@ -496,23 +518,23 @@ p. At this point, your _PlayState.as_ file should look like this:
 
     public class PlayState extends FlxState
     {
-        [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
-        [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+        [Embed(source = '../../org/flixel/data/Tiles.png')] private var ImgTiles:Class;
+        [Embed(source = '../../org/flixel/data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
 
         private var _player:Player;
         private var _map:FlxTilemap;
 
-        public static var lyrStage:FlxLayer;
-        public static var lyrSprites:FlxLayer;
-        public static var lyrHUD:FlxLayer;
+        public static var lyrStage:FlxGroup;
+        public static var lyrSprites:FlxGroup;
+        public static var lyrHUD:FlxGroup;
 
         public function PlayState():void
         {
             super();
 
-            lyrStage = new FlxLayer;
-            lyrSprites = new FlxLayer;
-            lyrHUD = new FlxLayer;
+            lyrStage = new FlxGroup;
+            lyrSprites = new FlxGroup;
+            lyrHUD = new FlxGroup;
 
             _player = new Player(48, 448);
             lyrSprites.add(_player);
