@@ -22,17 +22,24 @@ p. You are not going to make the next "Cave Story":http://www.miraigamer.net/cav
 
 h2. *II: Getting Started*
 
-# First, you will need to download the "Flixel":http://flixel.org/ framework, and then you can proceed to step 2.
-# Open FlashDevelop. From the menu at the top, click "Project" and choose "New Project..."
+==<ol><li>==
+First, you will need to download the "Flixel":http://flixel.org/ framework, and then you can proceed to step 2.
+==</li><li>==
+Open FlashDevelop. From the menu at the top, click "Project" and choose "New Project..."
 !http://timsworld.nfshost.com/images/tut_pics/NewProj.png!
-# Choose "AS3 Project" from the list, and give your project a name, and a location. We'll be using "Tutorial" for the name of this project.
+==</li><li>==
+Choose "AS3 Project" from the list, and give your project a name, and a location. We'll be using "Tutorial" for the name of this project.
 !http://timsworld.nfshost.com/images/tut_pics/newProjScreen.png!
-# Once Flixel has finished downloading, open and extract all the files to the "src" folder within your project's folder.
-# You can delete the Main.as file that's in your project, then make a new Class file to the "src" folder, and name it "Tutorial.as". Right-click on this file and click "Always Compile", then double-click the file to open it.
+==</li><li>==
+Once Flixel has finished downloading, open and extract all the files to the "src" folder within your project's folder.
+==</li><li>==
+You can delete the Main.as file that's in your project, then make a new Class file to the "src" folder, and name it "Tutorial.as". Right-click on this file and click "Always Compile", then double-click the file to open it.
 !http://timsworld.nfshost.com/images/tut_pics/AlwaysCompile.png!
 What this does is set this Class to compile when ever you press the play button or press F5.
-# You should see something that looks like this:
-<pre>package  
+==</li><li>==
+You should see something that looks like this:
+
+bc. package  
       {
           public class Tutorial
           {
@@ -40,10 +47,60 @@ What this does is set this Class to compile when ever you press the play button 
               {
               }
           }
-      }</pre>
-This is the basic structure of a Class in AS3.
+      }
+
+p. This is the basic structure of a Class in AS3.
 
 p. You are going to want to replace package with package com.Tutorial to define the directory structure for the package.
 
 _!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
 Classes are a method for making little programs that you can "call" as many times as you want and use in other parts of your code.  This is really handy in game development because game objects can be defined in separate classes and used at will.  "Read More...":http://www.adobe.com/devnet/flash/quickstart/creating_class_as3/_
+
+==</li><li>==
+Now, in order to tell the project that we want to use Flixel, we have to import it. So, somewhere after the first { and before "public class Tutorial", add a new line and type:
+
+bc. import com.adamatomic.flixel.*;
+
+p. For this tutorial, we're going to import everything - but in the future, you'll want to actually pick the pieces you want to use.
+
+_!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
+Importing a file is basically making all of it's contents available to the rest of your program.  I this case we use the * which loads everything in the Flixel directory to be used by our game._
+
+==</li><li>==
+Next, we need to define the size of the movie, so in a new line under the import, add:
+
+bc. [SWF(width = "640", height = "480", backgroundColor = "#000000")]
+
+p. This tells the project that we're going to make a SWF file that is 640 pixels wide by 480 pixels high with a black background. Basically, you set the game's display here.  This is not the true resolution.  This is set later.  Think of this as the window size.
+
+==</li><li>==
+In the next line, we'll add the preloader:
+
+bc. [Frame(factoryClass="Preloader")]
+
+p. You also need to open the Preloader.as file and change the className to be the same as your Project's class, in this case:
+
+bc. className = "Tutorial";
+
+==</li><li>==
+Next, we need to make this class (Tutorial) into a sort of copy of the FlxGame class. To do this, we make this class an 'extension' of the FlxGame class.
+What this does it tells the project that the Tutorial Class is basically the same as the FlxGame class, but with a different name, and your own stuff added to it.
+
+_!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
+Think of extending classes like drawing with tracing paper. The FlxGame class, the class being extended, is drawn on the bottom layer, and the Tutorial class is on a piece of tracing paper on top of the FlxGame class. You can see all the lines on the bottom layer, and you can draw your own lines without actually changing the bottom layer, and if some time in the future FlxGame is changed - someone draws on the bottom layer - then those changes would be added to your class without any hassle._
+
+==</li><li>==
+Next, we simply want to make the Tutorial constructor function within the class return data with a type of void. So change the line that says:
+
+bc. public function Tutorial()
+
+p. to say
+
+bc. public function Tutorial():void
+
+_!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
+All functions need to return something. When you return void you simply returning nothing.  Keep this in mind when you start writing your own functions._
+
+_!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
+This function is called a constructor. The constructor is used to setup initial behavior for a class.  Every time a class is initially called into action, the constructor fires off once. The constructor should be the first function in a  class, and shares  the name of class.  It can be used to declare variables and even call other functions or classes._
+==</li></ol>==
