@@ -1,0 +1,51 @@
+_These are basically collections of mini-tutorials, hopefully maybe a dozen at a time, that can be used either for learning or inspiration or reference.  They deal with simple, focused questions about specific implementations.  These are all works in progress but I'm hoping that we can keep these brief, direct and helpful, and maybe even hook them into the new online documentation?  Or even link them into the source code master branch or something.  We'll see!_
+
+h1. *How do I change the background color?*
+
+At any point in your code, even during the "FlxGame constructor":http://flixel.org/docs/org/flixel/FlxGame.html#FlxGame() , you can set "FlxState.bgColor":http://flixel.org/docs/org/flixel/FlxState.html#bgColor to anything you want.  The color format is 0xAARRGGBB; "click here if you need more explanation":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ of the Flash color format.
+
+<pre>FlxState.bgColor = 0xff783629;</pre>
+
+h1. *How do I play music?*
+
+FlxG has some special stuff set up to help you play music without having to create or name a special looping FlxSound file yourself.  One call to "FlxG.playMusic()":http://flixel.org/docs/org/flixel/FlxG.html#playMusic%28%29 will loop a sound file for you until you tell it to stop or play a different song.
+
+<pre>FlxG.playMusic(MyEmbeddedSound);</pre>
+
+Q - How do I play music?
+> FlxG.playMusic();
+
+Q - Why isn't anything happening??
+> It's really easy to forget to call super.update() or super.render()
+  when you override one of those methods in your extended class.
+  Make sure you call them, otherwise your object might not move,
+  animate, or appear!
+
+Q - Why are my calculations so unreliable?
+> You may need to factor in the amount of time that it takes Flash and flixel to render the frame.  For example, instead of doing timer--; try timer -= FlxG.elapsed;
+
+Q - How do I add gravity to an object?
+> Set acceleration.y to a positive number (20-800)
+
+Q - Why won't the camera follow the player character?
+> FlxG.follow(myPlayer);
+> ADVANCED - Can also create a fake focus and follow that instead.
+
+Q - Why does the camera go off the edges of my tilemap?
+> myTilemap.follow();
+> ADVANCED - FlxG.follow(minX,minY,maxX,maxY);
+
+Q - How do I make my player collide with my tilemap?
+> myTilemap.collide(myPlayer);
+> ADVANCED - What is the difference between FlxCore.collideArray() and FlxG.collideArray()?
+
+Q - How do I do Mario-style hold-jumps?
+> EASY PEEZY BRO
+
+Q - How do I make a checkbox?
+> Is just part of button silly!
+
+Q - How do I create a HUD or health bar?
+> Set scrollFactor to (0,0)
+> Add these objects last
+> Create scaling health meters by changing the meter's .origin to (0,0)
