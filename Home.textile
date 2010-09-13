@@ -90,7 +90,7 @@ Both a pixel editor and tile editor (*doesn't export to flixel tilemap format*).
 Very complete editor for mac. Supports *animations, layers, onion skin, palettes* and more.
 
 "Allegro Sprite Editor":http://www.aseprite.org/ (_windows, mac and compilable on anything else -- free_)
-A complete, cross-platform solution. Supports *animations, layers*.
+A complete, cross-platform solution. Supports *animations, layers, palettes*.
 
 "Pencil":http://www.pencil-animation.org/ (_windows, mac and linux -- free_)
 This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
