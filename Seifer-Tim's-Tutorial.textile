@@ -196,8 +196,9 @@ p. As of right now, your complete Tutorial.as file should look like this:
     {
         public function Tutorial():void
         {
-            super(320,240,MenuState,2,0xff000000,true,0xffffffff);
-            help("Jump", "Shoot", "Nothing");
+             super(320, 240, MenuState, 2)
+	     super.setLogoFX(0xFFFFFFFF);
+             help("Jump", "Shoot", "Nothing");
         }  
     }
 }</pre>
@@ -357,8 +358,6 @@ p. So your MenuState.as file should look like this:
 			txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
 			txt.setFormat(null, 8, 0xFFFFFFFF, "center");
 			this.add(txt);
-            //this.add(new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, 80, "Flixel Tutorial Game", 0xffffffff, null, 16, "center")) as FlxText;
-            //this.add(new FlxText(0, FlxG.height  -24, FlxG.width, 8, "PRESS X TO START", 0xffffffff, null, 8, "center"));
         }
         override public function update():void
         {
