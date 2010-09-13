@@ -34,6 +34,7 @@ Now that we have the template setup, it's time to create a project.
 * Rename "Template.as" to the name of your project
 * In the renamed file, change the two "PROJECT_NAME" to the name you just gave to the file.
 * Open "Preloader.as" and do the same thing
+* Double-click mxmlc under "Targets" go under "Custom Build Command" -> "Arguments" in the right column and replace "$(PROJECT_NAME)" with your project name.
 
 *7 - Build*
 It's finally time to build!
