@@ -493,15 +493,17 @@ p. You may notice that we did not put anything into **lyrHUD** - we'll add score
 
 p. 13. Ah, we forgot the camera. We want the game's _camera_ to follow the _player_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience and we need to _override_ the _update function_ of **FlxState**, so add this _function_ to **PlayState**:
 
-bc. override public function update():void
-        {
-            super.update();
-            _map.collide(_player);
+<pre>
+override public function update():void
+{
+   super.update();
+   _map.collide(_player);
 
-            FlxG.follow(_player,2.5);
-            FlxG.followAdjust(0.5, 0.5);
-            FlxG.followBounds(1,1,640-1,480-1);
-        }
+   FlxG.follow(_player,2.5);
+   FlxG.followAdjust(0.5, 0.5);
+   FlxG.followBounds(1,1,640-1,480-1);
+}
+</pre>
 
 p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **FlxTilemap object**.
 
