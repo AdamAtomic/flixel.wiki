@@ -1,17 +1,5 @@
 _These are basically collections of mini-tutorials, hopefully maybe a dozen at a time, that can be used either for learning or inspiration or reference.  They deal with simple, focused questions about specific implementations.  These are all works in progress but I'm hoping that we can keep these brief, direct and helpful, and maybe even hook them into the new online documentation?  Or even link them into the source code master branch or something.  We'll see!_
 
-h1. *How do I change the background color?*
-
-At any point in your code, even during the "FlxGame constructor":http://flixel.org/docs/org/flixel/FlxGame.html#FlxGame() , you can set "FlxState.bgColor":http://flixel.org/docs/org/flixel/FlxState.html#bgColor to anything you want.  The color format is 0xAARRGGBB; "click here if you need more explanation":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ of the Flash color format.
-
-<pre>FlxState.bgColor = 0xff783629;</pre>
-
-h1. *How do I play music?*
-
-"FlxG":http://flixel.org/docs/org/flixel/FlxG.html has some special stuff set up to help you play music without having to create or name a special looping "FlxSound":http://flixel.org/docs/org/flixel/FlxSound.html file yourself.  One call to "FlxG.playMusic()":http://flixel.org/docs/org/flixel/FlxG.html#playMusic%28%29 will loop a sound file for you until you tell it to stop or play a different song.
-
-<pre>FlxG.playMusic(MyEmbeddedSound);</pre>
-
 h1. *Why isn't anything happening??*
 
 It's really, really easy (I still do it) to simply forget to call super.update() or super.render() whenever you override these methods in your class extensions.  "super" is Flash's way of referring to the class you are extending.  So if you are extending "FlxSprite":http://flixel.org/docs/org/flixel/FlxSprite.html and you add some custom movement code or AI to your "update()":http://flixel.org/docs/org/flixel/FlxSprite.html#update() function, chances are NOTHING WILL HAPPEN if you forget to call super.update() somewhere in that function.
@@ -27,33 +15,120 @@ It's really, really easy (I still do it) to simply forget to call super.update()
 	// updates and stuff for you.
 }</pre>
 
+h1. *How do I change the background color?*
 
+At any point in your code, even during the "FlxGame constructor":http://flixel.org/docs/org/flixel/FlxGame.html#FlxGame() , you can set "FlxState.bgColor":http://flixel.org/docs/org/flixel/FlxState.html#bgColor to anything you want.  The color format is 0xAARRGGBB; "click here if you need more explanation":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ of the Flash color format.
 
-Q - Why are my calculations so unreliable?
-> You may need to factor in the amount of time that it takes Flash and flixel to render the frame.  For example, instead of doing timer--; try timer -= FlxG.elapsed;
+<pre>FlxState.bgColor = 0xff783629;</pre>
 
-Q - How do I add gravity to an object?
-> Set acceleration.y to a positive number (20-800)
+h1. *How do I play music?*
 
-Q - Why won't the camera follow the player character?
-> FlxG.follow(myPlayer);
-> ADVANCED - Can also create a fake focus and follow that instead.
+"FlxG":http://flixel.org/docs/org/flixel/FlxG.html has some special stuff set up to help you play music without having to create or name a special looping "FlxSound":http://flixel.org/docs/org/flixel/FlxSound.html file yourself.  One call to "FlxG.playMusic()":http://flixel.org/docs/org/flixel/FlxG.html#playMusic%28%29 will loop a sound file for you until you tell it to stop or play a different song.
 
-Q - Why does the camera go off the edges of my tilemap?
-> myTilemap.follow();
-> ADVANCED - FlxG.follow(minX,minY,maxX,maxY);
+<pre>FlxG.playMusic(MyEmbeddedSound);</pre>
 
-Q - How do I make my player collide with my tilemap?
-> myTilemap.collide(myPlayer);
-> ADVANCED - What is the difference between FlxCore.collideArray() and FlxG.collideArray()?
+h1. *What is going on with the timing and framerates?*
 
-Q - How do I do Mario-style hold-jumps?
-> EASY PEEZY BRO
+It's really natural to start programming things like this:
 
-Q - How do I make a checkbox?
-> Is just part of button silly!
+<pre>timer++;
+character.x--;</pre>
 
-Q - How do I create a HUD or health bar?
-> Set scrollFactor to (0,0)
-> Add these objects last
-> Create scaling health meters by changing the meter's .origin to (0,0)
+But in Flixel we do things in seconds or pixels per second or units per second.  So just adding or subtracting whole numbers can give some really unpredictable results!  Instead, we keep track of how much time passed and multiply that in.  So if you want to count a timer down, you should use "FlxG.elapsed":http://flixel.org/docs/org/flixel/FlxG.html#elapsed to time it right.
+
+<pre>timer -= FlxG.elapsed;</pre>
+
+h1. *How do I add gravity to an object?*
+
+This is an easy one!  Just set your sprite's "acceleration.y":http://flixel.org/docs/org/flixel/FlxSprite.html#acceleration to a positive number.  Usually somewhere between 50 and 1000 is good, depending on what you're doing.
+
+<pre>var player:FlxSprite = new FlxSprite();
+player.acceleration.y = 600;</pre>
+
+h1. *Why won't the camera follow the player character?*
+
+Flixel isn't MAGIC, bro.  Just call "FlxG.follow()":http://flixel.org/docs/org/flixel/FlxG.html#follow() and pass it the thing you want to follow!
+
+<pre>var player:FlxSprite = new FlxSprite();
+FlxG.follow(player);</pre>
+
+*ADVANCED:* If you need the camera to follow more specific rules instead of just zipping around after the player, you can have it follow a fake focus object instead.  This object can be updated according to player position or events in your game or whatever suits your fickle fancy!
+
+h1. *Why does the camera go off the edges of my tilemap?*
+
+Again, bros, Flixel is not magical!  Thankfully, this is really easy to do too, though there are a couple different ways to tackle it.  You can call "follow()":http://flixel.org/docs/org/flixel/FlxTilemap.html#follow() from your tilemap, or you can call "FlxG.followBounds()":http://flixel.org/docs/org/flixel/FlxG.html#followBounds() and pass it custom coordinates from your tilemap (or elsewhere).
+
+<pre>var tilemap:FlxTilemap = new FlxTilemap();
+tilemap.follow(); //the easy way
+FlxG.follow(0,0,tilemap.width,tilemap.height); //the hard way</pre>
+
+h1. *How do I make my player collide with my tilemap?*
+
+Another easy one - just call "FlxTilemap.collide()":http://flixel.org/docs/org/flixel/FlxTilemap.html#collide() and pass in your player (or other object).
+
+<pre>var tilemap:FlxTilemap = new FlxTilemap();
+var player:FlxSprite = new FlxSprite();
+tilemap.collide(player);</pre>
+
+*ADVANCED:* If you want to collide a bunch of objects against the tilemap, check out FlxTilemap.collideArray(), FlxTilemap.collideArrayX(), and FlxTilemap.collideArrayY().
+
+<pre>var tilemap:FlxTilemap = new FlxTilemap();
+var enemies:Array = new Array();
+
+override public function update():void
+{
+	super.update();
+
+	tilemap.collideArrayX(enemies);
+	tilemap.collideArrayY(enemies);
+}</pre>
+
+h1. *How do I make a checkbox?*
+
+Checkboxes work just like buttons, only you need to do some extra stuff in your button callback.  "FlxButton":http://flixel.org/docs/org/flixel/FlxButton.html has some helpful methods like "on()":http://flixel.org/docs/org/flixel/FlxButton.html#on() and "switchOff()":http://flixel.org/docs/org/flixel/FlxButton.html#switchOff() and "switchOn()":http://flixel.org/docs/org/flixel/FlxButton.html#switchOn() that can help.
+
+<pre>
+public var button:FlxButton;
+
+public void onButton():void
+{
+	if(button.on())
+		button.switchOff();
+	else
+		button.switchOn();
+	//Maybe flip a variable or emit some particles or whatever
+}</pre>
+
+h1. *How do I create a HUD or status overlay?*
+
+These are just normal "FlxSprites":http://flixel.org/docs/org/flixel/FlxSprite.html that have had their scrolling set to zero, so they don't move even though you move or the camera moves or whatever.  You should also add these at the end of the "FlxState constructor":http://flixel.org/docs/org/flixel/FlxState.html#FlxState() so they end up on top of everything.
+
+<pre>	var w:FlxSprite = new FlxSprite(4,4,EmbeddedWeaponImage);
+	w.scrollFactor.x = w.scrollFactor.y = 0;
+	add(w);
+
+	var a:FlxSprite = new FlxSprite(4,4,EmbeddedArmorImage);
+	a.scrollFactor.x = a.scrollFactor.y = 0;
+	add(a);
+}</pre>
+
+*ADVANCED:* You can make a stretchy health bar pretty easily now by creating a 1 pixel wide image, setting its "origin":http://flixel.org/docs/org/flixel/FlxSprite.html#origin to (0,0), and then setting "scale.x":http://flixel.org/docs/org/flixel/FlxSprite.html#scale to the current value in pixels of the bar.  Sounds kinda crazy, but it's simpler in code.
+
+<pre>var frame:FlxSprite = new FlxSprite(4,4);
+frame.createGraphic(50,10); //White frame for the health bar
+frame.scrollFactor.x = frame.scrollFactor.y = 0;
+add(frame);
+
+var inside:FlxSprite = new FlxSprite(5,5);
+inside.createGraphic(48,8,0xff000000); //Black interior, 48 pixels wide
+inside.scrollFactor.x = inside.scrollFactor.y = 0;
+add(inside);
+
+var bar:FlxSprite = new FlxSprite(5,5);
+bar.createGraphic(1,8,0xffff0000); //The red bar itself
+bar.scrollFactor.x = bar.scrollFactor.y = 0;
+bar.origin.x = bar.origin.y = 0; //Zero out the origin
+bar.scale.x = 48; //Fill up the health bar all the way
+add(bar);
+
+bar.scale.x = 24; //Drop the health bar to half</pre>
