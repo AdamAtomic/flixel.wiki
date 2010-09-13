@@ -75,7 +75,7 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 
 _NOTE: Hosted on the forums._
 "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
-"Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459
+"Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459 _(pre version 1.36)_
 "AS3 sfxr":http://flixel.org/forums/index.php?topic=362
 "Making slopes":http://flixel.org/forums/index.php?topic=65
 
