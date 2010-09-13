@@ -1,1 +1,27 @@
-SeiferTim and Darthlupi's Basic Game Tutorial
+h1. *Flixel Basic Game Tutorial*
+
+by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
+
+h2. *I. Introduction*
+
+p. The goal of this Tutorial is to walk you through the process of starting a very basic Flixel Platform Game, while explaining and demonstrate some of the key functions and pieces of Flixel so that you can utilize them for future projects of your own. We will also explore some of the avenues to further expand on the basic concepts to help you explore and learn on your own.
+
+p. Do not be overwhelmed with any of the information in the Getting Started section.  Once you understand the basic concepts we cover there the rest of the tutorial will come together for you nicely.
+
+p. The Tutorial is going to require a few things of you if you intend to get the most out it:
+
+* A computer ( or a very fast abacus )
+* FlashDevelop installed and configured
+** "Flash Develop Configuration Guide":http://www.flashdevelop.org/wikidocs/index.php?title=Configuration
+* Image-editing software that can export PNGs.
+** "PhotoShop":http://www.adobe.com/products/photoshop/photoshop/
+** "Gimp":http://www.gimp.org/ (Free)
+* Some understanding of programming concepts and practices.
+
+p. You are not going to make the next "Cave Story":http://www.miraigamer.net/cavestory/ with this tutorial. However, with some of the items presented within, and with a little ambition to learn more on your own, you should be able to create almost any type of game you want with Flixel.
+
+h2. *II: Getting Started*
+
+# First, you will need to download the "Flixel":http://flixel.org/ framework, and then you can proceed to step 2.
+# Open FlashDevelop. From the menu at the top, click "Project" and choose "New Project..."
+=!http://timsworld.nfshost.com/images/tut_pics/NewProj.png!
