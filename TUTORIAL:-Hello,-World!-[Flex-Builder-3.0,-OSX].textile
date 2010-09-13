@@ -208,8 +208,10 @@ Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it
 
 <pre>package
 {
-	import org.flixel.data.FlxFactory;
-	public class Preloader extends FlxFactory
+
+        import org.flixel.FlxPreloader
+
+	public class Preloader extends FlxPreloader
 	{
 		public function Preloader():void
 		{
