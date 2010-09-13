@@ -1,6 +1,8 @@
+==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
+
 Welcome to the flixel wiki!  Eventually this will be the central site for every flixel tour, tutorial, tip and/or trick ever made by anyone in the history of making things.  For now, it is still in its early stages, but I'm working on setting a basic style and quality standard that should at least help get things started.  If you have already written a tutorial on the forums or on your blog, I hope you will consider taking the time to adapt it to the official wiki, where it can thrive and flourish!
 
-h1. *TOURS & INTRODUCTIONS*
+h1(#introduction). *TOURS & INTRODUCTIONS*
 
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
@@ -11,7 +13,7 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 "Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
 
-h1. *BEGINNER TUTORIALS*
+h1(#beginner). *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
@@ -30,7 +32,7 @@ NOTE: The following tutorials are for slightly older versions of flixel and prob
 "Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(MXMLC)_
 "Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(MXMLC + make)_
 
-h1. *INTERMEDIATE TUTORIALS*
+h1(#intermediate). *INTERMEDIATE TUTORIALS*
 
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
@@ -45,11 +47,11 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 "Making levels in Mappy":http://flixel.org/forums/index.php?topic=211
 "Adding a local save feature and how to use it":http://flixel.org/forums/index.php?topic=317
 
-h1. *ADVANCED TUTORIALS*
+h1(#advanced). *ADVANCED TUTORIALS*
 
 _EVENTUAL SCIENCE??_
 
-h1. *TIP & TRICKS*
+h1(#tips). *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
@@ -60,7 +62,7 @@ _NOTE: Hosted on the forums._
 "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182
 "Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459
 
-h1. *GAMES ON GITHUB*
+h1(#games). *GAMES ON GITHUB*
 
 These are complete, open-source game projects that are available for fork and download here on github.
 
