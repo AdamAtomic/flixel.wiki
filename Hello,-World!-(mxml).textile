@@ -34,7 +34,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 		public function PlayState()
 		{
 			super();
-			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide  text field at position 0,0 (upper left)
+			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
 }</pre>
@@ -142,7 +142,7 @@ h1. *STEP 4: Finally Printing Some Text*
 
 *STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.3.  Then, we're going to add this right below where it says "super()":
 
-<pre>add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide  text field at position 0,0 (upper left)</pre>
+<pre>add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)</pre>
 
 *STEP 4.6:* The resulting file should look like this:
 
@@ -155,7 +155,7 @@ h1. *STEP 4: Finally Printing Some Text*
 		public function PlayState()
 		{
 			super();
-			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide  text field at position 0,0 (upper left)
+			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
 }</pre>
@@ -174,11 +174,17 @@ This should create a "HelloWorld.swf" file. That's it, youre done!
 
 h1. *APPENDIX A: The Flixel Logo*
 
-Don't want to show the flixel logo?  Just want to change its color?  No problem.  Just extend the FlxGame constructor like so:
+Don't want to show the flixel logo? No problem.  Just add this line after the FlxGame constructor:
 
-<pre>super(320,240,PlayState,2,0xff000000,false,0xffffffff);</pre>
+<pre>super(320,240,PlayState,2);
+showLogo = false;</pre>
 
-Note the three new variables - these are the background color, whether or not to show the logo at all, and the logo color.  The format of the colors looks pretty crazy, but it's not too bad - it's a hex (think web colors) representation of 32-bit color values, that is, Red, Green, Blue, and Alpha.  However, the order is a little unpredictable - it's actually *0xAARRGGBB*, _not_ 0xRRGGBBAA like you might expect.
+Want to change the colors?  Try this:
+
+<pre>super(320,240,PlayState,2);
+setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound effect you include in your game</pre>
+
+That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
 
 
 h1. *APPENDIX B: Preloaders*
