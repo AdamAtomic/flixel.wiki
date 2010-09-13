@@ -5,7 +5,8 @@ h1. *TOURS & INTRODUCTIONS*
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
 "What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
-"Great Guide on Where/How to Start":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
+"Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
+"ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(if you are using Flex Builder or FlashDevelop you can skip the MXMLC part!)_
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 
 h1. *BEGINNER TUTORIALS*
@@ -13,9 +14,17 @@ h1. *BEGINNER TUTORIALS*
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
 "Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx _(Flex Builder)_
-_WANTED: identical hello world process for flashdevelop_
 
-"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ _(video!)_
+NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
+"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/
+
+NOTE: The following tutorials are for slightly older versions of flixel and probably need to be updated when they're ported:
+
+"Hello, World!":http://flixel.org/forums/index.php?topic=23.msg79#msg79 _(Flash Develop)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(v1.25, Flex Builder)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=15 _(v1.25, FlashDevelop)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(v1.25, MXMLC)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(v1.25, MXMLC + make)_
 
 h1. *FLIXEL GAMES ON GITHUB*
 
@@ -28,7 +37,13 @@ h1. *INTERMEDIATE TUTORIALS*
 
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
-"Seifer Tim & Darthlupi's Tutorial":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial [forums only]
+_NOTE: Bored?  Port and update a tutorial for the wiki!_
+
+"Adding a Jetpack to the demo game":http://flixel.org/forums/index.php?topic=30
+"Modifying FlxBlock to display specific tiles":http://flixel.org/forums/index.php?topic=39
+"Loading a level layout based on an image":http://flixel.org/forums/index.php?topic=114
+"Adding multiple, configurable keys":http://flixel.org/forums/index.php?topic=93
+"Making levels in Mappy":http://flixel.org/forums/index.php?topic=211
 
 h1. *ADVANCED TUTORIALS*
 
