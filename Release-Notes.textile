@@ -1,10 +1,19 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.34*
+
+<pre>FlxSprites support sprite sheets now using rollover indices.
+If you're using sheets, you NEED to specify the sprite's width if it's square,
+and both width and height if it is not square.  This differs from sprite sheets,
+where you can skip specifying the width altogether if the sprites are square.</pre>
+
 h1. *v1.33*
 
 <pre>FlxCore has a destroy() function called by FlxLayer
 
-FlxButton overrides this function to fix the event problem it was having</pre>
+FlxButton overrides this function to fix the event problem it was having
+
+NOTE: I may have forgotten to properly label 1.33 in FlxG, my apologies!</pre>
 
 h1. *v1.32*
 
