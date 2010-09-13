@@ -12,7 +12,7 @@ h1. *AUTOMATION*
 
 !http://flixel.org/flxpy_workspace.png!
 
-*STEP 4:* Open a terminal, navigate to your workspace folder, and enter this command (where 'MyNewGame' is the name of your new project, e.g. FlxInvaders):
+*STEP 4:* Open a terminal, navigate to your workspace folder, and enter this command, where 'MyNewGame' is the name of your new project (e.g. FlxInvaders):
 
 <pre>python flx.py MyNewGame</pre>
 
