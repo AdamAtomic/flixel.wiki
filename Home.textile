@@ -61,6 +61,7 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 _NOTE: Hosted on the forums._
 "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182
 "Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459
+"AS3 sfxr":http://flixel.org/forums/index.php?topic=362
 
 h1(#games). *GAMES ON GITHUB*
 
