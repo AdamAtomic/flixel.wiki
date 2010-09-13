@@ -14,6 +14,8 @@ Experiencing a bug, or want to help wipe them out?
 Here is where to post about features you would like to see in upcoming flixel versions.
 * "Help Forum":http://flixel.org/forums/index.php?board=1
 Still having problems? Ask the experienced users.
+* "Adobe Resources":http://www.adobe.com/support/documentation/en/flex/
+Adobe provides lot's of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
 
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
