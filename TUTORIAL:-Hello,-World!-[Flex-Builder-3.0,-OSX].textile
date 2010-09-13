@@ -203,6 +203,7 @@ setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound eff
 
 That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
 
+
 h1. *APPENDIX B: Preloaders*
 
 Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file (like in Step 4.1) and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
