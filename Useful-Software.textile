@@ -27,7 +27,7 @@ h2(#tile). Tilemap Editors
 "Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
 A map editor created specifically for flixel. Supports *flixel map format, layers, sprites, parallax* and more.
 
-"FME":http://www.thewasabiproject.com/fme/ (_windows -- free for non-commercial use_)
+"Wasabi M":http://www.thewasabiproject.com/wasabi-m/ (_windows -- free for non-commercial use_)
 A new tile map editor built specifically for flixel.  Supports *flixel map format, layers, sprites, tile stamps* and more.
 
 "Mappy":http://www.tilemap.co.uk/mappy.php (_windows -- free_)
