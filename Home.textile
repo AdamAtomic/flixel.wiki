@@ -58,4 +58,4 @@ h1. *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
-_no articles yet!_
+"flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
