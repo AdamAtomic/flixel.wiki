@@ -1,12 +1,17 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+
+h1. *v2.41* (currently on dev + beta)
+
+<pre>> dev console now just traces frame timing if FlxG.mobile == true</pre>
+
 h1. *v2.40* (currently on dev + beta)
 
-<pre>>fixed another stupid bug, this time with non-solid tilemaps and their bounding boxes</pre>
+<pre>> fixed another stupid bug, this time with non-solid tilemaps and their bounding boxes</pre>
 
 h1. *v2.39* (currently on dev + beta)
 
-<pre>>fixed stupid bug in preloader wooooops</pre>
+<pre>> fixed stupid bug in preloader wooooops</pre>
 
 h1. *v2.38* (currently on dev + beta)
 
