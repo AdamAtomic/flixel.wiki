@@ -15,6 +15,8 @@ Very basic tutorials that just explore the fundamentals of creating a functional
 "Hello, World! [Flex Builder 3.0]":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx
 _WANTED: identical hello world process for flashdevelop_
 
+"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ [video tutorial, Flixel introduction, Flash FDT]
+
 h1. *FLIXEL GAMES ON GITHUB*
 
 These are complete, open-source game projects that are available for fork and download here on github.
