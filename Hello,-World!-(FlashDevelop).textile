@@ -191,29 +191,14 @@ h1. *STEP 4: Finally Printing Some Text*
 !http://flixel.org/tutorials/flashdevelop_helloworld/09.jpg!
 
 
-h1. *APPENDIX A: The Flixel Logo*
-
-Don't want to show the flixel logo? No problem.  Just add this line after the FlxGame constructor:
-
-<pre>super(320,240,PlayState,2);
-showLogo = false;</pre>
-
-Want to change the colors?  Try this:
-
-<pre>super(320,240,PlayState,2);
-setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound effect you include in your game</pre>
-
-That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
-
-
-h1. *APPENDIX B: Preloaders*
+h1. *APPENDIX A: Preloaders*
 
 Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
 
 <pre>package
 {
-	import org.flixel.data.FlxFactory;
-	public class Preloader extends FlxFactory
+	import org.flixel.data.FlxPreloader;
+	public class Preloader extends FlxPreloader
 	{
 		public function Preloader():void
 		{
@@ -227,5 +212,5 @@ HelloWorld must be spelled and capitalized exactly the way your main class is sp
 
 <pre>[Frame(factoryClass="Preloader")] //Tells flixel to use the default preloader</pre>
 
-Now your project will automatically display the default flixel preloader each time it loads, although it will be awfully hard to see it since there isn't much to load in a Hello World app!
+Now your project will automatically display the default flixel preloader and the flixel logo each time it loads, although it will be awfully hard to see it since there isn't much to load in a Hello World app!
 	
