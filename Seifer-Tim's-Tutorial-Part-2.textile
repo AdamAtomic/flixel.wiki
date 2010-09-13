@@ -439,9 +439,9 @@ p. This is telling the system to make a **new FlxLayer object** for each of our 
 
 p. 9. Next, we're going to set up the **Player object**:
 
-bc.             _p = new Player(48, 448);
+bc.             _plr = new Player(48, 448);
 
-p. this is just saying that our **_p variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
+p. this is just saying that our **_plr variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
 
 p. 10. Now we're going to attach the player to the Sprites layer:
 
@@ -504,7 +504,7 @@ p. At this point, your _PlayState.as_ file should look like this:
             lyrSprites = new FlxLayer;
             lyrHUD = new FlxLayer;
 
-            _p = new Player(48, 448);
+            _plr = new Player(48, 448);
             lyrSprites.add(_p);
 
             FlxG.follow(_p,2.5);
@@ -568,7 +568,7 @@ bc.         private var _move_speed:int = 400;
         public function Enemy(X:Number,Y:Number,ThePlayer:FlxSprite):void
         {
             super(ImgEnemy, X, Y, true, true);//Max speeds
-             _p = ThePlayer;
+             _plr = ThePlayer;
             maxVelocity.x = 200;
             maxVelocity.y = 200;
 
@@ -614,7 +614,7 @@ bc.         override public function update():void
                 _hurt_counter -= FlxG.elapsed*3;
             }
 
-7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_p variable** that holds the _Player's id_ that we added to the **PlayState**.
+7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_plr variable** that holds the _Player's id_ that we added to the **PlayState**.
 
 p. What we are doing here is saying that if the _Player's X coordinate_ is less than the _Enemy's X coordinate_ then we need to move the _Enemy_ to the left and change the **facing** for animations.
 
@@ -725,7 +725,7 @@ p. This is what your final _Enemy.as_ class file will look like:
         public function Enemy(X:Number,Y:Number,ThePlayer:Player):void
         {
             super(ImgEnemy, X, Y, true, true);//Max speeds
-            _p = ThePlayer;
+            _plr = ThePlayer;
             maxVelocity.x = 200;
             maxVelocity.y = 200;
             health = 1;
@@ -1275,7 +1275,7 @@ Your _PlayState.as_ should look like this:
                 _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
             }
 
-            _p = new Player(48, 448, _pStars);
+            _plr = new Player(48, 448, _pStars);
             lyrSprites.add(_p);
 
             FlxG.follow(_p,2.5);
