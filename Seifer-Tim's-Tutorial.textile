@@ -146,7 +146,7 @@ p. 14. Now that we are pretty much done with the Tutorial class, now would be a 
 
 bc. import org.flixel.data.FlxFactory;
 
-p. This is importing only one specific class from the flixel library, which saves memory from loading unnecessary classes that will not be used for the particular class.  Now we need to make this class an extension of the class we just imported, just like we extended Tutorial to FlxGame eariler.
+p. This is importing only one specific class from the flixel library, which saves memory from loading unnecessary classes that will not be used for the particular class.  Now we need to make this class an extension of the class we just imported, just like we extended Tutorial to FlxGame earlier.
 
 p. 15. To make this class into an extension of FlxFactory, look for the line that says "public class Preloader".  At the end of this line, add on two words:
 
@@ -159,7 +159,7 @@ p. 16. Add these two lines of code to the constructor function within the class:
 bc. className = "Tutorial";
 super();
 
-p. This is telling the preloader to gather the files from your game into memory and run the loading screen.  Whenever you make your own game, the name of the main class that is set to ALWAYS COMPILE would replace whatever is after className.  This is all that needs to be done for the preloader.  Iit is recommended that you keep this file handy for future usage, since it is very easily transferred.
+p. This is telling the preloader to gather the files from your game into memory and run the loading screen.  Whenever you make your own game, the name of the main class that is set to ALWAYS COMPILE would replace whatever is after className.  This is all that needs to be done for the preloader.  It is recommended that you keep this file handy for future usage, since it is very easily transferred.
 
 p. 17. We're almost done with the initial setup. We need to setup our "MenuState" Class next. Add a new folder to the "src" folder, and name it "com".  Within this newly created folder, make one more folder called "Tutorial". Add a new Class to this folder, and name it "MenuState.as",
 
@@ -200,7 +200,7 @@ p. Before we jump into creating a state we should first explain what a state is 
 p. In this tutorial we are going to create two basic states.  The MenuState, and the PlayState.  The MenuState we will use to create a simple menu for the game, and the PlayState will house all of the logic for object creation, score keeping, and collision checking.
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
-| _You can kind of think of States as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the MenuState track, and they will drive around and around in circles on that track. When we switch to the PlayState, they will teleport over to the PlayState track, which is larger and has more checkpoints and obsticles than the MenuState. When the player dies or quits the game, they get teleported back to the MenuState track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc._ |
+| _You can kind of think of States as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the MenuState track, and they will drive around and around in circles on that track. When we switch to the PlayState, they will teleport over to the PlayState track, which is larger and has more checkpoints and obstacles than the MenuState. When the player dies or quits the game, they get teleported back to the MenuState track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc._ |
 
 p. _If any of this confuses you, you will feel better once we dig in and start going over the states.  If at the end you are still confused, consume the pill that comes with this tutorial, and everything will feel much better._
 
