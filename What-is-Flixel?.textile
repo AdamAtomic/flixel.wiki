@@ -1,15 +1,12 @@
-[b]What is flixel?[/b]
-
-[b]flixel[/b] is a free Actionscript (Flash) library that I distilled from a variety of Flash games that I've worked on over the last couple years, including [url=http://adamatomic.com/gravity]Gravity Hook[/url] and [url=http://adamatomic.com/fathom]Fathom[/url].  [b]It's primary function is to provide some useful base classes that you can extend to make your own game objects.[/b]
+*flixel* is a free Actionscript (Flash) library that I distilled from a variety of Flash games that I've worked on over the last couple years, including "Gravity Hook":http://adamatomic.com/gravity, "Fathom":http://adamatomic.com/fathom and "Canabalt":http://www.adamatomic.com/canabalt .  *Flixel's primary function is to provide some useful base classes that you can easily extend to make your own basic game objects.*
 
 For example, FlxGame.as provides a basic game object that includes global volume control and a way to manage gameplay states.  FlxSprite.as provides a bunch of collision code, velocity and acceleration options, and an optimized render path (approx. 10x faster than the normal Flash vector renderer).  FlxEmitter.as provides a class for quickly and easily creating cool particle effects.
 
-[b]flixel[/b] comes with full documentation for the API and a sparsely commented example game, [i]free for partial, full, personal and commercial use.[/i]
+*flixel* is [i]free for partial, full, personal and/or commercial use.[/i]
 
-[url=http://flixel.org/index.html#games][b]Click here to play a bunch of games made with Flixel![/b][/url]
+*"Click here to play a bunch of games made with Flixel!":http://flixel.org/index.html#games *
 
-
-[b]Some of flixel's native features include:[/b]
+h1. *Features*
 
 • Really fast renderer (5000+ sprites on modern PCs)
 • Tilemaps
@@ -27,24 +24,24 @@ For example, FlxGame.as provides a basic game object that includes global volume
 • Simple special effects like screen flashes and fades
 
 
-[b]Who can use flixel?[/b]
+h1. *Who can use flixel?*
 
-Anybody!  [b]flixel[/b] is released with [url=http://en.wikipedia.org/wiki/MIT_License]the MIT License[/url], which as far as I understand it means you can use any of these files for anything you want, commercial or not.  You only need to redistribute the license if you are redistributing source code that includes any of my work, because the license has that clause for like "if this messes up your computer then you can't blame me" or whatever.
-
-
-[b]Can I use X, Y or Z flash modules/plugins/classes/extensions with flixel?[/b]
-
-As far as I know, yes.  As long as they are Actionscript 3 compatible, they should work fine.  If they are based on Movieclips instead of Sprites, you may have to do some fiddling, but [b]flixel[/b] is just a framework that sits on top of flash.display.sprite, so you can do pretty much whatever you want (including using normal Flash widgets like text inputs, etc).
+Anybody!  *flixel* is released with "the MIT license":http://en.wikipedia.org/wiki/MIT_License , which as far as I understand it means you can use any of these files for anything you want, commercial or not.  You only need to redistribute the license if you are redistributing source code that includes any of my work, because the license has that clause for like "if this messes up your computer then you can't blame me" or whatever.
 
 
-[b]Special Thanks to...[/b]
+h1. *Can I use X, Y or Z flash modules/plugins/whatever with flixel?*
+
+As far as I know, yes.  As long as they are Actionscript 3 compatible, they should work fine.  If they are based on Movieclips instead of Sprites, you may have to do some fiddling, but *flixel* is just a framework that sits on top of flash.display.sprite, so you can do pretty much whatever you want (including using normal Flash widgets like text inputs, etc).
+
+
+h1. *Special Thanks to...*
 
 Ivan Safrin created nanodoc, tested flixel, and a couple years ago taught me Actionscript.
 
-[url=http://dbsoundworks.com]Danny B[/url] created all the music for Gravity Hook, Fathom, and Mode, and he also created the signature flixel logo riff.  One of the few humans I can stand to collaborate with!
+"Danny B":http://dbsoundworks.com created all the music for Gravity Hook, Fathom, and Mode, and he also created the signature flixel logo riff.  One of the few humans I can stand to collaborate with!
 
-[url=http://bekahs.com]Bekah[/url] is my oh-so-hot wife, who for some reason tolerates the insane amount of free time that I spend making games, and was especially cool about The Flixel Weekend, where I built all of v1.0 [i]and[/i] mode in about 2 days.
+"Bekah":http://bekahs.com/ is my oh-so-hot wife, who for some reason tolerates the insane amount of free time that I spend making games, and was especially cool about The Flixel Weekend, where I built all of v1.0 _and_ mode in about 2 days.
 
-[url=http://www.farbs.org/]Farbs[/url] explained how to get rid of some really nasty hacks in the flixel code.
+"Farbs":http://www.farbs.org/ explained how to get rid of some really nasty hacks in the flixel code.
 
-Obviously big thanks to the flixel community for all the feedback, bug checks, suggestions, tutorials, and good vibes.
+Obviously big thanks to the flixel community (Tim and Martin especially!  you guys rock) for all the feedback, bug checks, suggestions, tutorials, and good vibes.
