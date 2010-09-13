@@ -98,6 +98,7 @@ _NOTE: Hosted on the forums._
 * "Fast pixel precise collision detection":http://flixel.org/forums/index.php?topic=1043
 * "Syntax highlighting for Xcode":http://ha.reesun.me/as3-in-xcode/
 * "Template document for Xcode":http://ha.reesun.me/flixel-template-for-xcode/
+* "FLEX SDK Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
 
 h1(#games). *GAMES ON GITHUB*
 
