@@ -119,6 +119,7 @@ These are complete, open-source game projects that are available for forking and
 * FlxBlur by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxBlur | "Play":http://flixel.org/flxblur)
 * Refuge by "noonat":http://github.com/noonat ("View code":http://github.com/noonat/refuge | "Play":http://noonat.phuce.com/refuge)
 * Flixel Primer by "Pixelate":http://github.com/pixelate ("View code":http://github.com/pixelate/flixel_primer | "Tutorial":http://www.creativeapplications.net/flash/flixel-2-tutorial-flash-tutorials-games/)
+* Eden Island by "cai":http://github.com/brandoncash ("View code":http://github.com/brandoncash/eden-island | "Play":http://playground.brandoncash.net/island/)
 
 
 ==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
