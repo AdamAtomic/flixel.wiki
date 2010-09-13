@@ -23,7 +23,7 @@ h2(#contents). Contents:
 
 h2(#playcreate). IV: Getting Ready for the PlayState
 
-p. As you now know, the **MenusState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
+p. As you now know, the **MenuState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
 
 p. Before we create this wonderful _class file_, we should create some content to add to it.
 
@@ -35,7 +35,7 @@ h3(#player). The Player
 
 p. For our Tutorial, and probably for most games made with "**Flixel**":flixel, you're going to be dealing with "**Sprites**". Essentially, a _sprite_ is simply an object that will be on the screen for the player to interact with in some way. The little guy that the player moves and jumps and collects stuff is the **Player sprite**. **Enemies** that the **Player** can collide with are also _sprites_. For the most part, _Sprites_ behave independently of one another (except when colliding), but we have to define how each type of _sprite_ will move, look, and interact with the game.
 
-p. To create our *Player Class*, we want to first create the graphics for our **Player**. Open up your _"Image Editor"(Photoshop, Gimp, etc.)_, and create a _new document_ that is 128 x 16 pixels. Our Player is not going to be a 128 pixel wide graphic on the screen - he's only really going to be 16 x 16, however, "**Flixel**":flixel makes it very easy to create animations by splitting up images into equal-size squares. We're going to create 8 frames of our player's animation.
+p. To create our *Player Class*, we want to first create the graphics for our **Player**. Open up your _"Image Editor" (Photoshop, Gimp, etc.)_, and create a _new document_ that is 128 x 16 pixels. Our Player is not going to be a 128 pixel wide graphic on the screen - he's only really going to be 16 x 16. However, "**Flixel**":flixel makes it very easy to create animations by splitting up images into equal-size squares. We're going to create 8 frames of our player's animation.
 
 p. You can learn and practice making sprites, but its more of an art than a science. Here's the graphic Darthlupi created for this tutorial, feel free to use it or copy it:
 
