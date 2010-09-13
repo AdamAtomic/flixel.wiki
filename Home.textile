@@ -16,7 +16,8 @@ h1. *BEGINNER TUTORIALS*
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
 "Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx _(Flex Builder)_
-_WANTED: Mirror Hello World walkthroughs for flashdevelop and mxmlc!_
+"Hello, World!":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop _(FlashDevelop)_
+_WANTED: Mirror Hello World walkthroughs for -flashdevelop- and mxmlc!_
 "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 [[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
 
