@@ -138,10 +138,10 @@ p. Remember when we were creating our _player's graphic_, and we made a layout f
 
 bc. addAnimation("normal", [0, 1, 2, 3], 10);
 addAnimation("jump", [2]);
-addAnimation("attack", [4,5,6],10);
+addAnimation("attack", [4, 5, 6],10);
 addAnimation("stopped", [0]);
-addAnimation("hurt", [2,7],10);
-addAnimation("dead", [7,7,7],5);
+addAnimation("hurt", [2, 7], 10);
+addAnimation("dead", [7, 7, 7], 5);
 
 10:  Finally, we'll set "facing" to RIGHT, which says that the player is facing -you guessed it- to the right:
 
