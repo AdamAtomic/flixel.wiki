@@ -1,0 +1,121 @@
+So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
+
+The first, most basic project you can make is, of course, Hello World!
+
+*STEP 1:*  Open Flex Builder, and create a new project by clicking File->New->ActionScript Project...
+
+!http://flixel.org/tutorials/eclipse_helloworld/01.jpg!
+
+...and giving your new project an appropriate name...
+
+!http://flixel.org/tutorials/eclipse_helloworld/02.jpg!
+
+...then hit 'Finish' and you should see something like this:
+
+!http://flixel.org/tutorials/eclipse_helloworld/03.jpg!
+
+
+> Add flixel to your project by highlighting the project folder, and either right-clicking
+or hitting the File menu and selecting Properties.  This will open the Project Properties dialog.
+Find "ActionScript Build Path" in the list on the left and select it.  In the ActionScript
+Build Path dialog, press "Add Folder…" to open the file browser.  Browse to the flixel folder, highlight it,
+and press "Choose".  Now your project can use Flixel!
+
+> So Eclipse will generate a main class file something like this:
+
+package {
+	
+	public class HelloWorld extends Sprite
+	{
+		public function HelloWorld():void
+		{
+
+		}
+	}
+}
+
+	- We are going to add three lines of code.
+	- First, between the package declaration and the class declaration, we add this line of code:
+		> import org.flixel.*; //Allows you to refer to flixel objects in your code
+	- Then, right below that, we add this:
+		> [SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+	- Then inside the class constructor, we add this line of code:
+		> super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
+	- The resulting file should look like this:
+
+package {
+	
+	import org.flixel.*; //Allows you to refer to flixel objects in your code
+	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+
+	public class HelloWorld extends FlxGame
+	{
+		public function HelloWorld():void
+		{
+			super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
+		}
+	}
+}
+
+> Almost done!  All we have to do is create a FlxState object.  FlxStates are states of the game; usually divided into things like menus, gameplay, game over screens, etc.  To create a new FlxState, select File->New->ActionScript Class, and enter PlayState in the Name field, and FlxState in the SuperClass field.  Then hit Finish.
+
+> This will generate a file like this:
+
+package
+{
+	public class PlayState extends FlxState
+	{
+		public function PlayState()
+		{
+			super();
+		}
+	}
+}
+
+> We are going to add two lines of code - first, we import flixel just like in the main file.  Then, we add this line:
+	> add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at position 0,0 (upper left)
+
+package
+{
+	import org.flixel.*;
+
+	public class PlayState extends FlxState
+	{
+		public function PlayState()
+		{
+			super();
+			add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at 0,0 (upper left)
+		}
+	}
+}
+
+> That's it!  Hit the run button to build your file and 
+
+> want to use the preloader?  do this:
+	- create a new actionscript class "Preloader.as" in your source folder
+	- Preloader.as should contain the following code:
+
+package
+{
+	import org.flixel.data.FlxFactory;
+	public class Preloader extends FlxFactory
+	{
+		public function Preloader():void
+		{
+			className = "MyProjectName";
+			super();
+		}
+	}
+}
+	
+	- where, not surprisingly, MyProjectName is the exact name of your main game class (e.g. "Canabalt")
+	- finally, add this line of code to your main project file, right below the [SWF(width=…] line:
+		> [Frame(factoryClass="Preloader")] //Tells flixel to use the default preloader
+
+> FLEXBUILDER SPECIFIC - want to get rid of annoying Default.css warning?
+	- add empty "Default.css" file to your source folder
+	- add "-defaults-css-url Default.css" to additionalCompilerArguments in line 3 of .actionScriptProperties
+
+> Don't want to show the 'F' logo at startup?  Just alter the FlxGame constructor in your main file like so:
+	- super(320,240,PlayState,2,0xff000000,false);
+	
