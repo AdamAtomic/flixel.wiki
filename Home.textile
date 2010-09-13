@@ -63,7 +63,7 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 "flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 _NOTE: Hosted on the forums._
-"Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182
+"Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
 "Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459
 "AS3 sfxr":http://flixel.org/forums/index.php?topic=362
 
