@@ -496,12 +496,12 @@ p. 13. Ah, we forgot the camera. We want the game's _camera_ to follow the _play
 <pre>
 override public function update():void
 {
-   super.update();
-   _map.collide(_player);
+    super.update();
+    _map.collide(_player);
 
-   FlxG.follow(_player,2.5);
-   FlxG.followAdjust(0.5, 0.5);
-   FlxG.followBounds(1,1,640-1,480-1);
+    FlxG.follow(_player,2.5);
+    FlxG.followAdjust(0.5, 0.5);
+    FlxG.followBounds(1,1,640-1,480-1);
 }
 </pre>
 
@@ -726,21 +726,25 @@ bc. if (_hurt_counter > 0)
 
 p. 10. Next we will want to _override_ the **hitFloor function** that is part of the **FlxCore Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitFloor** so we call the **super.hitFloor()** .
 
-bc. override public function hitFloor(Contact:FlxCore=null):Boolean
-        {
-            _can_jump = true;
-            return super.hitFloor();
-        }
+<pre>
+override public function hitFloor(Contact:FlxCore=null):Boolean
+{
+     _can_jump = true;
+     return super.hitFloor();
+}
+</pre>
 
 p. 11.  Finish up the **Enemy Class** by _overriding_ the _hurt function_ just like the **Player Class** does, and closing the Class and Package definitions.
 
-bc. override public function hurt(Damage:Number):void
+<pre>
+        override public function hurt(Damage:Number):void
         {
             _hurt_counter = 1;
             return super.hurt(Damage);
         }       
     }
 }
+</pre>
 
 p. This is what your final _Enemy.as_ class file will look like:
 
