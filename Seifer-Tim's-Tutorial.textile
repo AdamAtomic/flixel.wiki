@@ -116,23 +116,30 @@ p. We do this by using "super" within the Tutorial function.
 
 p. So, underneath where it says:
 
-<pre> public function Tutorial():void
+bc. public function Tutorial():void
       {
-</pre>
 
-p. Add this line of code:
 
-<pre> super(320,240,MenuState,2,0xff000000,true,0xffffffff);</pre>
+p. Add these 2 lines of code:
+
+bc. super(320,240,MenuState,2);
+super.setLogoFX(0xFFFFFFFF);
 
 p. As you type this, FlashDevelop should pop up a tooltip to help you see what each parameter is.
 
 p. You can also look up the FlxGame Class in the Flixel documentation, and see something like this:
 
-<pre>function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint, BGColor : Number, ShowFlixelLogo : Boolean, FlixelColor : Number, FlixelSound : Class, Frame : Class, ScreenOffsetX : uint, ScreenOffsetY : uint)</pre>
+bc.function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint)
 
 p. So, the first parameter we send over is "GameSizeX", or the width of the game in pixels. We defined it as 320. Next is "GameSizeY", or the height of the game in pixels, which we set to 240.
 
-p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big. "BGColor" is the background color of our game. We set it to black. Colors in Flixel are usually expressed in this way: "0xAARRGGBB" where "AA" is the "alpha transparency", "RR" is red, "GG" is green, and "BB" is blue. Next, "ShowFlixelLogo" is set to "true", and the "FlixelColor" is set to white. When the game starts, we want to see the Flixel logo as white on black. The other parameters are optional, so we're not going to pass them.
+p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big.
+
+p. Next, we call the setLogoFX function in FlxGame. This controls the appearance of the Flixel Logo that appears when the game first starts. We're setting the color to white.
+
+bc. super.setLogoFX(0xFFFFFFFF);
+
+p. Colors in Flixel are usually expressed in this way: "0xAARRGGBB" where "AA" is the "alpha transparency", "RR" is red, "GG" is green, and "BB" is blue.  When the game starts, we want to see the Flixel logo as white on black. 
 
 p. _(Note: For a more in depth explanation of colors in Actionscript, visit "this article":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ )_
 
@@ -249,23 +256,32 @@ bc. override public function MenuState():void
 
 p. 5. Next, we're going to display the name of our game on the Menu, with something that tells the player how to start the game. When you have a better grasp of using Sprites, sounds, and special effects, you can put a logo or something else on the menu screen. For now, we'll just use the FlxText Class. Within the MenuState Constructor, add this code:
 
-bc. this.add(new FlxText(0,(FlxG.width/2) - 80, FlxG.width, 80, "Flixel Tutorial Game", 0xffffffff, null, 16,"center")) as FlxText;
+bc. var txt:FlxText
+	txt = new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, "Flixel Tutorial Game")
+	txt.setFormat(null,16,0xFFFFFFFF,"center")
+	this.add(txt);
 
 p. Lets take a look at what this is doing.
 
-p. First, "this.add()" is essentially saying "take something and attach it to 'this'". "This" is sort of a shortcut to refer to the current object in AS3. In our case, "This" refers to the instance of MenuState that is currently open and running through this Constructor.
-
-p. Now, we're also passing it an object. The "new FlxText()" is going to create a new FlxText object. We're going to pass it some parameters, and then our new FlxText object is going to be attached to our MenuState.
+p. First, we declare a variable to store our FlxText initialization.  This is necessary because FlxText has further formatting options that are not part of the constructor.  Now, we're also passing it an object. The "new FlxText()" is going to create a new FlxText object. We're going to pass it some additional parameters via the setFormat function inside FlxText, and then our new FlxText object is going to be attached to our MenuState.
 
 p. By looking up the FlxText Class and it's constructor in the "Documentation":http://www.ivansafrin.com/nanodoc/flixel/, we can see what parameters it's expecting:
 
 bc. function FlxText (X : Number, Y : Number, Width : uint, Text : String)
 
-p. We're passing: 0,(FlxG.width/2) - 80, FlxG.width, "Flixel Tutorial Game", which should place our text, "Flixel Tutorial Game", in white, at the center of the screen (roughly).
+p. We're passing: 0,(FlxG.width/2) - 80, FlxG.width, "Flixel Tutorial Game", which should place our text, "Flixel Tutorial Game", near the center of the screen. Next, we call FlxText's setFormat function to set the height, color and alignment of the text:
+
+bc. txt.setFormat(null, 8, 0xFFFFFFFF, "center");
+
+p. Last, "this.add()" is essentially saying "take something and attach it to 'this'". "This" is sort of a shortcut to refer to the current object in AS3. In our case, "This" refers to the instance of MenuState that is currently open and running through this Constructor.
+
+
 
 p. 6. Lets also tell the player how to start the game. In a new line right under our other text, add:
 
-bc. this.add(new FlxText(0, FlxG.height  -24, FlxG.width, 8, "PRESS X TO START", 0xffffffff, null, 8, "center"));
+bc. txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
+	txt.setFormat(null, 8, 0xFFFFFFFF, "center");
+	this.add(txt);
 
 p. This should add the text "PRESS X TO START" near the bottom of the screen in white, and in a smaller point size. That's all we want to do in MenuState's Constructor.
 
@@ -326,19 +342,27 @@ p. If you try out your game now, you'll be able to see the menu come up, and fla
 
 p. So your MenuState.as file should look like this:
 
-bc. package com.Tutorial
+<pre> package com.Tutorial
 {
     import org.flixel.*;
     public class MenuState extends FlxState
     {
         override public function MenuState():void
         {
-            this.add(new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, 80, "Flixel Tutorial Game", 0xffffffff, null, 16, "center")) as FlxText;
-            this.add(new FlxText(0, FlxG.height  -24, FlxG.width, 8, "PRESS X TO START", 0xffffffff, null, 8, "center"));
+			var txt:FlxText
+			txt = new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, "Flixel Tutorial Game")
+			txt.setFormat(null,16,0xFFFFFFFF,"center")
+			this.add(txt);
+			
+			txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
+			txt.setFormat(null, 8, 0xFFFFFFFF, "center");
+			this.add(txt);
+            //this.add(new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, 80, "Flixel Tutorial Game", 0xffffffff, null, 16, "center")) as FlxText;
+            //this.add(new FlxText(0, FlxG.height  -24, FlxG.width, 8, "PRESS X TO START", 0xffffffff, null, 8, "center"));
         }
         override public function update():void
         {
-            if (FlxG.keys.pressed("X"))
+            if (FlxG.keys.X)
             {
                 FlxG.flash(0xffffffff, 0.75);
                 FlxG.fade(0xff000000, 1, onFade);
@@ -350,6 +374,6 @@ bc. package com.Tutorial
             FlxG.switchState(PlayState);
         }
     }
-}
+}</pre>
 
 p. Stay tuned for the next part where we discuss the PlayState, and creating your Sprites!
