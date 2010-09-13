@@ -43,6 +43,8 @@ h1. *INTERMEDIATE TUTORIALS*
 
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
+"Generating a Basic Template With flx.py":http://wiki.github.com/AdamAtomic/flixel/generating-a-basic-template-with-flxpy
+
 _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 "Adding a Jetpack to the demo game":http://flixel.org/forums/index.php?topic=30
