@@ -39,6 +39,6 @@ _EG: ~/Desktop/PROJECT_NAME/PROJECT_NAME.swf_
 
 ////////////////////////
 
-*If you're stuck, shout out on the forum for hand.*
+*If you're stuck, shout out on the forum for hand.* *If you think the code in the installers could be updated, give me a shout and I'll get to it.*
 
 "~Hareesun":http://ha.reesun.me/
