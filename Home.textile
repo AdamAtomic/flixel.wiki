@@ -108,7 +108,7 @@ A java based tile editor. *No flixel output plug-in*.
 
 h2. Audio related
 
-_NOTE: These are all free tools, there is so many audio software out there that listing them here would be ridiculous.
+_NOTE: These are all free tools, there is so many audio software out there that listing them here would be ridiculous._
 
 "Audacity":http://audacity.sourceforge.net/ (_all platforms -- free_)
 Audio editor with multi-track support.
