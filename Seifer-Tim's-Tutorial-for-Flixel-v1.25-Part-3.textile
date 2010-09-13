@@ -11,7 +11,7 @@ h2(#contents). Contents:
 |\3=. **PART 2** |
 |^. "IV. Getting Ready for the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playcreate ==<br>==    "i. Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#player ==<br>==    "ii. Tilemaps - Creating the Game World":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#tilemaps ==<br>==    "iii. Setting up the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstate |^. "V. Adding the Enemy to the Game":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#enemy |^. "VI. Fighting the Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerattack ==<br>==    "i. Make the Weapon":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerweapon ==<br>==    "ii. Equip the Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerequip ==<br>== "iii. Update the PlayState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstateupdate |
 |\3=. **PART 3** |
-| "VII. The Enemies Fight Back!":#enemyattack | "VIII. Keeping Score":#score ==<br>== "i.  Health":#playerhealth | "IX. Spawning Enemies":#spawn | 
+|^. "VII. The Enemies Fight Back!":#enemyattack |^. "VIII. Keeping Score":#score ==<br>== "i.  Health":#playerhealth |^. "IX. Spawning Enemies":#spawn | 
 
 h2(#enemyattack). VII: The Enemies Fight Back!
 
@@ -238,7 +238,7 @@ p. 5.  Now we want to _update_ our _hearts_ if the _player_ ever gets _hurt_ . S
 
 bc. var _old_health:uint = _p.health;
 
-6: After **super()** and after all the _collision_ checks, we want to see if the player's _health_ changed - and if it did, we're going to _redraw_ our _hearts_ to show all the ones that are '_empty_ ': 
+p. 6. After **super()** and after all the _collision_ checks, we want to see if the player's _health_ changed - and if it did, we're going to _redraw_ our _hearts_ to show all the ones that are '_empty_ ': 
 
 bc.             if(_p.health != _old_health)
             {
@@ -256,3 +256,165 @@ bc.             if(_p.health != _old_health)
             }
 
 p. The final thing you want to do is to open up _Player.as_ and change **"_maxHealth"** from **"private"** to **"public"** , and then that's it! Now you can watch your _Ninja's health_ fall away with each hit!
+
+p>. "Back to Contents":#contents
+
+h2(#spawn). IX: Spawning Enemies
+
+p. Sure, you can populate your levels with pre-placed _enemies_ , but what if you want your _enemies_ to constantly flood onto the _screen_? Well, we're going to add some +enemy spawn-points+ to do just that!
+
+p. 1. First thing to do is to create a _new class_ named **Spawner** that **extends FlxSprite**, and _imports_ all of "Flixel":flixel , as usual.
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class Spawner extends FlxSprite
+    { </pre>
+
+p. 2. Create and _embed_ a _new image_ to represent the **Spawner** on the _screen_.  In this example we are using an image that looks like a doorway to the BEYOND.
+!http://darthlupi.com/images/Spawner.png!
+
+bc.         [Embed(source = '../../data/Spawner.png')] private var ImgSpawner:Class;
+
+p. 3. As you should know by now, we are going to need to _declare_ some _variables_.  This _Class_ will need _variables_  to reference the _Player_ , the _Enemies_ , and _EnemyStars_ that are all created in the **PlayState** .  Also , we are setting up another _counter_ for _Enemy_ creation.
+
+bc.         private var _p:Player;
+        private var _e:FlxArray;    
+        private var _eStars:FlxArray;        
+        private var _create_counter:Number = 5;
+
+p. 4. Now we setup our **Constructor** allowing for the passing of the _Player_ , _Enemies_ **FlxArray** , and _EnemyStars arrays_ from the **PlayState** to the _private variables_ we _declared_ above.
+
+bc.         public function Spawner(X:Number, Y:Number, Enemies:FlxArray,ThePlayer:Player,Stars:FlxArray):void
+        {
+            super(ImgSpawner, X, Y, true, true);
+            _e = Enemies;
+            _p = ThePlayer;
+            _eStars = Stars;
+        }
+
+p. 5. The **update function** should be VERY familiar to you by this point.  So familiar, in fact, the following explanation may induce vomiting.  As you can see, we are overriding **FlxSprite's update function** , calling the _parent Class_ **FlxSprite's update function**, and then we have a _counter_ that runs every five seconds and calls the **spawn function** to create new baddies!
+
+<pre>         override public function update():void
+        {
+            super.update();
+
+            if (_create_counter > 0)
+            {
+                _create_counter -= FlxG.elapsed;
+            }    
+            if(_create_counter <= 0)
+            {
+                _create_counter = 5;
+                spawn();
+            }             
+        } </pre>
+
+6. The **spawn function** works very similiar to the _ninja star_ creating functions you setup for the **Player** and **Enemy Classes**.  It loops through all _indexes_ in the **_e FlxArray** which will contain all of the _enemies_ , and then either _resets_ them if they are there and _exist_ is _false_ , or it adds a _new Enemy_ to that array!
+
+<pre>         private function spawn():void
+        {
+            for (var i:uint = 0; i < _e.length; i++)
+            {
+                if(!_e[i].exists)
+                {
+                    _e[i].reset(x, y);
+                    return;
+                }
+            }
+            var enemy:Enemy = new Enemy(x, y , _p,_eStars);
+            _e.add(PlayState.lyrSprites.add(enemy) );    
+        }        
+
+    }
+
+} </pre> 
+
+p. If you are a super genius, then you will remember that we never added a **reset function** the **Enemy class**!  How can we reset the _Enemy_ in this **Spawner Class** if it doesn't exist?  Why, we create the **reset function** !
+
+p. Add this to  your **Enemy class** after the last _function_ . That last function should be the _override_ of the **kill function**.
+
+bc.         public function reset(X:Number, Y:Number):void
+        {
+            x = X;
+            y = Y;
+            dead = false;
+            exists = true;
+            visible = true;
+            play("normal");
+        }
+
+p. Finally, in order to create the **Spawner object** you will need to modify the **PlayState class**, so go ahead and open up your **PlayState class** for editing and do the following:
+
+p. 1.  We will first want to declare a **new FlxArray** to contain any _Spawners_ you would like to create.
+
+bc.         private var _spawners:FlxArray;
+
+p. 2.  The last thing to modify in the **PlayState class** is adding a _Spawner_ to a _layer_ .  We need to pass in the **FlxArray** that contains the _Enemies_ , the _variable_ representing the _Player_ , and finally the **FlxArray** that holds the _EnemyStars_ .  To do this we have to add the following the very end of the **PlayState constructor** .
+
+bc.            _spawners = new FlxArray;
+            _spawners.add(lyrStage.add(new Spawner(432, 320, _e,_p,_eStars)));   
+
+p. Run it, and enjoy the many new enemies!
+
+p. This is what your final **Spawner class** will look like:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class Spawner extends FlxSprite
+    {
+        [Embed(source = '../../data/Spawner.png')] private var ImgSpawner:Class;
+
+        private var _p:Player;
+        private var _e:FlxArray;    
+        private var _eStars:FlxArray;        
+        private var _create_counter:Number = 5;
+
+        public function Spawner(X:Number, Y:Number, Enemies:FlxArray,ThePlayer:Player,Stars:FlxArray):void
+        {
+            super(ImgSpawner, X, Y, true, true);
+            _e = Enemies;
+            _p = ThePlayer;
+            _eStars = Stars;
+        }
+
+        override public function update():void
+        {
+            super.update();
+
+            if (_create_counter > 0)
+            {
+                _create_counter -= FlxG.elapsed;
+            }    
+            if(_create_counter <= 0)
+            {
+                _create_counter = 5;
+                spawn();
+            }              
+
+        }
+
+        private function spawn():void
+        {
+            for (var i:uint = 0; i < _e.length; i++)
+            {
+                if(!_e[i].exists)
+                {
+                    _e[i].reset(x, y);
+                    return;
+                }
+            }
+            var enemy:Enemy = new Enemy(x, y , _p,_eStars);
+            _e.add(PlayState.lyrSprites.add(enemy) );    
+        }        
+
+    }
+
+} </pre>
+
+p. At this point there should be enough detailed information for you to be able to create your own little game.
+
+p>. "Back to Contents":#contents
