@@ -35,7 +35,7 @@ p. To create our *Player Class*, we want to first create the graphics for our **
 p. You can learn and practice making sprites, but its more of an art than a science. Here's the graphic Darthlupi created for this tutorial, feel free to use it or copy it:
 !http://timsworld.nfshost.com/images/tut_pics/Player.png!
 
-Lets break down this image so we can see what we actually have:
+!Lets break down this image so we can see what we actually have:
 !http://timsworld.nfshost.com/images/tut_pics/ninja_pic.png!
 
 p. When this graphic is going to be loaded into "Flixel":flixel, it will be assigned a number for each 16x16 block, starting at 0 - which you can see above.
@@ -101,13 +101,13 @@ bc. loadGraphic(ImgPlayer, true, true, 16, 16);
 
 p. FlashDevelop should pop up the constructor as you type this in:
 
-bc. public function loadGraphic(Graphic:Class,Animated:Boolean=false,Reverse:Boolean=false,Width:uint=0,Height:uint=0,Unique:Boolean=false):FlxSprite
+bq. public function **loadGraphic** ( **Graphic**  : Class , **Animated**  : Boolean , **Reverse**  : Boolean , **Width**  : uint , **Height**  : uint , **Unique** : Boolean )
 
-p. So lets walk though what's happening here: We're passing our image (ImgPlayer) as "Graphic". We're then passing "true" for the Animated boolean, because we will in fact be animating the sprite.  Next is the Reverse Boolean is set to true; this is telling FlxSprite that our image is reversible to represent facing left or right on screen. Width and Height are set to 16, and the last parameter, "Unique" sets whether or not the graphic should be a unique instance in the graphics cache. It's set to false be default, and we'll leave it that way.
+p. So lets walk though what's happening here: We're passing our image +ImgPlayer+ as "Graphic". We're then passing +true+ for the "Animated" boolean, because we will in fact be animating the sprite.  Next is the "Reverse" Boolean is set to +true+ ; this is telling FlxSprite that our image is reversible to represent facing left or right on screen. "Width" and "Height" are set to +16+, and the last parameter, "Unique" sets whether or not the graphic should be a unique instance in the graphics cache. Because we stop our parameter sending at height, It is set to false be default, and we'll leave it that way.
 
 p. 8.  Next, we're going to initialize our _player_ with a bunch of information. The **FlxSprite class** is already setup with a lot of _variables_ that we can use for various things:
 
-bc. //Max speeds
+bc.             //Max speeds
             maxVelocity.x = 200;
             maxVelocity.y = 200;
             //Set the player health
@@ -122,7 +122,7 @@ bc. //Max speeds
             offset.x = 4;
             offset.y = 2;
 
-p. Now, we're adding bunch of stuff at once. Basically, what we're saying is this: when we create a Player object in our game, we're going to send it the X, Y coordinates where we want the Player to start on the screen, and then we're going to se all of these variables to these specific values instantaneously and before the Player can do anything else.
+p. Now, we're adding bunch of stuff at once. Basically, what we're saying is this: when we create a Player object in our game, we're going to send it the X, Y coordinates where we want the Player to start on the screen, and then we're going to set all of these variables to these specific values instantaneously and before the Player can do anything else.
 We're setting the speed of the player first, then the starting health of the player. Next the strength of gravity on the player, and the amount of friction. The Bounding box tweaks sort of shrink the boundaries of the sprite to better fit the size of the graphic so that if it collides with a wall, it will look better.
 
 p. 9.  Next we want to setup our _sprite's animations_. We're going to use a **"Flixel":flixel Function** called "_addAnimation_" to do this.
@@ -177,8 +177,8 @@ bc.             if (_hurt_counter > 0)
             }
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/bullet_error.png! | **Important:** |
-| _Notice instead of simply subtracting from *_hurt_counter* we are using some funky *FlxG.elapsed*3* thing.  Why is that you ask?  *FlxG.elapsed* is a variable that represents *REAL time* in seconds ( or fractions of a second ) since the last *FULL GAME FRAME*.  We do this to keep everything that needs to remain accurate for every computer, no matter how fast, since it is time based. ==<br>==
-If we simply subtracted 0.1 from _hurt_counter that would happen much faster for a very fast computer than a slower one because the faster computer.  We multiple FlxG.elapsed * 3 because we want the timer to go down a bit faster.  It is still accurate since still using the amount of time since the last frame!_ |
+| _Notice instead of simply subtracting from *==_hurt_counter==* we are using some funky *==FlxG.elapsed*3==* thing.  Why is that you ask?  *FlxG.elapsed* is a variable that represents *REAL time* in seconds ( or fractions of a second ) since the last *FULL GAME FRAME*.  We do this to keep everything that needs to remain accurate for every computer, no matter how fast, since it is time based. ==<br>==
+If we simply subtracted 0.1 from _hurt_counter that would happen much faster for a very fast computer than a slower one because the faster computer is running the update loop more times in the same timeframe.  We multiply FlxG.elapsed by 3 because we want the timer to go down a bit faster.  It is still accurate since it is still using the amount of time since the last frame!_ |
 
 p. 14. Getting keyboard input is a very important part of the **Player object**.  The _"Flixel":flixel class_ **FlxG** handles this for you by either setting the following boolean variables to true or false for pressed or not pressed:
 
@@ -370,15 +370,15 @@ p>. "Back to Contents":#contents
 
 h3(#tilemaps). Tilemaps - Creating the Game World
 
-p. Now we need something for the _player_ to stand on. Make a new __image document__ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 __block sprites__:
+p. Now we need something for the _player_ to stand on. Make a new _image document_ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 _block sprites_:
 !http://timsworld.nfshost.com/images/tut_pics/Tiles.png!
 
 p. You might not realize it, but the first tile we want to keep 'blank'.
-The first tile is **not** going to collide with _sprites_, but the rest are. In the future, you can make some neat effects by having more than 1 __non-colliding tile__ .
+The first tile is **not** going to collide with _sprites_, but the rest are. In the future, you can make some neat effects by having more than 1 _non-colliding tile_ .
 
 p. *Tiles* work similarly to the _Player's graphics_: every square block will be assigned a number, starting at 0. You can make as many tiles as you want. Save this file as "**Tiles.png**" in the **data** directory.
 
-p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the __game screen__, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
+p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the _game screen_, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
 !http://timsworld.nfshost.com/images/tut_pics/mappy_new_map.png!
 
 p. Once you start your new map, _Import_ your **tiles.png** file, and go wild! Just make sure that there are no gaps along the edge of the map - we don't want anywhere where the player can leave the map.
@@ -456,9 +456,8 @@ bc.             FlxG.follow(_player,2.5);
 
 p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
 
-bc.            	_map = new FlxTilemap;
-		_map.loadMap(new DataMap, ImgTiles, 16);
-		_lyrStage.add(_map);
+bc.            _map = new FlxTilemap;
+			_map.loadMap(new DataMap, ImgTiles, 16)
 
 p. 13. Finally, we attach our **layers** (in order) to the **State**:
 
