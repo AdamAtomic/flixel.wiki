@@ -2,6 +2,8 @@ h1. *Flixel Basic Platformer Game Tutorial*
 
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
+bq. **+Note:+ _To successfully compile this tutorial, you will need to use Flex SDK 3.5a, which you can get "here":http://opensource.adobe.com/wiki/display/flexsdk/Download+Flex+3 . Other versions of the Flex SDK cause FlashDevelop to throw out errors (detailed in "this thread":http://flixel.org/forums/index.php?topic=1360.0 on the flixel forums). -TheHanna_**
+
 bq. **+Sorry:+  _I kinda messed up this guide a little bit, because i was porting it to version 2.x.
 I hope you don't mind, if i keep updating it, because i don't think a lot of people will keep their old flixel sources. However, this tutorial is for newcomers. So they'll be using the newest source anyway. -getjack_**
 
