@@ -16,6 +16,7 @@ If you're just getting started out, you'll want to download the latest version o
 "Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
 
 ////////////////////////
+
 *TWEAKING THE TEMPLATE*
 
 # Run Template.xcodeproj from the folder that'll pop up when the install has finished.
