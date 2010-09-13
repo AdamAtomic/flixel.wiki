@@ -31,9 +31,8 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 
 	public class PlayState extends FlxState
 	{
-		public function PlayState()
+		override public function create()
 		{
-			super();
 			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
@@ -154,7 +153,7 @@ h1. *STEP 4: Finally Printing Some Text*
 
 <pre>public class PlayState extends FlxState</pre>
 
-*STEP 4.4:* Next add a call to super() in PlayState's constructor and your new file should look something like this:
+*STEP 4.4:* Next replace the constructor with a new function called create():
 
 <pre>package
 {
@@ -162,14 +161,13 @@ h1. *STEP 4: Finally Printing Some Text*
 
 	public class PlayState extends FlxState
 	{
-		public function PlayState()
+		override public function create():void
 		{
-			super();
 		}
 	}
 }</pre>
 
-*STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.1.  Then, we're going to add this right below where it says "super()":
+*STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.1.  Then, we're going to add one line of code to that "create" function:
 
 <pre>add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)</pre>
 
@@ -181,9 +179,8 @@ h1. *STEP 4: Finally Printing Some Text*
 
 	public class PlayState extends FlxState
 	{
-		public function PlayState()
+		override public function create():void
 		{
-			super();
 			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
