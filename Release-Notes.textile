@@ -21,7 +21,8 @@ h1. *v2.18*
 
 h1. *v2.17*
 
-<pre>v2.15 inadvertently broke FlxButton, because i'm an idiot!  fixed flxbutton and corresponding flxgroup bugs</pre>
+<pre>v2.15 inadvertently broke FlxButton, because i'm an idiot!
+fixed flxbutton and corresponding flxgroup bugs</pre>
 
 h1. *v2.16*
 
