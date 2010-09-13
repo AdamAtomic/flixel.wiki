@@ -59,7 +59,7 @@ Classes are a method for making little programs that you can "call" as many time
 ==</li><li>==
 Now, in order to tell the project that we want to use Flixel, we have to import it. So, somewhere after the first { and before "public class Tutorial", add a new line and type:
 
-bc. import com.adamatomic.flixel.*;
+bc. import org.flixel.*;
 
 p. For this tutorial, we're going to import everything - but in the future, you'll want to actually pick the pieces you want to use.
 
@@ -74,13 +74,20 @@ bc. [SWF(width = "640", height = "480", backgroundColor = "#000000")]
 p. This tells the project that we're going to make a SWF file that is 640 pixels wide by 480 pixels high with a black background. Basically, you set the game's display here.  This is not the true resolution.  This is set later.  Think of this as the window size.
 
 ==</li><li>==
-In the next line, we'll add the preloader:
+Next, we'll create a preloader.  Right click the src folder in the project tree, Create a new class, and name it Preloader. Then type or copy the code below into it:
 
-bc. [Frame(factoryClass="Preloader")]
-
-p. You also need to open the Preloader.as file and change the className to be the same as your Project's class, in this case:
-
-bc. className = "Tutorial";
+bc. package
+{
+	import org.flixel.data.FlxFactory;
+	public class Preloader extends FlxFactory
+	{
+		public function Preloader()
+		{
+			className = "Tutorial";
+			super();
+		}
+	}
+}
 
 ==</li><li>==
 Next, we need to make this class (Tutorial) into a sort of copy of the FlxGame class. To do this, we make this class an 'extension' of the FlxGame class.
@@ -132,6 +139,8 @@ p. So, the first parameter we send over is "GameSizeX", or the width of the game
 
 p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big. "BGColor" is the background color of our game. We set it to black. Colors in Flixel are usually expressed in this way: "0xAARRGGBB" where "AA" is the "alpha transparency", "RR" is red, "GG" is green, and "BB" is blue. Next, "ShowFlixelLogo" is set to "true", and the "FlixelColor" is set to white. When the game starts, we want to see the Flixel logo as white on black. The other parameters are optional, so we're not going to pass them.
 
+(Note: For a more in depth explanation of colors in Actionscript, visit "this article":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ )
+
 ==</li><li>==
 On the next line, we'll add the "help" command to tell our players what buttons do what:
 
@@ -142,9 +151,9 @@ p. So X = Jump, C = Shoot, and the mouse does nothing for right now.
 p. The help information is all built into FlxGame.as that we are extending.  We will not be covering modifying Flixel classes in this doc.  Feel free to experiment with them on your own later.
 
 ==</li><li>==
-We're almost done with the initial setup. We need to setup our "MenuState" Class next. Add a new folder to the "com" folder, and name it "Tutorial". Add a new Class to this folder, and name is "MenuState.as", and then, in your Tutorial.as file - right underneath your "import", add a new line and enter:
+We're almost done with the initial setup. We need to setup our "MenuState" Class next. Add a new folder to the "src" folder, and name it "Tutorial". Add a new Class to this folder, and name is "MenuState.as", and then, in your Tutorial.as file - right underneath your "import", add a new line and enter:
 
-bc. import com.Tutorial.MenuState;
+bc. import Tutorial.MenuState;
 
 p. Save everything, and we're done with this class file!
 
@@ -156,8 +165,8 @@ p. As of right now, your complete Tutorial.as file should look like this:
 
 bc. package  
 {
-    import com.adamatomic.flixel.*;
-    import com.Tutorial.MenuState;    
+    import org.flixel.*;
+    import Tutorial.MenuState;    
     [SWF(width="640", height="480", backgroundColor="#000000")]
     [Frame(factoryClass="Preloader")]
     public class Tutorial extends FlxGame
@@ -190,7 +199,7 @@ h3. The Menu State
 ==<ol><li>==
 Since you already created a new class named MenuState earlier, FlashDevelop has created the basic framework for you. Open up this file now, and you'll see the following:
 
-bc. package  
+bc. package Tutorial 
       {   
           public class MenuState
           {
@@ -203,9 +212,9 @@ bc. package
 ==</li><li>==
 Like all AS3 classes you will want to define your package and import any classes you will need, so change the first part to look like this:
 
-bc. package com.Tutorial
+bc. package Tutorial
       {
-          import com.adamatomic.flixel.*;
+          import org.flixel.*;
 
 ==</li><li>==
 Next, we want this class to extend FlxState. Remember extending a class that you imported allows your to make a new Class based off of the one you are extending. Change
@@ -264,7 +273,7 @@ p. Essentially, Flixel is going to call "update" every loop iteration, and we ca
 
 bc. override public function update():void
               {
-                  if (FlxG.kA)
+                  if (FlxG.keys.X)
                   {
                       FlxG.flash(0xffffffff, 0.75);
                       FlxG.fade(0xff000000, 1, onFade);
@@ -276,13 +285,11 @@ p. We're adding a whole function at once, but don't worry, it's pretty simple.
 
 p. First, we're going to "override" the "update" function that's in FlxSprite - this means that instead of FlxSprite's update being called, we're saying "use MenuSprite's update instead".
 
-p. Next, we ask if FlxG.kA is True or not. FlxG is Class in Flixel that handles a lot of general pieces all at once. kA is a variable that tracks wether or not the "A" Key is pressed or not (in Flixel, the "A" key is "X" on the keyboard, and the "B" key is "C"). Whenever the player has pressed the "A" key, FlxG.kA is going to be True. When the player lets go of the key, kA will be False.
+p. Next, we ask if FlxG.keys.X is True or not. FlxG is Class in Flixel that handles a lot of general pieces all at once. keys is a variable in FlxG that calls the FlxKeyboard class, and X is the keypress we're checking for. So, we're asking "is FlxG.keys.X True?" if it is, ie, the player has pressed the letter X on their keyboard, we're going to perform the next section of code.
 
-p. So, we're asking "is FlxG.kA True?" if it is, ie, the player has pressed the letter X on their keyboard, we're going to perform the next section of code.
+p. Regardless of if keys.X is true or not, we're going to call the "super.update()" function, which basically says: "now call the "update" function of whatever class I'm extended from".
 
-p. Regardless of if kA is true or not, we're going to call the "super.update()" function, which basically says: "now call the "update" function of whatever class I'm extended from".
-
-p. So, if X is pressed, and kA is true, then we're going to do two things.
+p. So, if X is pressed, and keys.X is true, then we're going to do two things.
 	
 * First, we're going to call the FlxG "flash" function, which is going to flash the color white on the screen, then we're going to fade to black, via the "fade" function.
 * When the fade is complete (which should take 1 second), we're going to call the "onFade" function, which we'll write next.
@@ -298,7 +305,7 @@ bc. private function onFade():void
 p. This function will be called after the fade command is finished. All it will do is switch the current state from MenuState to PlayState.
 
 ==</li><li>==
-We can go ahead and create the PlayState file - add a new Class file to your com/tutorial folder, and name it PlayState.as.
+We can go ahead and create the PlayState file - add a new Class file to your tutorial folder, and name it PlayState.as.
 
 p.So, lets review: when the player starts the game, its going to initialize itself and then enter the MenuState:
 * When the MenuState loads, its going to put the text on the screen and then wait for the player to press the A button (X on the keyboard).
@@ -311,9 +318,9 @@ p. If you try out your game now, you'll be able to see the menu come up, and fla
 
 p. So your MenuState.as file should look like this:
 
-bc. package com.Tutorial
+bc. package Tutorial
 {
-    import com.adamatomic.flixel.*;
+    import org.flixel.*;
     public class MenuState extends FlxState
     {
         override public function MenuState():void
@@ -323,7 +330,7 @@ bc. package com.Tutorial
         }
         override public function update():void
         {
-            if (FlxG.kA)
+            if (FlxG.keys.X)
             {
                 FlxG.flash(0xffffffff, 0.75);
                 FlxG.fade(0xff000000, 1, onFade);
@@ -335,6 +342,7 @@ bc. package com.Tutorial
             FlxG.switchState(PlayState);
         }
     }
+}
 
 ==</li></ul>==   
 
