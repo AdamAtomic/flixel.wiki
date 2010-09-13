@@ -100,6 +100,7 @@ _NOTE: Hosted on the forums._
 * "Template document for Xcode":http://ha.reesun.me/flixel-template-for-xcode/
 * "FLEX SDK Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
 * "Pathfinding":http://flixel.org/forums/index.php?topic=1514
+* "Iso and Hex tiles":http://flixel.org/forums/index.php?topic=966
 
 
 h1(#games). *GAMES ON GITHUB*
