@@ -3,8 +3,10 @@ I'm going to try and document the API changes and bug fixes for each release on 
 h1. *v1.52*
 
 <pre>> Various bugfixes
-> new function "FlxTilemap.ray()":http://flixel.org/docs/org/flixel/FlxTilemap.html#ray()
-> new variable "FlxG.dilation":http://flixel.org/docs/org/flixel/FlxG.html#dilation (for slow motion!)</pre>
+> new function FlxTilemap.ray()
+> new variable FlxG.dilation (for slow motion!)</pre>
+
+New documentation: "FlxTilemap.ray()":http://flixel.org/docs/org/flixel/FlxTilemap.html#ray() & "FlxG.dilation":http://flixel.org/docs/org/flixel/FlxG.html#dilation
 
 h1. *v1.51*
 
