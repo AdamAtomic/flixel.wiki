@@ -178,6 +178,24 @@ bc. 	className = "Tutorial";
 
 p. This is telling the %{color:blue; font-weight:bold;}preloader%[4] to gather the files from your game into memory and run the loading screen.  Whenever you make your own game, the name of the main %{color:blue; font-weight:bold;}class%[1] that is set to **Always Compile** would replace whatever is after @className@.  This is all that needs to be done for the %{color:blue; font-weight:bold;}preloader%[4].  It is recommended that you keep this file handy for future usage, since it is very easily transferred.
 
+p. Finally, this is our complete Preloader.as:
+
+bc.. package  
+{
+	import org.flixel.FlxPreloader;
+
+	public class Preloader extends FlxPreloader
+	{
+		public function Preloader()
+		{
+			className = "Tutorial";
+			super();
+		}
+
+	}
+
+}
+
 p. 15. We're almost done with the initial setup. We need to setup our **MenuState class** next. Add a new folder to the **src** folder, and name it **com**.  Within this newly created folder, make one more folder called **Tutorial**. Add a new %{color:blue; font-weight:bold;}class%[1] to this folder, and name it **MenuState.as**,
 
 p. 16. Returning to your **Tutorial.as** file - right underneath your %{color:blue; font-weight:bold;}import%[2], add a new line and enter:
