@@ -13,6 +13,8 @@ h2(#contents). Contents:
 |\3=. **PART 3** |
 |^. "VII. The Enemies Fight Back!":#enemyattack |^. "VIII. Keeping Score":#score ==<br>== "i.  Health":#playerhealth |^. "IX. Spawning Enemies":#spawn | 
 
+bq.  **Note:**  This tutorial is _not_ for the current version of "Flixel":flixel .  The purpose of this older version is to familiarize you with the concepts of Flixel.  If you want to follow this tutorial exactly, please make sure you have the "1.25 version":http://flixel.org/flixel_v1.25.zip of Flixel extracted.  For a more recent version of this tutorial, please go "here":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial .
+
 h2(#enemyattack). VII: The Enemies Fight Back!
 
 p. So now we want the _enemies_ to start throwing their own _stars_ at the _player_ . For the most part this is going to work just like adding the _Player's stars_ , except we want the computer to trigger them itself. Fortunately, we can re-use the **NinjaStar class** we already wrote, we just need to hold _stars_ thrown by the _enemies_ in a _new array_ to track their _collision_ separately.
