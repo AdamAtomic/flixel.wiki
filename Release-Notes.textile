@@ -1,5 +1,28 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.40*
+
+<pre>HOLY CRAP YOU GUYS THIS IS IT
+
+Enjoy :D
+
+> changed some more stuff from private to protected
+> added in-line documentation to FlxSave class
+> FlxLayer children take the layer's X and Y values and/or scrollFactor now
+> Any sprites added to FlxEmitter automatically take FlxEmitter's scrollFactor
+> WARNING!!  MASSIVE COMPILER ERROR APPROACHES!!
+	- Heavily refactored some of the class constructors
+	- They are much more portable to Objective C!
+	- Affected classes include FlxBlock, FlxButton, FlxEmitter,
+	  FlxGame, FlxSprite, FlxText, and FlxTilemap.
+	 - Sucks, I know, but should be the only major refactor forever
+> New function! FlxSprite.fill(Color:uint);
+> FlxSound.proximity() has option to pan sound in stereo now
+> override FlxGame.pause (a FlxLayer) to make your own custom pause screen
+> disable default volume and pause keys with FlxGame.useDefaultHotKeys = false
+> Updated FlxTeroids, FlxInvaders, and flx.py for flixel v1.40
+> Fixed a rotational position bug in FlxTeroids</pre>
+
 h1. *v1.37*
 
 <pre>> site locking via setting FlxFactory.myURL in Preloader.as
