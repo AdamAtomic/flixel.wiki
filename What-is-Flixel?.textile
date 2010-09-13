@@ -11,8 +11,7 @@ h1. *Features*
 • Particle systems
 • Global volume control with hotkeys
 • Parallax scrolling (free/multi-directional)
-• Fullscreen mode (BETA)
-• Collide sprites against almost anything (box only, but you can add circular or custom)
+• Collide sprites against almost anything (as long as it's a box)
 • Text rendering
 • Retro style zoomed rendering options (2x pixels, 3x pixels, etc)
 • Does not require the Flash IDE, works best with free tools like FlashDevelop
