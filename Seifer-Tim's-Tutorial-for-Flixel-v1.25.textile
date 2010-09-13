@@ -5,8 +5,8 @@ p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi
 h2(#contents). Contents:
 
 | "I. Introduction":#intro | "II. Getting Started":#starting | "III. Creating the Menu":#menucreate ==<br>==    "i. MenuState":#menustate |
-| "IV. Getting Ready for the Playstate":#playcreate ==<br>==    "i. Player":#player ==<br>==    "ii. Tilemaps - Creating the Game World":#tilemaps ==<br>==    "iii. Setting up the Playstate":#playstate | "V. Adding the Enemy to the Game":#enemies | "VI. Fighting the Enemies":#defend |
-| "VII. The Enemies Fight Back!":#fight | "VIII. Keeping Score":#score | "IX. Spawning Enemies":#spawn | 
+| "IV. Getting Ready for the Playstate":#playcreate ==<br>==    "i. Player":#player ==<br>==    "ii. Tilemaps - Creating the Game World":#tilemaps ==<br>==    "iii. Setting up the Playstate":#playstate | "V. Adding the Enemy to the Game":#enemy | "VI. Fighting the Enemies":#playerattack |
+| "VII. The Enemies Fight Back!":#enemyattack | "VIII. Keeping Score":#score | "IX. Spawning Enemies":#spawn | 
 
 h2(#intro).  I. Introduction
 
@@ -840,6 +840,300 @@ p. At this point, your _PlayState.as_ file should look like this:
         }
     }    
 } </pre>
+
+p>. "Back to Contents":#contents
+
+h2(#enemy). V: Enemies
+
+p. At this point you should start to see a game coming together.  What we are lacking is any sort of challenge or interaction, and a simple way to add challenge is with **enemies**. 
+
+p. In this section we will be setting up a very simple enemy using a _new Class_ named **Enemy** that _extends FlxSprite_.  This **Enemy class** is going to be a near copy of the **Player class** that we already created so some portions of the class will not be covered in detail since we have already done so.
+
+p. The first thing you are going to want to do is create an image file for new Enemy object with the same basic frame setup that we used for the Player.  We are doing this because for this tutorial we are going to be using the animation layout we used for the Player.
+!http://timsworld.nfshost.com/images/tut_pics/Enemy.png!
+
+p. Notice that this image is exactly the same as the player with little recoloring job applied.  Simple stuff right?
+
+p. Alright, let get down to coding! 
+
+p. 1.  Start by creating a _new Class file_ in the **com\Tutorial** directory, name it "_Enemy.as_"
+
+p. 2.  Next we define the **package structure**, _import_ all of **Fixel** , and set this _new public class_ **Enemy** to **extend Flxsprite**.
+
+bc. package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+    public class Enemy extends FlxSprite
+    {
+
+p. 3.  We will want to also _embed_ the new image we created for this **Enemy class**
+
+bc.     [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
+
+p. 4.  Next we _declare our variables_ and define our **constructor** .
+
+bc.         private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        private var _max_health:int = 10;
+        private var _hurt_counter:Number = 0;
+        private var _can_jump:Boolean = true;
+        private var _last_jump:Number = 0;
+        private var _p:FlxSprite;        
+        public function Enemy(X:Number,Y:Number,ThePlayer:FlxSprite):void
+        {
+            super(ImgEnemy, X, Y, true, true);//Max speeds
+             _p = ThePlayer;
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+
+p.  There are _four differences_ here from how we setup our **Player Class** : 
+
+* The **_can_jump** and **_last_jump** variables that will be used to tell the _Enemy_ if it is ok to jump now or not.
+* The **_p** variable which is set to the type of **FlxSprite**.  This allows the variable to hold the _id, index or value_ of a **FlxSprite Class**.  This one in particular is going to hold the value of the Player class that is added in PlayState.
+* In the **constructor** we are passing a _variable_ **ThePlayer** defined as a **FlxSprite** that will allow us to pass the _id_ of the **Player object** to this Class from the **PlayState class** .
+* Below the call of _super_, **FlxSprite's constructor**, we see where we assign _ThePlayer_ to private variable **_p** we initialized earlier.
+
+p. We can now use it throughout the class to do checks against the player!
+
+p. 5.  Now let's finish the **Enemy's constructor**.  Again, this section is exactly like the **Player Class**. We setup health, gravity, friction, bounding boxes for collisions, and the animations.
+
+bc.             health = 1;
+            acceleration.y = 420;            
+            drag.x = 300;
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+            addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+        }
+
+6:  Now again the first section of the **update function** is a carbon copy our **Player Class**.  First we _override_ **FlxSprite's update function** , verify that this _object_ is not "_dead_" and that it "_exists_", and setup the _counter_ being hurt.
+
+bc.         override public function update():void
+        {
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+
+7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_p variable** that holds the _Player's id_ that we added to the **PlayState**.
+
+p. What we are doing here is saying that if the _Player's X coordinate_ is less than the _Enemy's X coordinate_ then we need to move the _Enemy_ to the left and change the **facing** for animations.
+
+bc.             if(_p.x < x)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+
+p.  If it is not, then we need to move the _Enemy_ to the right and change the **facing** for animations.
+
+bc.             else
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+
+p. 8.  _Jumping_ is pretty simple to pull off.
+First, we don't want the _Enemy_ jumping all the time - we're going to give him a little bit of a _delay_ between jumps:
+
+bc.             if (_last_jump > 0)
+            {
+                _last_jump -= FlxG.elapsed;
+            }
+
+p. Plus, we want to make sure the _enemy_ is on the _ground_. If he's moving up or down, or if the **_last_jump variable** is greater than 0, we set his "**_can_jump**" variable to _false_ :
+
+bc.     if(velocity.y != 0 || _last_jump > 0)
+    {
+        _can_jump = false;
+    }
+
+p. Next, we check to see if the _Enemy_ wants to jump.  We do this by checking to see if the _Player_ is above the _Enemy_, and if the _Enemy's_ **_can_jump variable** is set to true.
+
+bc.             if(_p.y < y && _can_jump)
+            {
+
+p. Now we want to make that sucker jump!  We do this by setting the _velocity_ on the up and down or _Y axis_ to a _negative number_.  Notice we do not use **FlxG.elapsed** here because we are not adding to the jump speed over time.  Just one burst.
+
+bc. velocity.y = -_jump_power;
+
+p. Set the variable **_can_jump** to false to avoid the enemy trying to jump mid air, and set the variable **_last_jump** to 2 so that he can't jump again right away and close the _if statement_.
+
+bc.                 _can_jump = false;
+                _last_jump = 2;
+            }
+
+p. 9.  Set up the animations, call **FlxSprite's update function**, and close the _update function_ just like you did for the **Player Class** .
+
+bc. if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+            super.update();
+        }
+
+p. 10. Next we will want to _override_ the **hitFloor function** that is part of the **FlxCore Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitFloor** so we call the **super.hitFloor()** .
+
+bc. override public function hitFloor():Boolean
+        {
+            _can_jump = true;
+            return super.hitFloor();
+        }
+
+p. 11.  Finish up the **Enemy Class** by _overriding_ the _hurt function_ just like the **Player Class** does, and closing the Class and Package definitions.
+
+bc. override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+}
+
+p. This is what your final _Enemy.as_ class file will look like:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+    public class Enemy extends FlxSprite
+    {
+        [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
+        private var _p:Player;
+        private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        private var _max_health:int = 10;
+        private var _hurt_counter:Number = 0;
+        private var _can_jump:Boolean = true;
+        private var _last_jump:Number = 0;
+        public function Enemy(X:Number,Y:Number,ThePlayer:Player):void
+        {
+            super(ImgEnemy, X, Y, true, true);//Max speeds
+            _p = ThePlayer;
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            health = 1;
+            acceleration.y = 420;
+            drag.x = 300;
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+            addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+        }
+
+        override public function update():void
+        {
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+            if (_last_jump > 0)
+            {
+                _last_jump -= FlxG.elapsed;
+            }
+            if (velocity.y != 0 || _last_jump > 0)
+            {
+                _can_jump = false;
+            }
+            if(_p.x < x)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+            else
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+            if(_p.y < y && _can_jump)
+            {
+                velocity.y = -_jump_power;
+                _last_jump = 2;
+                _can_jump = false;
+            }
+            if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+            super.update();
+        }
+
+        override public function hitFloor():Boolean
+        {
+            _can_jump = true;
+            return super.hitFloor();
+        }
+
+        override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+} </pre>
+
+p>. "Back to Contents":#contents
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! !http://timsworld.nfshost.com/images/tut_pics/bullet_error.png!  | **Programming Tip:** |
 | _ _ |
