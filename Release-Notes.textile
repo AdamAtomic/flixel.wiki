@@ -1,5 +1,9 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.51*
+
+<pre>Massive documentation overhaul and minor bugfixes.</pre>
+
 h1. *v1.50*
 
 <pre>fiddled with FlxSave some more
