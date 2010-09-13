@@ -1,5 +1,14 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.37*
+
+<pre>> site locking via setting FlxFactory.myURL in Preloader.as
+	- only works in release mode
+	- this was annoying before because it would lock out your own computer!
+> new class FlxSave is a simple save game utility
+	- see Mode.MenuState's constructor for simple play count implementation
+	- I have no idea what sorts of stuff we need in this class yet!!</pre>
+
 h1. *v1.36*
 
 <pre>> new function! FlxG.changeBackgroundColor()
