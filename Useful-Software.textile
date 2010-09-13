@@ -39,7 +39,7 @@ Very complete tile map editor. Supports *flixel format through plug-in, layers, 
 "Tiled":http://mapeditor.org/index.html (_all platforms -- free_)
 A java based tile editor. *To use with Flixel see "this":http://pixelpracht.wordpress.com/2010/03/31/flash-tmx-parser/*.
 
-"Ogmo":http://ogmoeditor.com/ (_all platforms supported by adobe air_ -- free)
+"Ogmo":http://ogmoeditor.com/ (_all platforms supported by adobe air_ -- Donationware)
 Small tiles map editors, exports to an xml file.
 
 h2(#audio). Audio related
