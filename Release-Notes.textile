@@ -1,5 +1,58 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.47*
+
+<pre>HOLY CRAP FLXTILEMAP UPDATE-A-THON
+
+- FlxTilemap was updated to match the rest of
+  the flixel library.  That is, it has a simple constructor,
+  and then it's up to you to call FlxTilemap.loadMap()
+- New variables!
+	> FlxTilemap.auto
+		- set this to FlxTilemap.AUTO or FlxTilemap.ALT
+		  before calling loadMap() to auto-tile your environment
+	> FlxTilemap.startingIndex
+		- change the index of the first tile in your graphic
+	  	- don't need dummy tiles anymore
+	  	- change this BEFORE calling loadMap() (see below)
+	> FlxTilemap.drawIndex
+		- like the old constructor parameter
+		- used for skipping dummy tiles
+		- change this BEFORE calling loadMap() (see below)
+	> FlxTilemap.collideIndex
+		- all tiles above and equal to this tile
+		  will react to collisions.
+		- can be changed at any time!
+	> FlxTilemap.ImgAuto & FlxTilemap.ImgAutoAlt
+		- sample tilemaps you can use with the auto-tiler
+		- nice for prototyping and stuff
+- PNG parsing
+	> similar to arrayToCSV(), you can call pngToCSV() now
+	> pngToCSV() can scale up and/or invert a black and white
+	  collision map (handy for mixing with the auto-tiling)
+- Auto-tiling options
+	> flixel has 2 auto-tiling modes, both based on
+	  16-tile binary tiling systems.
+	> the main mode (FlxTilemap.AUTO) has good support
+	  for thin walls and floors, but doesn't draw
+	  interior corners (good for platformers)
+	> the alternate mote (FlxTilemap.ALT) can draw
+	  interior corners but at the expense of thin walls
+	  (better for top down/adventure games)
+	> You can find auto-tiling templates in org/flixel/data/
+		- autotiles.png
+		- autotiles_alt.png
+		- these correspond to the two auto-tiling modes!
+- Combining the PNG parser and auto-tiler is really fun!!
+	> load a PNG to auto-tile the walls, then load the SAME
+	  png file inverted to auto-tile the floors
+	> Also try generating arrays of 1s and 0s procedurally!
+- setTile() and setTileByIndex() will re-assign tile values
+  if the tilemap is set to auto
+  	> just set auto to false after calling loadMap() if
+  	  you want to change your map differently later!
+- changed setTileCallback() to setCallback()</pre>
+
 h1. *v1.46*
 
 <pre>Fixed bug where FlxState.bgColor was not properly initialized</pre>
