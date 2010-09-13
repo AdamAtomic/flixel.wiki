@@ -18,6 +18,7 @@ Very basic tutorials that just explore the fundamentals of creating a functional
 "Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx _(Flex Builder)_
 _WANTED: Mirror Hello World walkthroughs for flashdevelop and mxmlc!_
 "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
+[[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
 
 NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
 "Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/
