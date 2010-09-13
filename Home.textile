@@ -19,84 +19,84 @@ h1(#introduction). *TOURS & INTRODUCTIONS*
 
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
-"What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
-"Create a Flash platform game with Flixel and Adobe Flex":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx
-"Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
-"ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
-"How Colors Work in ActionScript":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/
-"Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
-"Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
-"Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software _(Pixel editors, Tile Map Editors, Audio)_
+*"What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
+*"Create a Flash platform game with Flixel and Adobe Flex":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx
+*"Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
+*"ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
+*"How Colors Work in ActionScript":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/
+*"Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
+*"Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
+*"Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software _(Pixel editors, Tile Map Editors, Audio)_
 
 h1(#beginner). *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
-Hello World: "Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml
-"Flixel Cheat Sheet":http://wiki.github.com/AdamAtomic/flixel/flixel-cheat-sheet-1-the-basics
-"Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
-[[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
-"Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
+*Hello World: "Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | *"FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml
+*"Flixel Cheat Sheet":http://wiki.github.com/AdamAtomic/flixel/flixel-cheat-sheet-1-the-basics
+*"Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
+*[[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
+*"Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
 
 NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
 "Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/
 
 NOTE: The following tutorials are for slightly older versions of flixel and probably need to be updated when they're ported:
 
-"Hello, World!":http://flixel.org/forums/index.php?topic=23.msg79#msg79 _(Flash Develop)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(Flex Builder)_
-"Compiling the 'mode' game":http://wiki.github.com/AdamAtomic/Mode/running-mode-in-flashdevelop _(FlashDevelop)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(MXMLC)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(MXMLC + make)_
+*"Hello, World!":http://flixel.org/forums/index.php?topic=23.msg79#msg79 _(Flash Develop)_
+*"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(Flex Builder)_
+*"Compiling the 'mode' game":http://wiki.github.com/AdamAtomic/Mode/running-mode-in-flashdevelop _(FlashDevelop)_
+*"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(MXMLC)_
+*"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(MXMLC + make)_
 
 h1(#intermediate). *INTERMEDIATE TUTORIALS*
 
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
-"Flixel Cheat Sheet 2: Advanced Flixel-Fu":http://wiki.github.com/AdamAtomic/flixel/flixel-cheat-sheet-2-advanced-flixel-fu
-"Generating a Basic Template With flx.py":http://wiki.github.com/AdamAtomic/flixel/generating-a-basic-template-with-flxpy
+*"Flixel Cheat Sheet 2: Advanced Flixel-Fu":http://wiki.github.com/AdamAtomic/flixel/flixel-cheat-sheet-2-advanced-flixel-fu
+*"Generating a Basic Template With flx.py":http://wiki.github.com/AdamAtomic/flixel/generating-a-basic-template-with-flxpy
 
 _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
-"Adding a Jetpack to the demo game":http://flixel.org/forums/index.php?topic=30
-"Modifying FlxBlock to display specific tiles":http://flixel.org/forums/index.php?topic=39
-"Loading a level layout based on an image":http://flixel.org/forums/index.php?topic=114
-"Adding multiple, configurable keys":http://flixel.org/forums/index.php?topic=93
-"Making levels in Mappy":http://flixel.org/forums/index.php?topic=211
-"Adding a local save feature and how to use it":http://flixel.org/forums/index.php?topic=317
+*"Adding a Jetpack to the demo game":http://flixel.org/forums/index.php?topic=30
+*"Modifying FlxBlock to display specific tiles":http://flixel.org/forums/index.php?topic=39
+*"Loading a level layout based on an image":http://flixel.org/forums/index.php?topic=114
+*"Adding multiple, configurable keys":http://flixel.org/forums/index.php?topic=93
+*"Making levels in Mappy":http://flixel.org/forums/index.php?topic=211
+*"Adding a local save feature and how to use it":http://flixel.org/forums/index.php?topic=317
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-"Tutorial: Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
+*"Tutorial: Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
 
 h1(#tips). *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
-"MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/mochiservices
-"What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
-"Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
-"Hover Button":http://wiki.github.com/AdamAtomic/flixel/hover-buttons
-"Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
+*"MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/mochiservices
+*"What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
+*"Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
+*"Hover Button":http://wiki.github.com/AdamAtomic/flixel/hover-buttons
+*"Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 _NOTE: Hosted on the forums._
-"Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
-"Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459 _(pre version 1.36)_
-"AS3 sfxr":http://flixel.org/forums/index.php?topic=362
-"Making slopes":http://flixel.org/forums/index.php?topic=65
-"Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
-"Automatic Flixel updates":http://flixel.org/forums/index.php?topic=668 _(windows)_
-"FlxUtils":http://flixel.org/forums/index.php?topic=648 _(collision debugging, colored boxes and gradient backgrounds)_
-"Ropes/Grappling hooks":http://flixel.org/forums/index.php?topic=592 _(not full source, but a very good starting point)_
-"Exact time-based distance calculation":http://flixel.org/forums/index.php?topic=534
+*"Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
+*"Multi-rowed tilemap sheets":http://flixel.org/forums/index.php?topic=459 _(pre version 1.36)_
+*"AS3 sfxr":http://flixel.org/forums/index.php?topic=362
+*"Making slopes":http://flixel.org/forums/index.php?topic=65
+*"Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
+*"Automatic Flixel updates":http://flixel.org/forums/index.php?topic=668 _(windows)_
+*"FlxUtils":http://flixel.org/forums/index.php?topic=648 _(collision debugging, colored boxes and gradient backgrounds)_
+*"Ropes/Grappling hooks":http://flixel.org/forums/index.php?topic=592 _(not full source, but a very good starting point)_
+*"Exact time-based distance calculation":http://flixel.org/forums/index.php?topic=534
 
 h1(#games). *GAMES ON GITHUB*
 
 These are complete, open-source game projects that are available for fork and download here on github.
 
-"Hello, World!":http://github.com/AdamAtomic/HelloWorld ( "example":http://flixel.org/helloworld )
-"Flx Invaders":http://github.com/AdamAtomic/Flx-Invaders ( "example":http://flixel.org/flxinvaders )
-"FlxTeroids":http://github.com/AdamAtomic/FlxTeroids ( "example":http://flixel.org/flxteroids )
-"Mode":http://github.com/AdamAtomic/Mode ( "example":http://adamatomic.com/mode )
-"FlxBloom":http://github.com/AdamAtomic/FlxBloom ( "example":http://flixel.org/flxbloom )
-"FlxBlur":http://github.com/AdamAtomic/FlxBlur ("example":http://flixel.org/flxblur )
+*"Hello, World!":http://github.com/AdamAtomic/HelloWorld ( "example":http://flixel.org/helloworld )
+*"Flx Invaders":http://github.com/AdamAtomic/Flx-Invaders ( "example":http://flixel.org/flxinvaders )
+*"FlxTeroids":http://github.com/AdamAtomic/FlxTeroids ( "example":http://flixel.org/flxteroids )
+*"Mode":http://github.com/AdamAtomic/Mode ( "example":http://adamatomic.com/mode )
+*"FlxBloom":http://github.com/AdamAtomic/FlxBloom ( "example":http://flixel.org/flxbloom )
+*"FlxBlur":http://github.com/AdamAtomic/FlxBlur ("example":http://flixel.org/flxblur )
