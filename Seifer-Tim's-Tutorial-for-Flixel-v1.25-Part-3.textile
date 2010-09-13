@@ -166,7 +166,7 @@ bc. private var _scoreDisplay:FlxText;
 
 p. 3.  Within the **constructor** somewhere, we want to define the **scoreDisplay object** and set it to _never scroll_ . 
 
-bc.             scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, 40, FlxG.score.toString(), 0xffffffff, null, 16, "right");
+bc.             _scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, 40, FlxG.score.toString(), 0xffffffff, null, 16, "right");
             _scoreDisplay.scrollFactor.x = _scoreDisplay.scrollFactor.y = 0;
             lyrHUD.add(_scoreDisplay);[/code]
 
