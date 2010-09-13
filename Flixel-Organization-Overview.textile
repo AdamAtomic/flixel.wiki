@@ -1,0 +1,59 @@
+h1. *INTRODUCTION*
+
+The object of this page is to provide a relatively simple tour of the basic organization and objects that make up the flixel API.  First we'll go over basically how a normal flixel game is organized, then we'll check out some of the important flixel classes.
+
+h1. *ORGANIZATION*
+
+The two core classes that are at the heart of all flixel games are FlxG and FlxGame:
+
+!http://flixel.org/tutorials/org/02.png!
+
+These classes provide all the core functionality for the basic game loop and all sorts of other things.  *FlxGame is primarily a startup object.*  That is, you mainly override or extend FlxGame in order to set the basic properties of your game at the start of the whole process.  It lets you do stuff like set basic size parameters and configure pause screens and such.
+
+!http://flixel.org/tutorials/org/03.png!
+
+FlxG is a little different; G in this case stands for GLOBAL, as in, these functions and variables can be accessed from anywhere.  FlxG is where you find out what keys are pressed, control scrolling backgrounds, trigger special effects, play sounds, or even use simple math utilities.  Nearly every object or class in every game I've made in flixel makes at least one call to FlxG for something or other.
+
+!http://flixel.org/tutorials/org/04.png!
+
+So that's FlxGame and FlxG in a nutshell; both important classes, both used for very different things.  FlxGame has a dual purpose though; not only is it used to initialize your basic game settings, but it also serves as a kind of container or bucket for FlxStates.
+
+!http://flixel.org/tutorials/org/05.png!
+
+But what are FlxStates?  FlxStates themselves are primarily containers or buckets.  They hold things like menu buttons, player sprites, enemies, powerups, particle effects, etc.  In short, they hold all your game objects.  The states themselves are used as basic organizing functions; for example, in many games the menu and the actual gameplay don't share any graphical or sound assets (e.g. Sonic the Hedgehog).  This is a great reason to create two states - a menu state, and a gameplay state.  You can put everything for the menu in the menu state, and everything for the actual game in the gameplay state.  FlxG has a special function to let you switch between different states at any time (e.g. if the 'play game' button is pressed, you switch from menu to gameplay).
+
+!http://flixel.org/tutorials/org/06.png!
+
+Ok, so FlxGame is kind of a container for FlxStates, and FlxStates are containers for things like the Player object.  What is a Player object even made up of in flixel?  Most game objects that appear in some visual way in a flixel game extend a class called FlxSprite.  FlxSprite is a class that does a bunch of different useful game object stuff: it animates, moves and/or simulates some basic physics, can check for overlaps or collisions, can get hurt and die, and is frequently used to trigger sound effects via FlxG.
+
+!http://flixel.org/tutorials/org/10.png!
+
+Those are the most basic organizational elements of flixel!  You have a FlxGame with some FlxStates, and each FlxState has some FlxSprites in it.  Pretty easy, yea?
+
+!http://flixel.org/tutorials/org/07.png!
+
+Let's talk about *the game loop*.  The game loop is just that, a loop of code that calls the same functions each time the game updates, which in flixel is usually anywhere from 30 to 90 seconds.  In flixel, the game loop tends to be exposed as two critical functions that are intended to be overridden: *update()* and *render()*.  Generally speaking, update() handles things like updating motion & physics and deciding what key inputs to use.  render() tends to focus on actual drawing and animation routines.  In almost every flixel class you create or modify, you will be overriding the update() routine to perform custom logic or behavior.
+
+!http://flixel.org/tutorials/org/08.png!
+
+One last thing before we move on to taking a tour of some other specific helpful classes or objects in the flixel API.  FlxState is not _just_ a container for FlxSprites or other objects; FlxState also can have its constructor and update() functions overridden to execute unique or custom behaviors.  Things you might stuff in there would include things like loading or generating level data, checking lists of objects against each other to see if they collide or overlap, switching between states, and displaying any HUD or menu items that might be necessary.
+
+h1. *IMPLEMENTATION*
+
+I am getting pretty tired so I'll work on detailing this section later!  In the meantime here are the slides:
+
+!http://flixel.org/tutorials/org/11.png!
+
+!http://flixel.org/tutorials/org/12.png!
+
+!http://flixel.org/tutorials/org/13.png!
+
+!http://flixel.org/tutorials/org/14.png!
+
+!http://flixel.org/tutorials/org/15.png!
+
+!http://flixel.org/tutorials/org/16.png!
+
+!http://flixel.org/tutorials/org/17.png!
+
+!http://flixel.org/tutorials/org/18.png!
