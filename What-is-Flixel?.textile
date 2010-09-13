@@ -11,8 +11,8 @@ h1. *Features*
 • Particle systems
 • Global volume control with hotkeys
 • Parallax scrolling (free/multi-directional)
-• Collide sprites against almost anything (as long as it's a box)
-• Text rendering
+• Built-in 2D box-based game physics (_not_ Box2D...yet, anyways)
+• Fast text rendering
 • Retro style zoomed rendering options (2x pixels, 3x pixels, etc)
 • Does not require the Flash IDE, works best with free tools like FlashDevelop
 • Organizational classes like game states
