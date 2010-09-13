@@ -81,6 +81,7 @@ _NOTE: Hosted on the forums._
 "Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
 "Automatic Flixel updates":http://flixel.org/forums/index.php?topic=668 _(windows)_
 "FlxUtils":http://flixel.org/forums/index.php?topic=648 _(colored collision box, more boxes and gradient backgrounds)_
+"Ropes/Grappling hooks":http://flixel.org/forums/index.php?topic=592 _(not full source, but a very good starting point)_
 
 h1(#games). *GAMES ON GITHUB*
 
