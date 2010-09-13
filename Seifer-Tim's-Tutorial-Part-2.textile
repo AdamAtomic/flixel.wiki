@@ -78,7 +78,7 @@ bc. extends FlxSprite
 
 p. 4.  We're only going to embed one file right now:
 
-bc. [Embed(source=../../org/flixel/data/Player.png')] private var ImgPlayer:Class;
+bc. [Embed(source='../../org/flixel/data/Player.png')] private var ImgPlayer:Class;
 
 p. 5.  Next we need to define some _variables_. We want to set some _constants_ to be used later on in the code:
 
@@ -110,7 +110,7 @@ p. FlashDevelop should pop up the constructor as you type this in:
 
 bq. public function **loadGraphic** ( **Graphic**  : Class , **Animated**  : Boolean , **Reverse**  : Boolean , **Width**  : uint , **Height**  : uint , **Unique** : Boolean )
 
-p. So lets walk though what's happening here: We're passing our image +ImgPlayer+ as "Graphic". We're then passing +true+ for the "Animated" boolean, because we will in fact be animating the sprite.  Next is the "Reverse" Boolean is set to +true+ ; this is telling FlxSprite that our image is reversible to represent facing left or right on screen. "Width" and "Height" are set to +16+, and the last parameter, "Unique" sets whether or not the graphic should be a unique instance in the graphics cache. Because we stop our parameter sending at height, It is set to false be default, and we'll leave it that way.
+p. So lets walk though what's happening here: We're passing our image +ImgPlayer+ as "Graphic". We're then passing +true+ for the "Animated" boolean, because we will in fact be animating the sprite.  Next is the "Reverse" Boolean is set to +true+ ; this is telling FlxSprite that our image is reversible to represent facing left or right on screen. "Width" and "Height" are set to +16+, and the last parameter, "Unique" sets whether or not the graphic should be a unique instance in the graphics cache. Because we stop our parameter sending at height, it is set to false as default, and we'll leave it that way.
 
 p. 8.  Next, we're going to initialize our _player_ with a bunch of information. The **FlxSprite class** is already setup with a lot of _variables_ that we can use for various things:
 
