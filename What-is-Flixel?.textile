@@ -9,11 +9,12 @@ h1. *Features*
 • Really fast renderer (5000+ sprites on modern PCs)
 • Tilemaps
 • Particle systems
-• Global volume control with hotkeys
+• Global sound system with volume hotkeys, looping, panning, etc
 • Parallax scrolling (free/multi-directional)
 • Built-in 2D box-based game physics (_not_ Box2D...yet, anyways)
 • Fast text rendering
 • Retro style zoomed rendering options (2x pixels, 3x pixels, etc)
+• Works great with non-pixel art too, with support for rotation, scaling and blending modes
 • Does not require the Flash IDE, works best with free tools like FlashDevelop
 • Organizational classes like game states
 • Simple buttons
