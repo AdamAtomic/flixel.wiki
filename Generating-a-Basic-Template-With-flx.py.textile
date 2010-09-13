@@ -26,7 +26,7 @@ If you're feeling sassy, you can open the script in a text editor and easily cus
 width = 320			# Width of your game in 'true' pixels (ignoring zoom)
 height = 240			# Height of your game in 'true' pixels
 zoom = 2			# How chunky you want your pixels
-src = 'src/'			# Name of the source folder under the project folder (if there is one!)
+src = 'src/'			# Name of the source folder under the project folder
 preloader = 'Preloader'		# Name of the preloader class
 flexBuilder = True		# Whether or not to generate a Default.css file
 menuState = 'MenuState'		# Name of menu state class
