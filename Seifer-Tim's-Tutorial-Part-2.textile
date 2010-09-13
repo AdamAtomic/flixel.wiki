@@ -726,13 +726,13 @@ bc. if (_hurt_counter > 0)
             super.update();
         }
 
-p. 10. Next we will want to _override_ the **hitFloor function** that is part of the **FlxCore Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitFloor** so we call the **super.hitFloor()** .
+p. 10. Next we will want to _override_ the **hitBottom function** that is part of the **FlxObject Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitBottom** so we call **super.hitBottom()** .
 
 <pre>
-override public function hitFloor(Contact:FlxCore=null):Boolean
+override public function hitBottom(Contact:FlxObject, Velocity:Number):void
 {
      _can_jump = true;
-     return super.hitFloor();
+    super.hitBottom(Contact, Velocity);
 }
 </pre>
 
@@ -742,7 +742,7 @@ p. 11.  Finish up the **Enemy Class** by _overriding_ the _hurt function_ just l
         override public function hurt(Damage:Number):void
         {
             _hurt_counter = 1;
-            return super.hurt(Damage);
+            super.hurt(Damage);
         }       
     }
 }
@@ -847,16 +847,16 @@ p. This is what your final _Enemy.as_ class file will look like:
             super.update();
         }
 
-        override public function hitFloor(Contact:FlxCore=null):Boolean
-        {
-            _can_jump = true;
-            return super.hitFloor();
-        }
+        override public function hitBottom(Contact:FlxObject, Velocity:Number):void
+       {
+     _can_jump = true;
+    super.hitBottom(Contact, Velocity);
+       }
 
         override public function hurt(Damage:Number):void
         {
             _hurt_counter = 1;
-            return super.hurt(Damage);
+            super.hurt(Damage);
         }       
     }
 } </pre>
@@ -1045,16 +1045,16 @@ h3(#playerequip). Equipping the Player
 
 p. 1.  We now need to change the _Player.as_ file to allow the player to actually throw these stars. Open this file now.
 
-p. 2.  We need to add 2 more _variables_ to the top of the _class_ . First, a **FlxArray** which will connect to the **Array** we will later setup in **PlayState** to hold all of the _stars_ the _player_ throws. Then we'll also need a _counter_ to track when the player can throw another _star_ - we want to create a pause. 
+p. 2.  We need to add 2 more _variables_ to the top of the _class_ . First, a **FlxGroup** which will connect to the **FlxGroup** we will later setup in **PlayState** to hold all of the _stars_ the _player_ throws. Then we'll also need a _counter_ to track when the player can throw another _star_ - we want to create a pause. 
 
-bc.         private var _stars:Array;
+bc.         private var _stars:FlxGroup;
         private var _attack_counter:Number = 0;
 
 3:  Next, we're going to need to pass the _Array of stars_ to the **Player object** when it _initializes_ . So, change the top of the **constructor class** to this:
 
-bc. private function  Player(X:Number,Y:Number,Stars:Array):void
+bc. private function  Player(X:Number,Y:Number,Stars:FlxGroup):void
 
-4: Somewhere within the **constructor**, after "**super** ", we need to actually connect the **Stars array** we pass into the **constructor** to the **_stars array** we created.
+4: Somewhere within the **constructor**, after "**super** ", we need to actually connect the **Stars FlxGroup** we pass into the **constructor** to the **_stars FlxGroup** we created.
 
 bc. _stars = Stars;
 
@@ -1119,7 +1119,7 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
         private var _stars:Array;
         private var _attack_counter:Number = 0;
 
-        public function  Player(X:Number,Y:Number,Stars:Array):void
+        public function  Player(X:Number,Y:Number,Stars:FlxGroup):void
         {
             super(X,Y);
             loadGraphic(ImgPlayer, true, true, 16, 16);
@@ -1217,15 +1217,16 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
 
         }
 
-        override public function hitFloor(Contact:FlxCore=null):Boolean
-        {
-            return super.hitFloor();
-        }
+        override public function hitBottom(Contact:FlxObject, Velocity:Number):void
+         {
+     _can_jump = true;
+    super.hitBottom(Contact, Velocity);
+           }
 
         override public function hurt(Damage:Number):void
         {
             _hurt_counter = 1;
-            return super.hurt(Damage);
+            super.hurt(Damage);
         }        
 
         private function throwStar( dir:uint ):void
@@ -1241,7 +1242,7 @@ p. That's it for the _Player.as_ file for now! It should looks like this:
                 }
             var star:NinjaStar = new NinjaStar(x, y + 2, XVelocity, 0);
             star.resetStar(x, y,XVelocity, 0)
-            _stars.push(PlayState.lyrSprites.add(star) );    
+            _stars.add(PlayState.lyrSprites.add(star) );    
         }
 
     }
@@ -1252,29 +1253,29 @@ p>. "Back to Contents":#contents
 
 h3(#playstateupdate). Updating the Playstate
 
-p. 1.  We need to make a few changes to _PlayState.as_ , so open that file. Somewhere in your _variable declarations_ we want to add a **new Array** to hold all the _stars_ our _player_ is going to throw. 
+p. 1.  We need to make a few changes to _PlayState.as_ , so open that file. Somewhere in your _variable declarations_ we want to add a **new FlxGroup** to hold all the _stars_ our _player_ is going to throw. 
 
-bc. private var _pStars:Array;
+bc. private var _pStars:FlxGroup;
 
-p. 2.  Somewhere within the **constructor**, before you _initialize_ the **Player object**, we want to setup this **FlxArray** :
+p. 2.  Somewhere within the **constructor**, before you _initialize_ the **Player object**, we want to setup this **FlxGroup** :
 
-bc. _pStars = new Array;
+bc. _pStars = new FlxGroup;
             for (var n:int = 0; n < 40; n += 1)
             {
-                _pStars.push(lyrSprites.add(new NinjaStar(0,0,0,0)));
+                _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
             }
 
-p. We're going to set **_pStars** to be a new (_empty_) **Array** , and then we're going to add 40 new stars to this array so that the game won't have to create them on the fly. This is the array which we checked in the **Player class** to see if we can reuse a star or if we need to make a new one.
+p. We're going to set **_pStars** to be a new (_empty_) **FlxGroup** , and then we're going to add 40 new stars to this array so that the game won't have to create them on the fly. This is the array which we checked in the **Player class** to see if we can reuse a star or if we need to make a new one.
 
 p. 3.  Next, we need to make the stars _collide_ with our _Tilemap_ so that they don't fly through walls. Inside the **update function**, after _super.update()_ , add: 
 
-bc. _map.collideArray(_pStars);
+bc. FlxU.collide(_pStars);
 
 p. This works the same as the _collision_ with the _enemies_.
 
-p. 4. Now, we also want our stars to damage the _enemies_ when they get hit. So we need to add an **overlapArray** check. 
+p. 4. Now, we also want our stars to damage the _enemies_ when they get hit. So we need to add an **overlap** check. 
 
-bc. FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+bc. FlxU.overlap(_pStars, _e, StarHitsEnemy);
 
 p. This works the same way that _collision_ between the _player_ and the _enemy_ works - we're just going to call a different function if any star _overlaps_ any _enemy_.
 
@@ -1312,11 +1313,11 @@ Your _PlayState.as_ should look like this:
         {
             super();
 
-            lyrStage = new FlxLayer;
-            lyrSprites = new FlxLayer;
-            lyrHUD = new FlxLayer;
+            lyrStage = new FlxGroup;
+            lyrSprites = new FlxGroup;
+            lyrHUD = new FlxGroup;
 
-            _pStars = new Array;
+            _pStars = new FlxGroup;
             for (var n:int = 0; n < 40; n += 1)
             {
                 _pStars.push(lyrSprites.add(new NinjaStar(0,0,0,0)));
