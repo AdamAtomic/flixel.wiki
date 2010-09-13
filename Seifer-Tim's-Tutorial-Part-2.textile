@@ -659,7 +659,7 @@ bc.     if(velocity.y != 0 || _last_jump > 0)
 
 p. Next, we check to see if the _Enemy_ wants to jump.  We do this by checking to see if the _Player_ is above the _Enemy_, and if the _Enemy's_ **_can_jump variable** is set to true.
 
-bc.             if(_p.y < y && _can_jump)
+bc.             if(_player.y < y && _can_jump)
             {
 
 p. Now we want to make that sucker jump!  We do this by setting the _velocity_ on the up and down or _Y axis_ to a _negative number_.  Notice we do not use **FlxG.elapsed** here because we are not adding to the jump speed over time.  Just one burst.
