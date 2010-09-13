@@ -75,18 +75,17 @@ Alright, flixel is part of your project now.  Let's get some text drawing on scr
 *STEP 3.1:* Create a new file and call it HelloWorld.as
 
 *STEP 3.2:* First, we need to write a couple of default lines which will be part of all our actionscript files:
-<pre>
-package{
-        public class HelloWorld()
+
+bc.. package {
+        public class HelloWorld
         {
                 public function HelloWorld()
                 {
                 }
         }
 }
-</pre>
 
-*STEP 3.3:* Next, we need access to flixel, so we are going to add a line to import flixel:
+p. *STEP 3.3:* Next, we need access to flixel. Add the following line just after @package {@:
 
 <pre>import org.flixel.*; //Allows you to refer to flixel objects in your code</pre>
 
