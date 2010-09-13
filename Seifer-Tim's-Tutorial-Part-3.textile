@@ -165,11 +165,12 @@ p. 2.  We're going to add a **FlxText object** which will show the player's _sco
 
 bc. private var _scoreDisplay:FlxText;
 
-p. 3.  Within the **constructor** somewhere, we want to define the **scoreDisplay object** and set it to _never scroll_ . 
+p. 3.  Within the **constructor** somewhere, we want to define the **scoreDisplay object** and set it to __never scroll__ . 
 
 bc.            _scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, FlxG.score.toString());
 	    _scoreDisplay.setFormat(null, 16, 0xffffffff, "right");
-            lyrHUD.add(_scoreDisplay);[/code]
+            _scoreDisplay.scrollFactor = new Point(0, 0);
+            lyrHUD.add(_scoreDisplay);
 
 p. 4.  Now, within our **update function** , we want to change the _score_ text, but ONLY if its been changed. So, at the very top of the **update function** (before **super()** ) add this:
 
