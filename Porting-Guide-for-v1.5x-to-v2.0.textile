@@ -46,6 +46,10 @@ h1. *FlxEmitters*
 * Must call *FlxEmitter.start()* to start shooting particles (this has some new parameters too).
 * see "FlxBlur":http://github.com/AdamAtomic/FlxBlur/blob/master/src/MenuState.as for simple example of the changes.
 
+h1. *FlxG.fade & FlxG.flash*
+* *FlxG.fade()* should now called by *FlxG.fade.start()*
+* *FlxG.flash()* should now be *FlxG.flash.start()*
+
 h1. *Misc Specifics*
 * FlxSprite: frame instead of specificFrame(), frameWidth + frameHeight instead of _bw + _bh.
 * FlxObject: no more "last" point, that crap was trouble from the get go
