@@ -1,1 +1,1 @@
-This is just a place to collect some simple tricks to boost performance.
+If you have objects such as bullets, enemies, and the player all needing to collide with the same FlxTilemap, add all the objects to a group and collide them with FlxU.collide. This uses quad tree optimization to speed up collisions between many objects.
