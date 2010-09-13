@@ -76,7 +76,8 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 "MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/mochiservices
 "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
 "Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
-"flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
+"Hover Button":http://wiki.github.com/AdamAtomic/flixel/hover-buttons
+"Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 _NOTE: Hosted on the forums._
 "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
