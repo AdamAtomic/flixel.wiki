@@ -103,4 +103,70 @@ All functions need to return something. When you return void you simply returnin
 
 _!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
 This function is called a constructor. The constructor is used to setup initial behavior for a class.  Every time a class is initially called into action, the constructor fires off once. The constructor should be the first function in a  class, and shares  the name of class.  It can be used to declare variables and even call other functions or classes._
+
+==</li><li>==
+Since we set the Tutorial Class to ALWAYS COMPILE, the first class your program will fire off is the Tutorial class.   It's going to automatically call the Tutorial function within it, since that is the constructor of the class.
+
+p. Now we are going make use of the fact that we extended FlxGame with the Tutorial class.  To do that we are going to need to call super().  What super() does, without and other function specified, is call the constructor of the class you are extending.
+
+p. Because the Tutorial Class is an extension of FlxGame, we're going to use FlxGame's FlxGame function, it's constructor, to initialize the game.
+
+p. We do this by using "super" within the Tutorial function.
+
+p. So, underneath where it says:
+
+bc. public function Tutorial():void
+      {
+
+p. Add this line of code:
+
+bc. super(320,420,MenuState,2,0xff000000,true,0xffffffff);
+
+p. As you type this, FlashDevelop should pop up a tooltip to help you see what each parameter is.
+
+p. You can also look up the FlxGame Class in the Flixel documentation, and see something like this:
+
+bc. function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint, BGColor : Number, ShowFlixelLogo : Boolean, FlixelColor : Number, FlixelSound : Class, Frame : Class, ScreenOffsetX : uint, ScreenOffsetY : uint)
+
+p. So, the first parameter we send over is "GameSizeX", or the width of the game in pixels. We defined it as 320. Next is "GameSizeY", or the height of the game in pixels, which we set to 240.
+
+p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big. "BGColor" is the background color of our game. We set it to black. Colors in Flixel are usually expressed in this way: "0xAARRGGBB" where "AA" is the "alpha transparency", "RR" is red, "GG" is green, and "BB" is blue. Next, "ShowFlixelLogo" is set to "true", and the "FlixelColor" is set to white. When the game starts, we want to see the Flixel logo as white on black. The other parameters are optional, so we're not going to pass them.
+
+==</li><li>==
+On the next line, we'll add the "help" command to tell our players what buttons do what:
+
+bc. help("Jump", "Shoot", "Nothing");
+
+p. So X = Jump, C = Shoot, and the mouse does nothing for right now.
+
+p. The help information is all built into FlxGame.as that we are extending.  We will not be covering modifying Flixel classes in this doc.  Feel free to experiment with them on your own later.
+
+==</li><li>==
+We're almost done with the initial setup. We need to setup our "MenuState" Class next. Add a new folder to the "com" folder, and name it "Tutorial". Add a new Class to this folder, and name is "MenuState.as", and then, in your Tutorial.as file - right underneath your "import", add a new line and enter:
+
+bc. import com.Tutorial.MenuState;
+
+p. Save everything, and we're done with this class file!
+
+p. If you test your project (F5), it should run correctly, and show you the Flixel logo, but then give you an error because we haven't set up the MenuState file all the way yet.
+
+p. If you get any other errors before that, check through the steps above and make sure you didn't miss anything. Once you've got it working, move on to the next section!
+
+p. As of right now, your complete Tutorial.as file should look like this:
+
+bc. package  
+{
+    import com.adamatomic.flixel.*;
+    import com.Tutorial.MenuState;    
+    [SWF(width="640", height="480", backgroundColor="#000000")]
+    [Frame(factoryClass="Preloader")]
+    public class Tutorial extends FlxGame
+    {
+        public function Tutorial():void
+        {
+            super(320,240,MenuState,2,0xff000000,true,0xffffffff);
+            help("Jump", "Shoot", "Nothing");
+        }  
+    }
+}
 ==</li></ol>==
