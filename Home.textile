@@ -79,6 +79,7 @@ _NOTE: Hosted on the forums._
 "AS3 sfxr":http://flixel.org/forums/index.php?topic=362
 "Making slopes":http://flixel.org/forums/index.php?topic=65
 "Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
+"Automatic Flixel updates":http://flixel.org/forums/index.php?topic=668 _(windows)_
 
 h1(#games). *GAMES ON GITHUB*
 
