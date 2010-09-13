@@ -19,7 +19,7 @@ h1. *v2.36* (currently on dev only)
 	- bitmapToCSV() works like imageToCSV() only with any bitmapData object
 > improved/simplified bounding box stuff</pre>
 
-h1. *v2.35* (currently on dev + beta only)
+h1. *v2.35*
 
 <pre>> FlxEmitter: smarter default delay value
 	- 3 seconds for explosions
