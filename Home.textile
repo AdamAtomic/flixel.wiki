@@ -8,19 +8,19 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 "Great Guide on Where/How to Start":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 
-h1. *FLIXEL GAMES ON GITHUB*
-
-These are complete, open-source game projects that are available for fork and download here on github.
-
-"Hello, World!":http://github.com/AdamAtomic/HelloWorld
-"Mode":http://github.com/AdamAtomic/Mode
-
 h1. *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
 "Hello, World! [Flex Builder 3.0]":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx
 _WANTED: identical hello world process for flashdevelop_
+
+h1. *FLIXEL GAMES ON GITHUB*
+
+These are complete, open-source game projects that are available for fork and download here on github.
+
+"Hello, World!":http://github.com/AdamAtomic/HelloWorld
+"Mode":http://github.com/AdamAtomic/Mode
 
 h1. *INTERMEDIATE TUTORIALS*
 
