@@ -9,11 +9,143 @@ h2(#contents). Contents:
 |\3=. **PART 1** |
 |^. "I. Introduction":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#intro |^. "II. Getting Started":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#starting |^. "III. Creating the Menu":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menucreate ==<br>==    "i. MenuState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menustate |
 |\3=. **PART 2** |
-|^. "IV. Getting Ready for the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playcreate ==<br>==    "i. Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#player ==<br>==    "ii. Tilemaps - Creating the Game World":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#tilemaps ==<br>==    "iii. Setting up the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstate |^. "V. Adding the Enemy to the Game":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#enemy |^. "VI. Fighting the Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerattack ==<br>==    "i. Make the Weapon":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerweapon ==<br>==    "ii. Equip the Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerequip ==<br>== "iii. Update the PlayState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstateupdate |
+|^. "IV. Getting Ready for the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playcreate ==<br>==    "i. Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#player ==<br>==    "ii. Tilemaps - Creating the Game World":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#tilemaps ==<br>==    "iii. Setting up the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstate |^. "V. Adding the Enemy to the Game":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#enemy |^. "VI. Fighting the Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerattack ==<br>==    "i. Make the Weapon":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerweapon ==<br>==    "ii. Equip the Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerequip ==<br>== "iii. Update the PlayState":#playstateupdate |
 |\3=. **PART 3** |
 |^. "VII. The Enemies Fight Back!":#enemyattack |^. "VIII. Keeping Score":#score ==<br>== "i.  Health":#playerhealth |^. "IX. Spawning Enemies":#spawn | 
 
 bq.  **Note:**  This tutorial is _not_ for the current version of "Flixel":flixel .  The purpose of this older version is to familiarize you with the concepts of Flixel.  If you want to follow this tutorial exactly, please make sure you have the "1.25 version":http://flixel.org/flixel_v1.25.zip of Flixel extracted.  For a more recent version of this tutorial, please go "here":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial .
+
+h3(#playstateupdate). Updating the Playstate
+
+p. 1.  We need to make a few changes to _PlayState.as_ , so open that file. Somewhere in your _variable declarations_ we want to add a **new FlxArray** to hold all the _stars_ our _player_ is going to throw. 
+
+bc. private var _pStars:FlxArray;
+
+p. 2.  Somewhere within the **constructor**, before you _initialize_ the **Player object**, we want to setup this **FlxArray** :
+
+bc. _pStars = new FlxArray;
+            for (var n:int = 0; n < 40; n += 1)
+            {
+                _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
+            }
+
+p. We're going to set **_pStars** to be a new (_empty_) **FlxArray** , and then we're going to add 40 new stars to this array so that the game won't have to create them on the fly. This is the array which we checked in the **Player class** to see if we can reuse a star or if we need to make a new one.
+
+p. 3.  Next, we need to make the stars _collide_ with our _Tilemap_ so that they don't fly through walls. Inside the **update function**, after _super.update()_ , add: 
+
+bc. FlxG.collideArray2(_map,_pStars);
+
+p. This works the same as the _collision_ with the _enemies_.
+
+p. 4. Now, we also want our stars to damage the _enemies_ when they get hit. So we need to add an **overlapArray** check. 
+
+bc. FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+
+p. This works the same way that _collision_ between the _player_ and the _enemy_ works - we're just going to call a different function if any star _overlaps_ any _enemy_.
+
+p. 5.  The **StarHitsEnemy function** is going to be pretty straightforward - if a star _collides_ with an _enemy_ we want to _Kill_ that _star_ , and _hurt_ that _enemy_ . Since our enemies (right now) only have 1 health each, this will kill them, too. In the future, we could add stronger enemies that take more hits, and/or stronger weapons that deal more damage.
+
+bc. private function StarHitsEnemy(colStar:FlxSprite, colEnemy:FlxSprite):void
+        {
+            colStar.kill();
+            colEnemy.hurt(1);
+        }
+
+p. That's it! Test out your code and you should be able to press **C** to kill the enemy!
+Your _PlayState.as_ should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class PlayState extends FlxState
+    {
+        [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+        [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+        private var _p:Player;
+        private var _map:FlxTilemap;
+        private var _pStars:FlxArray;
+
+        private var _e:FlxArray;
+
+        public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+        public function PlayState():void
+        {
+            super();
+
+            lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+            _pStars = new FlxArray;
+            for (var n:int = 0; n < 40; n += 1)
+            {
+                _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
+            }
+
+            _p = new Player(48, 448, _pStars);
+            lyrSprites.add(_p);
+
+            FlxG.follow(_p,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+            _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+            this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);
+
+            _e = new FlxArray;
+            _e.add(lyrSprites.add(new Enemy(432, 320, _p)));
+        }
+
+        override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+            FlxG.collideArray2(_map, _e);
+            FlxG.overlapArray(_e, _p, EnemyHit);
+            FlxG.collideArray2(_map, _pStars);
+            FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+        }
+
+        private function EnemyHit(E:Enemy, P:Player):void
+        {
+            FlxG.log(P._hurt_counter.toString());
+            if (P._hurt_counter <= 0)
+            {
+                if (E.x > P.x)
+                {
+                    P.velocity.x = -100;
+                    E.velocity.x = 100;
+                }
+                else
+                {
+                    P.velocity.x = 100;
+                    E.velocity.x = -100;
+                }
+                P.hurt(1);
+            }
+        }
+
+        private function StarHitsEnemy(colStar:FlxSprite, colEnemy:FlxSprite):void
+        {
+            colStar.kill();
+            colEnemy.hurt(1);
+        }
+
+    }    
+} </pre>
+
+p. At this point, you can try to add some more enemies to the game to see how it works. We're next going to cover how to give the enemies stars to throw as well.
+
+p>. "Back to Contents":#contents
 
 h2(#enemyattack). VII: The Enemies Fight Back!
 
