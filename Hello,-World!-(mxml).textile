@@ -167,7 +167,8 @@ Almost done!
 *STEP 5.1:* Open the terminal and navigate to the folder of your project:
 <pre> cd /Path/to/the/folder</pre>
 
-*STEP 5.2:* Type "mxmlc HelloWorld.as"
+*STEP 5.2:* Type 
+<pre>mxmlc HelloWorld.as</pre>
 This should create a "HelloWorld.swf" file. That's it, youre done!
 
 
