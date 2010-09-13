@@ -104,7 +104,7 @@ _NOTE: Hosted on the forums._
 * "Iso and Hex tiles":http://flixel.org/forums/index.php?topic=966
 * "Pixel perfect overlap":http://flixel.org/forums/index.php?topic=1380
 * "State loading screen":http://flixel.org/forums/index.php?topic=1535
-* "Improved, ready-to-use data structures":http://code.google.com/p/polygonal/wiki/DataStructures
+* "Improved, ready-to-use data structures":http://code.google.com/p/polygonal/wiki/DataStructures _(documentation included in download)_
 
 
 h1(#games). *GAMES ON GITHUB*
