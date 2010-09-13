@@ -1,0 +1,228 @@
+h1. *NOTES & DISCLAIMERS*
+
+So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
+
+_NOTE: This is a FlashDevelop version of "Adam's Hello, World! tutorial":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx._
+
+h1. *INTRO: What are we doing?*
+
+The first, most basic project you can make is, of course, Hello World!  I am going to walk you through all the menus and line changes, but ultimately we are creating these two files:
+
+*HelloWorld.as*
+
+<pre>package {
+	import org.flixel.*; //Allows you to refer to flixel objects in your code
+	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+
+	public class HelloWorld extends FlxGame
+	{
+		public function HelloWorld()
+		{
+			super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
+		}
+	}
+}</pre>
+
+*PlayState.as*
+
+<pre>package
+{
+	import org.flixel.*;
+
+	public class PlayState extends FlxState
+	{
+		public function PlayState()
+		{
+			super();
+			add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at position 0,0 (upper left)
+		}
+	}
+}</pre>
+
+Both of these files "are available right here on github":http://github.com/AdamAtomic/HelloWorld.   Looks pretty easy, right?  It is!  LET'S DO THIS!!
+
+
+h1. *STEP 1: Creating a New Project*
+
+*STEP 1.1:*  Open FlashDevelop, and create a new project by clicking Project->NewProject...:
+
+!http://two.xthost.info/flxtut/01.jpg!
+
+*STEP 1.2:* Set your project type as AS3 Project, give it an appropriate name and choose its location:
+
+!http://two.xthost.info/flxtut/02.jpg!
+
+*STEP 1.3:* Hit 'OK' and you'll see your project structure appear in the project panel. Take a look in the src folder and open the Main.as file to see your new program in all its glory:
+
+!http://two.xthost.info/flxtut/03.jpg!
+
+
+h1. *STEP 2: Adding Flixel to your Project*
+
+*STEP 2.1:* High fives, bro!  You just created your first flixel project.  It will run, but nothing will happen.  And it isn't even really a flixel project yet.  We're going to remedy that right now by right-clicking on our new project and selecting Properties from the dropdown:
+
+!http://two.xthost.info/flxtut/04.jpg!
+
+*STEP 2.2:* Clicking on that should pop up the Project Properties dialog, which looks something like this after you click the Classpaths tab:
+
+!http://two.xthost.info/flxtut/05.jpg!
+
+*STEP 2.3:* To add flixel to your actionscript project, you need to press the Add Classpath... button, which will pop up a directory tree browser. Use it to locate the flixel folder and click 'OK' to add it to your project.
+
+!http://two.xthost.info/flxtut/06.jpg!
+
+*STEP 2.7:* Press OK again to close the Project Properties dialog.  Look!  There's flixel, it's part of your project now!
+
+!http://two.xthost.info/flxtut/07.jpg!
+
+
+h1. *STEP 3: Basic Game Setup*
+
+*STEP 3.1:* Alright, flixel is part of your project now.  Let's get some text drawing on screen!  FlashDevelop is going to generate a main class file, in this case Main.as, but we're better off with a new file. To add it, right-click on the src folder and choose Add->New Class...:
+
+!http://two.xthost.info/flxtut/08.jpg!
+
+*STEP 3.2:* In the dialog box replace NewClass with HelloWorld. Your new file should look like this:
+
+<pre>package  
+{
+	
+	/**
+	 * ...
+	 * @author x
+	 */
+	public class HelloWorld 
+	{
+		
+		public function HelloWorld() 
+		{
+			
+		}
+		
+	}
+	
+}</pre>
+
+*STEP 3.3:* Now for some cleaning up. Right-click on your HelloWorld.as file and choose Always compile - it will be set as the project's main class file. You can now delete the Main.as, as well as the comment lines from the HelloWorld.as - those are the ones I mean:
+
+<pre>	/**
+	 * ...
+	 * @author x
+	 */</pre>
+
+*STEP 3.4:* First, we need access to flixel, so we are going to add this line after the first curly bracket, but before the class declaration:
+
+<pre>import org.flixel.*; //Allows you to refer to flixel objects in your code</pre>
+
+*STEP 3.5:* Then, right below that line, we should decide how big to make our project using this weird macro thing:
+
+<pre>[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file</pre>
+
+*STEP 3.6:* Then we are going to alter the class declaration to extend FlxGame:
+
+<pre>public class HelloWorld extends FlxGame</pre>
+
+*STEP 3.7:* Finally, we need add this line of code to the constructor of our main class:
+
+<pre>super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState</pre>
+
+*STEP 3.8:* The resulting file should look exactly like this:
+
+<pre>package {
+	import org.flixel.*; //Allows you to refer to flixel objects in your code
+	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+
+	public class HelloWorld extends FlxGame
+	{
+		public function HelloWorld()
+		{
+			super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
+		}
+	}
+}</pre>
+
+
+h1. *STEP 4: Finally Printing Some Text*
+
+*STEP 4.1:* Almost done!  All we have to do is create a FlxState object.  FlxStates are states of the game; usually divided into things like menus, gameplay, game over screens, etc.  To create a new FlxState, add a new class file just like you did with HelloWorld.as, but this time call it PlayState.
+
+*STEP 4.2:* To make this class into an FlxState, first you have to import it:
+
+<pre>import org.flixel.FlxState;</pre>
+
+*STEP 4.3:* Now make your class extend FlxState:
+
+<pre>public class PlayState extends FlxState</pre>
+
+*STEP 4.4:* Next add a call to super() in PlayState's constructor and your new file should look something like this:
+
+<pre>package
+{
+	import org.flixel.FlxState;
+
+	public class PlayState extends FlxState
+	{
+		public function PlayState()
+		{
+			super();
+		}
+	}
+}</pre>
+
+*STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.1.  Then, we're going to add this right below where it says "super()":
+
+<pre>add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at position 0,0 (upper left)</pre>
+
+*STEP 4.6:* The resulting file should look like this:
+
+<pre>package
+{
+	import org.flixel.*;
+
+	public class PlayState extends FlxState
+	{
+		public function PlayState()
+		{
+			super();
+			add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at position 0,0 (upper left)
+		}
+	}
+}</pre>
+
+*STEP 4.7:* That's it!  Hit F5 or use main menu's Project->Test Movie to build your file and read those sweet, chunky words:
+
+!http://two.xthost.info/flxtut/09.jpg!
+
+
+h1. *APPENDIX A: The Flixel Logo*
+
+Don't want to show the flixel logo?  Just want to change its color?  No problem.  Just extend the FlxGame constructor like so:
+
+<pre>super(320,240,PlayState,2,0xff000000,false,0xffffffff);</pre>
+
+Note the three new variables - these are the background color, whether or not to show the logo at all, and the logo color.  The format of the colors looks pretty crazy, but it's not too bad - it's a hex (think web colors) representation of 32-bit color values, that is, Red, Green, Blue, and Alpha.  However, the order is a little unpredictable - it's actually *0xAARRGGBB*, _not_ 0xRRGGBBAA like you might expect.
+
+
+h1. *APPENDIX B: Preloaders*
+
+Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file nd add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
+
+<pre>package
+{
+	import org.flixel.data.FlxFactory;
+	public class Preloader extends FlxFactory
+	{
+		public function Preloader():void
+		{
+			className = "HelloWorld";
+			super();
+		}
+	}
+}</pre>
+
+HelloWorld must be spelled and capitalized exactly the way your main class is spelled and capitalized.  If your main class is HelloGlobe, then className should be set to "HelloGlobe".  Finally, underneath the size macro in your main class (see Step 3.3), add this line of code:
+
+<pre>[Frame(factoryClass="Preloader")] //Tells flixel to use the default preloader</pre>
+
+Now your project will automatically display the default flixel preloader each time it loads, although it will be awfully hard to see it since there isn't much to load in a Hello World app!
+	
