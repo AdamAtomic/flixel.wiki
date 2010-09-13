@@ -1,0 +1,1 @@
+Press the tilde key to bring up the dev console.  In the upper left you should see a message like "flixel v1.25"; this indicates your active version.
