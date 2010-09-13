@@ -2,6 +2,10 @@ I'm going to try and document the API changes and bug fixes for each release on 
 
 h1. *v1.31*
 
+<pre>Fade, flash and collision bug fixes</pre>
+
+h1. *v1.31*
+
 <pre>Update FlxCore.collideX() and FlxCore.collideY() to fix weird adjacent motion bug</pre>
 
 h1. *v1.30*
