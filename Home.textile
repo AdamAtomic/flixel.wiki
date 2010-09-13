@@ -2,5 +2,5 @@ Welcome to the flixel wiki!
 
 Ideas for page
 Compling Mode - Adobe / FlashDevelop / Command Line
-[[Seifer Tim's Tutorial]]
+[[| seifer-tims-tutorial|Seifer Tim's Tutorial ]]
 Other Tips and Tricks
