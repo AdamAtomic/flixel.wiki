@@ -7,15 +7,15 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 "What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
 "Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 "ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
-"Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 "How Colors Work in ActionScript":http://flixel.org/forums/index.php?topic=179
+"Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
+"Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
 
 h1. *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
 "Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx _(Flex Builder)_
-"Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
 "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 
 NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
