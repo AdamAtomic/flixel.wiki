@@ -9,7 +9,9 @@ h1. *v1.42*
 	- FlxSprite.pixels was changed to be a getter and setter
 	- pixels is _pixels
 	- _pixels is now _framePixels
-	- updated FlxText accordingly</pre>
+	- updated FlxText accordingly
+	- obviously we'll need some utility functions for other fx,
+	but I wanted to get the basics up ASAP</pre>
 
 h1. *v1.41*
 
