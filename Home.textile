@@ -4,7 +4,7 @@ h1. *TOURS & INTRODUCTIONS*
 
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
-"What is Flixel?"
+"What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
 "Great Guide on Where/How to Start":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 
