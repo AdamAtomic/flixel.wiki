@@ -1,0 +1,42 @@
+I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
+
+h1. *v1.30*
+
+<pre>Update FlxCore.collideX() and FlxCore.collideY() to fix weird adjacent motion bug</pre>
+
+h1. *v1.30*
+
+<pre>FlxArray
+	- getRandom() wrongly refers to length, not A.length
+	- class itself deleted and relevant functions moved to FlxG
+
+FlxEmitter
+	- use reset instead of manually setting X and Y during emit
+
+FlxTilemap
+	- callbacks/checks for specific tile indices etc
+	- accessors for altering tilemaps on the fly
+
+FlxG
+	- FlxG.debug flag tells you if you're running a release build or not
+	- debug console updated to automatically indicate debug vs release
+	- calling follow sets the camera position but ignores boundaries
+
+FlxPanel
+	- support panel prints a reminder to the debug console if you try to show it before it's initialized
+
+FlxSprite
+	- new boolean 'antialiasing' controls quality of rotation
+	- fixed problems with facing, randomFrame, specificFrame and calcFrame
+	- facing is now a uint, with static consts for UP and DOWN
+
+FlxText
+	- now extends FlxSprite and caches to BitmapData
+	- single lines of centered pixel text no longer blur
+
+FlxCore
+	- added new array collision functionality (is reverse from FlxG's array functions)
+	- flicker forever bug fixed
+
+General
+	- documented all functions, stopped using Array.length in loops, and made most private variables protected</pre>
