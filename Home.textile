@@ -2,27 +2,40 @@ Welcome to the flixel wiki!  Eventually this will be the central site for every 
 
 h1. *TOURS & INTRODUCTIONS*
 
+Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
+
+"What is Flixel?"
 "Great Guide on Where/How to Start":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 
+h1. *FLIXEL GAMES ON GITHUB*
+
+These are complete, open-source game projects that are available for fork and download here on github.
+
+"Hello, World!":http://github.com/AdamAtomic/HelloWorld
+"Mode":http://github.com/AdamAtomic/Mode
+
 h1. *BEGINNER TUTORIALS*
+
+Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
 "Hello, World! [Flex Builder 3.0]":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx
 _WANTED: identical hello world process for flashdevelop_
 
 h1. *INTERMEDIATE TUTORIALS*
 
+More advanced tutorials involving levels, enemies, and other classic game objects.
+
 "Seifer Tim & Darthlupi's Tutorial":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial [forums only]
 
 h1. *ADVANCED TUTORIALS*
 
-_none yet!_
+SCIENCE!!
+
+_no articles yet!_
 
 h1. *TIP & TRICKS*
 
-_none yet!_
+Miscellaneous snippets of code that are designed to solve one problem or another.
 
-h1. *FLIXEL GAMES ON GITHUB*
-
-"Hello, World!":http://github.com/AdamAtomic/HelloWorld
-"Mode":http://github.com/AdamAtomic/Mode
+_no articles yet!_
