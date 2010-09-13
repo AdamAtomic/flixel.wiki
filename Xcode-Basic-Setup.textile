@@ -1,0 +1,41 @@
+In this tutorial you will learn how to make a flixel project using Xcode.
+The resulting project is what you get by using flx.py , but ready to be used in Xcode.
+I assume you already have Flixel and Flex installed.
+
+*1 - Download the template*
+"Download":http://cloud.github.com/downloads/phmongeau/Flixel-template-for-Xcode/Flixel.zip
+
+*2 - Install the template*
+extract the archive and put it in
+<pre>/Developer/Library/Xcode/Project Templates/Other</pre>
+
+*3 - Set the path to mxmlc*
+* Open the template by double clicking the "Template.xcodeproj" file
+* In Targets, double-click "mxmlc"
+* write the path to your flex sdk directory in the "Build Tool" field
+By default I set it to
+<pre>/usr/local/flex_sdk_3.4/bin/mxmlc</pre>
+If you have it in a different place change it to your location.
+* Close this project
+
+*4 - Create your project*
+Now that we have the template setup, it's time to create a project.
+
+* click "File -> New Project" or cmd-shit-n
+* give a name to your project and put it where you want
+
+*5 - Add Flixel*
+* right-click your project in the side bar and selec "add -> Existing Files..."
+* Select the "org" folder of flixel and click add.
+* Check the "Copy items into desitnation group's folder (if needed)" checkbox.
+* Also select "Create Folder References for any added folder"
+
+*6 - Adapt the code to your project's name*
+* Rename "Template.as" to the name of your project
+* In the renamed file, change the two "PROJECT_NAME" to the name you just gave to the file.
+* Open "Preloader.as" and do the same thing
+
+*7 - Build*
+It's finally time to build!
+* click "Build -> Build" or just press cmd-b
+If there's now errors, you should now have a swf file in your projects folder.
