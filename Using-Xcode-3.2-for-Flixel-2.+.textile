@@ -9,7 +9,13 @@ This template'll set you on your path to working with the latest version (as of 
 "Download":http://ha.reesun.me/=/xcode_AS3/Xcode_AS3-SH_Installer.zip // "Post relating to release":http://ha.reesun.me/as3-in-xcode/
 
 ////////////////////////
+*FLEX SDK DOWNLOAD*
 
+If you're just getting started out, you'll want to download the latest version of the FLEX SDK, this is what compiles and blends you're Flixel game together. 
+
+"FLEX SDK DOWNLOAD":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
+
+////////////////////////
 *TWEAKING THE TEMPLATE*
 
 # Run Template.xcodeproj from the folder that'll pop up when the install has finished.
