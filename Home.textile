@@ -12,10 +12,10 @@ h1. *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
-"Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx [Flex Builder 3.0]
+"Hello, World!":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx _(Flex Builder)_
 _WANTED: identical hello world process for flashdevelop_
 
-"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ [video tutorial, Flixel introduction, Flash FDT]
+"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ _(video!)_
 
 h1. *FLIXEL GAMES ON GITHUB*
 
