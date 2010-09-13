@@ -472,13 +472,7 @@ p. 10. Now we're going to attach the player to the Sprites layer:
 
 bc. lyrSprites.add(_player);
 
-p. 11. Next, we want the game's _camera_ to follow the _player_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience:
-
-bc.             FlxG.follow(_player,2.5);
-            FlxG.followAdjust(0.5, 0.5);
-            FlxG.followBounds(1,1,640-1,480-1);
-
-p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
+p. 11. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
 
 bc.            _map = new FlxTilemap;
 	    _map.loadMap(new DataMap, ImgTiles, 16)
@@ -486,7 +480,7 @@ bc.            _map = new FlxTilemap;
             _map.collideIndex = 1;
             lyrStage.add(_map);
 
-p. 13. Finally, we attach our **layers** (in order) to the **State**:
+p. 12. Finally, we attach our **layers** (in order) to the **State**:
 
 bc.             this.add(lyrStage);
             this.add(lyrSprites);
@@ -494,12 +488,16 @@ bc.             this.add(lyrStage);
 
 p. You may notice that we did not put anything into **lyrHUD** - we'll add score and health to that layer later on.
 
-p. 14. Now we need to _override_ the _update function_ of **FlxState**, so add this _function_ to **PlayState**:
+p. 13. Ah, we forgot the camera. We want the game's _camera_ to follow the _player_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience and we need to _override_ the _update function_ of **FlxState**, so add this _function_ to **PlayState**:
 
 bc. override public function update():void
         {
             super.update();
             _map.collide(_player);
+
+            FlxG.follow(_player,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
         }
 
 p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **FlxTilemap object**.
@@ -535,10 +533,6 @@ p. At this point, your _PlayState.as_ file should look like this:
             _player = new Player(48, 48);
             lyrSprites.add(_player);
 
-            FlxG.follow(_player,2.5);
-            FlxG.followAdjust(0.5, 0.5);
-            FlxG.followBounds(1,1,640-1,480-1);
-
             _map = new FlxTilemap;
 	    _map.loadMap(new DataMap, ImgTiles, 16)
             _map.drawIndex = 1;
@@ -554,6 +548,10 @@ p. At this point, your _PlayState.as_ file should look like this:
         {
             super.update();
             _map.collide(_player);
+
+            FlxG.follow(_player,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
         }
     }    
 } </pre>
@@ -1316,10 +1314,6 @@ Your _PlayState.as_ should look like this:
             _player = new Player(48, 448, _pStars);
             lyrSprites.add(_player);
 
-            FlxG.follow(_player,2.5);
-            FlxG.followAdjust(0.5, 0.5);
-            FlxG.followBounds(1,1,640-1,480-1);
-
             _map = new FlxTilemap;
             _map.loadMap(new DataMap, ImgTiles, 16);
             _map.drawIndex = 1;
@@ -1346,6 +1340,12 @@ Your _PlayState.as_ should look like this:
             //player-enemy-star collisions
             FlxG.overlapArray(_e, _player, EnemyHit);
             FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+
+            //camera
+            FlxG.follow(_player,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
         }
 
         private function EnemyHit(E:Enemy, P:Player):void
