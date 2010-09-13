@@ -18,10 +18,10 @@ h1(#beginner). *BEGINNER TUTORIALS*
 
 Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
 
-"Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx
 Hello World: "Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml
 "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 [[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
+"Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
 
 NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
 "Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/
