@@ -1,0 +1,1308 @@
+h2(#playcreate). IV: Getting Ready for the PlayState
+
+p. As you now know, the **MenusState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
+
+p. Before we create this wonderful _class file_, we should create some content to add to it.
+
+p. The first two pieces we will need to create to add to our **PlayState** are a _Tilemap_ for the floors and walls, and a _Player object_ to jump around on them.
+
+p>. "Back to Contents":#contents
+
+h3(#player). The Player
+
+p. For our Tutorial, and probably for most games made with "**Flixel**":flixel, you're going to be dealing with "**Sprites**". Essentially, a _sprite_ is simply an object that will be on the screen for the player to interact with in some way. The little guy that the player moves and jumps and collects stuff is the **Player sprite**. **Enemies** that the **Player** can collide with are also _sprites_. For the most part, _Sprites_ behave independently of one another (except when colliding), but we have to define how each type of _sprite_ will move, look, and interact with the game.
+
+p. To create our *Player Class*, we want to first create the graphics for our **Player**. Open up your _"Image Editor"(Photoshop, Gimp, etc.)_, and create a _new document_ that is 128 x 16 pixels. Our Player is not going to be a 128 pixel wide graphic on the screen - he's only really going to be 16 x 16, however, "**Flixel**":flixel makes it very easy to create animations by splitting up images into equal-size squares. We're going to create 8 frames of our player's animation.
+
+p. You can learn and practice making sprites, but its more of an art than a science. Here's the graphic Darthlupi created for this tutorial, feel free to use it or copy it:
+!http://timsworld.nfshost.com/images/tut_pics/Player.png!
+
+!Lets break down this image so we can see what we actually have:
+!http://timsworld.nfshost.com/images/tut_pics/ninja_pic.png!
+
+p. When this graphic is going to be loaded into "Flixel":flixel, it will be assigned a number for each 16x16 block, starting at 0 - which you can see above.
+
+* Frame 0 is going to be our standard, "_idle_ " graphic for our Player.
+* When the player is _running_, we will play frames 0, 1, 2, and 3 in succession.
+* When the player is _jumping_, we'll show frame 2.
+* When the player is _attacking_, we'll play frames 4, 5, and 6 in succession.
+* When the player is _getting hurt_, we'll play frame 2 then 7.
+* Finally, when the player _dies_, we'll show frame 7.
+
+p. If you want to, you can make your own graphic for your player that has more or less frames, just make sure you have frames to use for all of the above animations.
+
+p. If you look in your project's directory, under "**data** ", you'll probably see a lot of files there. Those are all from **Mode** , the demo game that comes with "**Flixel**":flixel . You can safely remove all of those files, since we'll be making all of our own files for this Tutorial.
+
+p. Save your player's _sprite graphic_ to this folder ("**data** ") as "**Player.png** "
+
+h3. Creating the Player Class File
+
+p. Now that we have our _Player Graphic_ , we need to build an object to contain all of our _Player's information_. This will be the **Player Class**.
+
+p. The **Player Class** is going to serve a couple of purposes. We're going to create a _Class_ that contains within it all of the stuff that makes up the player: _Health, animations, movement, etc_. This will give us lots of control over how the _player's sprite_ behaves and is controlled.
+
+p. 1.  Start by creating a _new Class file_ in the **com\Tutorial directory**, name it "_Player.as_"
+
+p. 2.  Import "Flixel":flixel 's stuff: 
+
+bc. import com.adamatomic.flixel.*;
+
+p. 3.  Tell this Class to extend the FlxSprite class: 
+
+bc. extends FlxSprite
+
+p. 4.  We're only going to embed one file right now:
+
+bc. [Embed(source='../../data/Player.png')] private var ImgPlayer:Class;
+
+p. 5.  Next we need to define some _variables_. We want to set some _constants_ to be used later on in the code:
+
+bc. private var _move_speed:int = 400;
+private var _jump_power:int = 800;   
+private var _max_health:int=10;
+
+p. And we also want to set a counter which we will use to 'flash' the _player_ for a few seconds after they get hurt:
+
+bc. private var _hurt_counter:Number = 0;
+
+p. 6.  Next, we need to setup the constructor for this class. When we create a new Player object we want to be able to pass the X and Y coordinates where the player should start. So, change 
+
+bc. public function Player()
+
+p. to say 
+
+bc. public function Player(X:Number,Y:Number):void
+
+p. 7.  On the first line inside the **constructor**, we need to call the **constructor** of the **FlxSprite class** this class is extended from:
+
+bc. super(ImgPlayer, X, Y, true, true);
+
+p. If you look up the definition of **FlxSprite** in the documentation, you'll see that we're passing the image to use for this sprite, the x and y coordinates for this sprite, and we're setting "_animated_" and "_reverse_" to _True_.
+
+p. 8.  Next, we're going to initialize our _player_ with a bunch of information. The **FlxSprite class** is already setup with a lot of _variables_ that we can use for various things:
+
+bc. //Max speeds
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            //Set the player health
+            health = 10;
+            //Gravity
+            acceleration.y = 420;            
+            //Friction
+            drag.x = 300;
+            //bounding box tweaks
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+
+p. Now, we're adding bunch of stuff at once. Basically, what we're saying is this: when we create a Player object in our game, we're going to send it the X, Y coordinates where we want the Player to start on the screen, and then we're going to se all of these variables to these specific values instantaneously and before the Player can do anything else.
+We're setting the speed of the player first, then the starting health of the player. Next the strength of gravity on the player, and the amount of friction. The Bounding box tweaks sort of shrink the boundaries of the sprite to better fit the size of the graphic so that if it collides with a wall, it will look better.
+
+p. 9.  Next we want to setup our _sprite's animations_. We're going to use a **"Flixel":flixel Function** called "_addAnimation_" to do this.
+
+p. Remember when we were creating our _player's graphic_, and we made a layout for which frame would be used for what? Well, here's where we define them:
+
+bc. addAnimation("normal", [0, 1, 2, 3], 10);
+addAnimation("jump", [2]);
+addAnimation("attack", [4,5,6],10);
+addAnimation("stopped", [0]);
+addAnimation("hurt", [2,7],10);
+addAnimation("dead", [7,7,7],5);
+
+10:  Finally, we'll set "facing" to True, which says that the player is facing to the right:
+
+bc. facing = true;
+
+p. and that's it for the **constructor**.
+
+p. 11. Now we need to _override_ the **FlxSprite "update" function**. After the **constructor**, we'll add a _new function_ with this code:
+
+bc. override public function update():void
+{
+}
+
+p. Inside this function, we're going to do a couple of things in order:
+
+* Check to see if the player is _dead_ or _not dead_.
+* Figure out if any _buttons_ are being _pressed_ by the _player_ (left,right,jump), and _act_ on them.
+* _Change animation_ based on player's _current status_ .
+
+p. 12. So, to check if the player is dead or not is simple: 
+
+bc.             if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+
+p. **FlxSprite** has a "_dead_" variable which is _true_ when the sprite's _health_ is brought to 0. All this check is saying is:
+If this _sprite_ (the player) is marked as "_dead_", check to see if it's finished _animating_. If it is done _animating_, set this _sprite's 'exists' property_ to _false_, which will _remove_ it from the game. If the _sprite_ is _still animating_, simply call the _FlxSprite update function_, and in either case, _exit this function_ without going through the rest of the code.
+
+p. 13:.Next, we know that if the _player_ got past the first _if statement_ that the _player_ is still alive. When the _player_ gets hurt by an _enemy_, we want a few things to happen: we want him to _lose a health point_, and then we want him to be _invincible for a few seconds_ so that the _player_ can get their bearing.
+
+Our  _==_hurt_counter== variable_ is going to be used to find out if the player should be '_invincible_' or not. Later on, when the player gets hurt, the _hurt_counter is going to be set to 1. Here we want to simply reduce the amount of time left on the counter:
+
+bc.             if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+
+|/2^. !http://timsworld.nfshost.com/images/tut_pics/bullet_error.png! | **Important:** |
+| _Notice instead of simply subtracting from *_hurt_counter* we are using some funky *FlxG.elapsed*3* thing.  Why is that you ask?  *FlxG.elapsed* is a variable that represents *REAL time* in seconds ( or fractions of a second ) since the last *FULL GAME FRAME*.  We do this to keep everything that needs to remain accurate for every computer, no matter how fast, since it is time based. ==<br>==
+If we simply subtracted 0.1 from _hurt_counter that would happen much faster for a very fast computer than a slower one because the faster computer.  We multiple FlxG.elapsed * 3 because we want the timer to go down a bit faster.  It is still accurate since still using the amount of time since the last frame!_ |
+
+p. 14. Getting keyboard input is a very important part of the **Player object**.  The _"Flixel":flixel class_ **FlxG** handles this for you by either setting the following boolean variables to true or false for pressed or not pressed:
+
+* FlxG.kLeft (for left arrow key)
+* FlxG.kRight (for right arrow key)
+* FlxG.kUp (for up arrow key)
+* FlxG.kDown (for down arrow key)
+* FlxG.A (for the X key)
+* FlxG.B (for the C key)
+
+p. There is also a function that checks to see if a key has just been pressed this once:
+
+bc. FlxG.justPressed(FlxG.B)
+
+|/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
+| _If you want to dig in deeper or change the keys you will need to look at the **FlxGame Class**, and look at it's **onKeyUp** and **onKeyDown** functions to see how they assignment of keys works in "**Flixel**":flixel ._ |
+
+p. Now that you know which variables to check for to see if you are pressing a key, let's use it to move the player about.
+
+p. 15. First we check to see if the left arrow or right arrow is pressed and we set the direction the sprite is facing using facing.  Then we set the movement on the X axis using _velocity.x_ .
+
+p. The variable _velocity.x_ represents how much to move along the x axis when the **FlxSprite** is updated.  Notice that we use *==_move_speed * FlxG.elapsed==* again when set the _velocity.x_ .  Since we are again doing a calculation that adds over time, we are using the **FlxG.elapsed** variable make sure we are using the time since the last frame was drawn to keep it accurate for all computers.
+
+bc.             if(FlxG.kLeft)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+            else if (FlxG.kRight)
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+
+p. 16. What is a platform game without jumping?
+
+bc.             if(FlxG.justPressed(FlxG.A) && velocity.y == 0)
+            {
+                velocity.y = -_jump_power;
+            }
+
+p. 17. Next, we want to handle Animations. In "Flixel":flixel , all we need to do is tell the sprite to "play" the animation we named in the constructor depending on what's going on:
+
+bc.             if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+
+18: Next we need to call **update()** on the **FlxSprite Class** that **Player** extends to update position and animation.
+
+bc.             super.update();
+        }
+
+p. 19. The _hurt function_ is a **public function** in the **FlxSprite class** that we want to change a little, so here we _override_ it and add our changes.  We are simply adding the _hurt_counter = 1 in the event the player's hurt function called.  Also, we call the Flixel Sprite's _hurt function_ that we are _overriding_ so we don't exlude anything that is in there.
+
+<pre>        override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+</pre>       
+
+p. That's it!  That is the _player object_, for now!
+
+p. Your code should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class Player extends FlxSprite
+    {
+        [Embed(source='../../data/Player.png')] private var ImgPlayer:Class;
+
+        private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        private var _max_health:int = 10;
+        private var _hurt_counter:Number = 0;
+
+        public function Player(X:Number,Y:Number):void
+        {
+            super(ImgPlayer, X, Y, true, true);//Max speeds
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            //Set the player health
+            health = 10;
+            //Gravity
+            acceleration.y = 420;            
+            //Friction
+            drag.x = 300;
+            //bounding box tweaks
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+        }
+
+        override public function update():void
+        {
+
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+
+            if(FlxG.kLeft)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+            else if (FlxG.kRight)
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+            if(FlxG.justPressed(FlxG.A) && velocity.y == 0)
+            {
+                velocity.y = -_jump_power;
+            }
+            if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+
+            super.update();
+        }
+
+        override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+}
+</pre>
+
+p>. "Back to Contents":#contents
+
+h3(#tilemaps). Tilemaps - Creating the Game World
+
+p. Now we need something for the _player_ to stand on. Make a new _image document_ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 _block sprites_:
+!http://timsworld.nfshost.com/images/tut_pics/Tiles.png!
+
+p. You might not realize it, but the first tile we want to keep 'blank'.
+The first tile is **not** going to collide with _sprites_, but the rest are. In the future, you can make some neat effects by having more than 1 _non-colliding tile_ .
+
+p. *Tiles* work similarly to the _Player's graphics_: every square block will be assigned a number, starting at 0. You can make as many tiles as you want. Save this file as "**Tiles.png**" in the **data** directory.
+
+p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the _game screen_, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
+!http://timsworld.nfshost.com/images/tut_pics/mappy_new_map.png!
+
+p. Once you start your new map, _Import_ your **tiles.png** file, and go wild! Just make sure that there are no gaps along the edge of the map - we don't want anywhere where the player can leave the map.
+!http://timsworld.nfshost.com/images/tut_pics/mappy_screen.png!
+
+p. Once you finish making your map, save it, and then you can choose "**Custom->Export Flixel Tilemap**". Name it "**map.txt**" and save it to your **src\data** directory. When it asks for a number to adjust the tiles by, leave it at "-1".
+
+p. And there you go! You now have everything ready to start setting up the PlayState!
+
+p>. "Back to Contents":#contents
+
+h3(#playstate). Setting up the PlayState
+
+p. The **PlayState** is going to be our _State_ that says: "_The player is currently playing the game_", ie, they're not on the **Menu Screen**, etc.
+
+p. 1.  You should already have the _PlayState.as_ file in your **com\Tutorial** directory, open it up now.
+
+p. 2.  First, import the **Flixel** library right after the initial _package declaration_: 
+
+bc. import com.adamatomic.flixel.*;
+
+p. 3.  **Extend PlayState** by adding 
+
+bc. extends FlxState
+
+p. to the end of the _public class_ declaration.
+
+p. 4.  Next, we need to _Embed_ the assets we want to use in the _state_. In our case we want to embed 2 files: the **Tiles.png** and the **Map.txt** . In a new row after the _Class declaration_ add:
+
+bc. [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+[Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+p. What this does is actually include a file into the finished SWF(Small Web File) file that's created, while assigning it a name so it can be accessed programmatically. We can do this for _images, sounds, and much more_ later on.
+
+p. 5.  We also need to define 2 of the _objects_ that are going to live in our **PlayState** : the **Player** and the **map** . **Flixel** has a class called **FlxTilemap** which lets you pass it a map (like the one we created with **Mappy**), and some other _parameters_ and then draws them on the _screen_. When we define a _variable_ to hold the **FlxTilemap**, we can also do some other things (like test _collision_) with that _Object_ . The _Player object_ is going to be a **Player class** , which we created earlier. In a new row right beneath the Embeds, add: 
+
+bc. private var _p:Player;
+private var _map:FlxTilemap;
+
+p. 6. Finally, we're going to define 3 **FlxLayers** to display our items in. **FlxLayers** let you specify the order that you want to display your graphics in. Anything placed in the topmost layer will be shown above everything in the other layers.
+
+bc.         public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+p. 7. Now, within the **PlayState constuctor**, the first thing we want to do is call the **FlxState constructor** by saying:
+
+bc. super();
+
+p. 8. Next, we need to _initialize_ some of our _variables_ that we defined earlier:
+First, the **layers**:
+
+bc.             lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+p. This is telling the system to make a **new FlxLayer object** for each of our _layers_, and assign them to the _variables_ we specified.
+
+p. 9. Next, we're going to set up the **Player object**:
+
+bc.             _p = new Player(48, 448);
+
+p. this is just saying that our **_p variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
+
+p. 10. Now we're going to attach the player to the Sprites layer:
+
+bc. lyrSprites.add(_p);
+
+p. 11. Next, we want the game's _camera_ to follow the p_layer_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience:
+
+bc.             FlxG.follow(_player,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
+
+bc.             _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+p. 13. Finally, we attach our **layers** (in order) to the **State**:
+
+bc.             this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);[/code]
+
+p. You may notice that we did not put anything into **lyrHUD** - we'll add score and health to that layer later on.
+
+p. 14. Now we need to _override_ the _update function_ of **FlxState**, so add this _function_ to **PlayState**:
+
+bc. override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+        }
+
+p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **tilemap object**.
+
+p. Once this is done, you can test your project, and you should be able to run around the map you created!
+
+p. At this point, your _PlayState.as_ file should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class PlayState extends FlxState
+    {
+        [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+        [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+        private var _p:Player;
+        private var _map:FlxTilemap;
+
+        public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+        public function PlayState():void
+        {
+            super();
+
+            lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+            _p = new Player(48, 448);
+            lyrSprites.add(_p);
+
+            FlxG.follow(_p,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+            _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+            this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);
+        }
+
+        override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+        }
+    }    
+} </pre>
+
+p>. "Back to Contents":#contents
+
+h2(#enemy). V. Adding the Enemy to the Game
+
+p. At this point you should start to see a game coming together.  What we are lacking is any sort of challenge or interaction, and a simple way to add challenge is with **enemies**. 
+
+p. In this section we will be setting up a very simple enemy using a _new Class_ named **Enemy** that _extends FlxSprite_.  This **Enemy class** is going to be a near copy of the **Player class** that we already created so some portions of the class will not be covered in detail since we have already done so.
+
+p. The first thing you are going to want to do is create an image file for new Enemy object with the same basic frame setup that we used for the Player.  We are doing this because for this tutorial we are going to be using the animation layout we used for the Player.
+!http://timsworld.nfshost.com/images/tut_pics/Enemy.png!
+
+p. Notice that this image is exactly the same as the player with little recoloring job applied.  Simple stuff right?
+
+p. Alright, let get down to coding! 
+
+p. 1.  Start by creating a _new Class file_ in the **com\Tutorial** directory, name it "_Enemy.as_"
+
+p. 2.  Next we define the **package structure**, _import_ all of **Fixel** , and set this _new public class_ **Enemy** to **extend Flxsprite**.
+
+bc. package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+    public class Enemy extends FlxSprite
+    {
+
+p. 3.  We will want to also _embed_ the new image we created for this **Enemy class**
+
+bc.     [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
+
+p. 4.  Next we _declare our variables_ and define our **constructor** .
+
+bc.         private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        private var _max_health:int = 10;
+        private var _hurt_counter:Number = 0;
+        private var _can_jump:Boolean = true;
+        private var _last_jump:Number = 0;
+        private var _p:FlxSprite;        
+        public function Enemy(X:Number,Y:Number,ThePlayer:FlxSprite):void
+        {
+            super(ImgEnemy, X, Y, true, true);//Max speeds
+             _p = ThePlayer;
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+
+p.  There are _four differences_ here from how we setup our **Player Class** : 
+
+* The **_can_jump** and **_last_jump** variables that will be used to tell the _Enemy_ if it is ok to jump now or not.
+* The **_p** variable which is set to the type of **FlxSprite**.  This allows the variable to hold the _id, index or value_ of a **FlxSprite Class**.  This one in particular is going to hold the value of the Player class that is added in PlayState.
+* In the **constructor** we are passing a _variable_ **ThePlayer** defined as a **FlxSprite** that will allow us to pass the _id_ of the **Player object** to this Class from the **PlayState class** .
+* Below the call of _super_, **FlxSprite's constructor**, we see where we assign _ThePlayer_ to private variable **_p** we initialized earlier.
+
+p. We can now use it throughout the class to do checks against the player!
+
+p. 5.  Now let's finish the **Enemy's constructor**.  Again, this section is exactly like the **Player Class**. We setup health, gravity, friction, bounding boxes for collisions, and the animations.
+
+bc.             health = 1;
+            acceleration.y = 420;            
+            drag.x = 300;
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+            addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+        }
+
+6:  Now again the first section of the **update function** is a carbon copy our **Player Class**.  First we _override_ **FlxSprite's update function** , verify that this _object_ is not "_dead_" and that it "_exists_", and setup the _counter_ being hurt.
+
+bc.         override public function update():void
+        {
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+
+7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_p variable** that holds the _Player's id_ that we added to the **PlayState**.
+
+p. What we are doing here is saying that if the _Player's X coordinate_ is less than the _Enemy's X coordinate_ then we need to move the _Enemy_ to the left and change the **facing** for animations.
+
+bc.             if(_p.x < x)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+
+p.  If it is not, then we need to move the _Enemy_ to the right and change the **facing** for animations.
+
+bc.             else
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+
+p. 8.  _Jumping_ is pretty simple to pull off.
+First, we don't want the _Enemy_ jumping all the time - we're going to give him a little bit of a _delay_ between jumps:
+
+bc.             if (_last_jump > 0)
+            {
+                _last_jump -= FlxG.elapsed;
+            }
+
+p. Plus, we want to make sure the _enemy_ is on the _ground_. If he's moving up or down, or if the **_last_jump variable** is greater than 0, we set his "**_can_jump**" variable to _false_ :
+
+bc.     if(velocity.y != 0 || _last_jump > 0)
+    {
+        _can_jump = false;
+    }
+
+p. Next, we check to see if the _Enemy_ wants to jump.  We do this by checking to see if the _Player_ is above the _Enemy_, and if the _Enemy's_ **_can_jump variable** is set to true.
+
+bc.             if(_p.y < y && _can_jump)
+            {
+
+p. Now we want to make that sucker jump!  We do this by setting the _velocity_ on the up and down or _Y axis_ to a _negative number_.  Notice we do not use **FlxG.elapsed** here because we are not adding to the jump speed over time.  Just one burst.
+
+bc. velocity.y = -_jump_power;
+
+p. Set the variable **_can_jump** to false to avoid the enemy trying to jump mid air, and set the variable **_last_jump** to 2 so that he can't jump again right away and close the _if statement_.
+
+bc.                 _can_jump = false;
+                _last_jump = 2;
+            }
+
+p. 9.  Set up the animations, call **FlxSprite's update function**, and close the _update function_ just like you did for the **Player Class** .
+
+bc. if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+            super.update();
+        }
+
+p. 10. Next we will want to _override_ the **hitFloor function** that is part of the **FlxCore Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitFloor** so we call the **super.hitFloor()** .
+
+bc. override public function hitFloor():Boolean
+        {
+            _can_jump = true;
+            return super.hitFloor();
+        }
+
+p. 11.  Finish up the **Enemy Class** by _overriding_ the _hurt function_ just like the **Player Class** does, and closing the Class and Package definitions.
+
+bc. override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+}
+
+p. This is what your final _Enemy.as_ class file will look like:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+    public class Enemy extends FlxSprite
+    {
+        [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
+        private var _p:Player;
+        private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        private var _max_health:int = 10;
+        private var _hurt_counter:Number = 0;
+        private var _can_jump:Boolean = true;
+        private var _last_jump:Number = 0;
+        public function Enemy(X:Number,Y:Number,ThePlayer:Player):void
+        {
+            super(ImgEnemy, X, Y, true, true);//Max speeds
+            _p = ThePlayer;
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            health = 1;
+            acceleration.y = 420;
+            drag.x = 300;
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+            addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+        }
+
+        override public function update():void
+        {
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+            if (_last_jump > 0)
+            {
+                _last_jump -= FlxG.elapsed;
+            }
+            if (velocity.y != 0 || _last_jump > 0)
+            {
+                _can_jump = false;
+            }
+            if(_p.x < x)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+            else
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+            if(_p.y < y && _can_jump)
+            {
+                velocity.y = -_jump_power;
+                _last_jump = 2;
+                _can_jump = false;
+            }
+            if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                       play("normal");
+                    }
+                }
+            }
+            super.update();
+        }
+
+        override public function hitFloor():Boolean
+        {
+            _can_jump = true;
+            return super.hitFloor();
+        }
+
+        override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }       
+    }
+} </pre>
+
+p>. "Back to Contents":#contents
+
+h2(#playerattack). VI: Fighting the Enemies
+
+p. Now that you have the _player_ and the _enemy_ on the screen, you need to give the _player_ a way to fight back! We're going to give him some _Ninja Stars_ too throw. 
+
+h3(#playerweapon). Making the Weapon
+
+p. 1.  First, draw a simple _sprite_ for your _Ninja Star_. This doesn't have to be complicated.
+- this image is really transparent, just put it on a black background to see better.
+
+!http://darthlupi.com/images/NinjaStar.png!
+
+p. Name this file "**NinjaStar.png**", and place it in your **data** directory.
+
+p. 2.  We're also going to create a "**spark**" graphic for when the _Ninja Star_ hits something.
+
+!http://darthlupi.com/images/Spark.png!
+
+p. "Link to the tiny sprite above":http://darthlupi.com/images/Spark.png  << Right click this link and save as
+
+p. Name this file "**Spark.png**" and place it in the **data** directory as well.
+
+p. 3.  We're going to create a _new Class_ for our stars. Name it "**NinjaStar.as**", then import **Flixel** and make it **extend FlxSprite** .
+
+p. 4.  Right before the **constructor**, you're going to _Embed_ the _Ninja Star_ and _Spark_ graphics: 
+
+bc.         [Embed(source = "../../data/NinjaStar.png")] private var ImgStar:Class;
+        [Embed(source = "../../data/Spark.png")] private var ImgSpark:Class;
+
+p. 5. We're also going to setup a _variable_ to be a **FlxEmitter** to give a little _special effect_ to our star. 
+
+bc. private var _sparks:FlxEmitter;
+
+p. 6.  Change the **constructor's heading** to look like this: 
+
+bc. function NinjaStar(X:Number, Y:Number, XVelocity:Number, YVelocity:Number ):void
+
+p. 7.  Then within the **constructor**, we're going to call _super_ , and then setup a few different things:
+
+<pre>             super(ImgStar, X, Y, true, true);
+
+            //Basic movement speeds
+            maxVelocity.x = 200;  //How fast left and right it can travel
+            maxVelocity.y = 200;  //How fast up and down it can travel
+            angularVelocity = 100; //How many degrees the object rotates            
+            //bounding box tweaks
+            width = 5;  //Width of the bounding box
+            height = 5;  //Height of the bounding box
+            offset.x = 6;  //Where in the sprite the bounding box starts on the X axis
+            offset.y = 6;  //Where in the sprite the bounding box starts on the Y axis
+            addAnimation("normal", [0]);  //Create and name and animation "normal"
+            _sparks = FlxG.state.add(new FlxEmitter(0,0,0,0,null,-0.1,-150,150,-200,0,-720,720,400,0,ImgSpark,10,true,PlayState.lyrSprites)) as FlxEmitter;   
+            facing = true;
+            //The object now is removed from the render and update functions.  It returns only when reset is called.
+            //We do this so we can precreate several instances of this object to help speed things up a little
+            exists = false; </pre>
+
+Most of this should be familiar to you from our other **FlxSprites** . However, the **FlxEmitter** is a little new. This _object_ is going to actually create a bunch of _sprites_ at once when we call it - using the **ImgSpark** graphic - to look like a little explosion of sparks. There's a lot of _neat effects_ you can do with **FlxEmitters** .
+
+p. 8. Next, we're going to override some of the **FlxSprites functions** so that whenever our _Ninja Star_ hits a wall or something, it will call the **"Kill" function**, and basically kill itself.
+
+bc.         override public function hitFloor():Boolean
+        {
+            kill();
+            return super.hitFloor();
+        }
+        override public function hitWall():Boolean
+        {
+            kill();
+            return super.hitWall();
+        }        
+        override public function hitCeiling():Boolean
+        {
+            kill();
+            return super.hitCeiling();
+        }
+
+p. 9. Next, our _kill function_ . **FlxSprite** has a _Kill function_ which instantly _kills the sprite_ , regardless of any health they might have or whatever. We're going to _override_ this _function_ to let our _Ninja Star_ die in glory (using our **Spark FlxEmitter**):
+
+bc.         override public function kill():void
+        {
+            if(dead)
+                return;            
+            _sparks.x = x + 5;
+            _sparks.y = y + 5;
+            _sparks.reset();
+            super.kill();
+        }
+
+p. What this says is:
+
+bq. If this object is already dead, don't do anything - get out. Otherwise, place our **FlxEmitter object** at the location of this sprite (+5 in x and y), and then **"reset"** our **Emitter** - which tells it to explode all of it's particles right then. Then we call the actual **kill function** of **FlxSprite** which will remove this sprite.
+
+p. 10. Finally, in order to save resources, we're going to let the system '_reuse_ ' dead _Ninja Stars_ and place them back in the game, so we're going to create a **'reset' function** :
+
+bc.         public function reset(X:Number,Y:Number,XVelocity:Number,YVelocity:Number):void
+        {
+            x = X;
+            y = Y;
+            dead = false;
+            exists = true;
+            visible = true;
+            velocity.x = XVelocity; //Set the left and right speed
+            play("normal"); //Play the animation
+        }
+
+p. This will just 'undo' all the stuff that happens when you _Kill_ a sprite so that the game can use this _Ninja Star_ again.
+
+p. That's it for this Class! Your _NinjaStar.as_ file should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class NinjaStar extends FlxSprite
+    {
+        [Embed(source = "../../data/NinjaStar.png")] private var ImgStar:Class;
+        [Embed(source = "../../data/Spark.png")] private var ImgSpark:Class;
+
+        private var _sparks:FlxEmitter;
+        public function NinjaStar(X:Number, Y:Number, XVelocity:Number, YVelocity:Number ):void
+        {
+            super(ImgStar, X, Y, true, true);
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            angularVelocity = 100;
+            width = 5;
+            height = 5;
+            offset.x = 6;
+            offset.y = 6;
+            addAnimation("normal", [0]);
+            _sparks = FlxG.state.add(new FlxEmitter(0,0,0,0,null,-0.1,-150,150,-200,0,-720,720,400,0,ImgSpark,10,true,PlayState.lyrSprites)) as FlxEmitter;            
+            facing = true;
+            exists = false;
+        }
+        override public function hitFloor():Boolean
+        {
+            kill();
+            return super.hitFloor();
+        }
+        override public function hitWall():Boolean
+        {
+            kill();
+            return super.hitWall();
+        }        
+        override public function hitCeiling():Boolean
+        {
+            kill();
+            return super.hitCeiling();
+        }
+
+        override public function kill():void
+        {
+            if(dead)
+                return;            
+            _sparks.x = x + 5;
+            _sparks.y = y + 5;
+            _sparks.reset();
+            super.kill();
+        }
+
+        public function reset(X:Number,Y:Number,XVelocity:Number,YVelocity:Number):void
+        {
+            x = X;
+            y = Y;
+            dead = false;
+            exists = true;
+            visible = true;
+            velocity.x = XVelocity;
+            play("normal");
+        }
+
+    }
+
+} </pre>
+
+p>. "Back to Contents":#contents
+
+h3(#playerequip). Equipping the Player
+
+p. 1.  We now need to change the _Player.as_ file to allow the player to actually throw these stars. Open this file now.
+
+p. 2.  We need to add 2 more _variables_ to the top of the _class_ . First, a **FlxArray** which will connect to the **Array** we will later setup in **PlayState** to hold all of the _stars_ the _player_ throws. Then we'll also need a _counter_ to track when the player can throw another _star_ - we want to create a pause. 
+
+bc.         private var _stars:FlxArray;
+        private var _attack_counter:Number = 0;
+
+3:  Next, we're going to need to pass the _Array of stars_ to the **Player object** when it _initializes_ . So, change the top of the **constructor class** to this:
+
+bc. private function  Player(X:Number,Y:Number,Stars:FlxArray):void
+
+4: Somewhere within the **constructor**, after "**super** ", we need to actually connect the **Stars array** we pass into the **constructor** to the **_stars array** we created.
+
+bc. _stars = Stars;
+
+p. 5.  Next, in the **update function**, we want to see if our _attack counter_ is > 0,and if so, subtract from it to make it closer to 0. The player will only be able to throw a _Star_ if the _counter_ is at 0. You can place this code right around the _hurt counter_ code:
+
+bc. if (_attack_counter > 0)
+            {
+                _attack_counter -= FlxG.elapsed*3;
+            }
+
+p. 6.  Now we want to respond to the player pressing the _attack key_ . Still in **update** , and below the other keypress checks, add this:
+
+bc.             if(FlxG.justPressed(FlxG.B) && _attack_counter <= 0)
+            {
+                _attack_counter = 1;
+                play("attack");
+                throwStar(facing);
+            }   
+
+p. So what this says is: If the _player_ presses the **B Key** ( _C_ ), and the _attack counter_ is 0 or less, then set the _counter_ to 1, play the _"attack" animation_ , and then call a _function_ called "**throwStar** ", passing data based on which direction the player is _facing_ . We'll write this function later.
+
+p. 7.  Next, we're going to make sure the _attack animation_ plays while the _attack counter_ is going down. This helps show the player that they can't attack again just yet. In the **update function**, right beneath the _==_hurt_counter==_ check to **play("hurt")**, we're going to add this clause to the _if statement_ : 
+
+bc.             else if (_attack_counter > 0)
+            {
+                play("attack");
+            }
+
+p. 8.  For the **throwStar function** , we're going to do a couple of things. First, we need it to receive the direction we want to face to first determine which way to throw the _star_ . "**facing**" is a _variable_ built into **FlxSprite** . If an object is '**facing** ' to the right, then it's _true_ , otherwise, it's _false_ . We pass **facing** to this function, and use it to determine which direction the _star_ will move.
+Then we're going to see if we have any _stars_ that we can reuse: _stars_ that are in our _array of stars_ , but aren't currently on the _screen_ . If we do, we're going to use one of those _stars_ , or we'll make a _new star_ if we have to.
+Then we set the _star's velocity_ , and add our _star_ to the **lyrSprites layer** , so it starts moving in the direction specified.
+
+bc. private function throwStar( dir:Boolean ):void
+        {
+            var XVelocity:Number;
+            if (dir) XVelocity = 200;
+            else XVelocity = -200;
+            for(var i:uint = 0; i < _stars.length; i++)
+                if(!_stars[i].exists)
+                {
+                    _stars[i].reset(x, y + 2,XVelocity, 0);
+                    return;
+                }
+            var star:NinjaStar = new NinjaStar(x, y + 2, XVelocity, 0);
+            star.reset(x, y,XVelocity, 0)
+            _stars.add(PlayState.lyrSprites.add(star) );    
+        }
+
+p. That's it for the _Player.as_ file for now! It should looks like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class Player extends FlxSprite
+    {
+        [Embed(source = "../../data/Player.png")] private var ImgPlayer:Class;
+        private var _move_speed:int = 400;
+        private var _jump_power:int = 800;   
+        public var _max_health:int = 10;
+        public var _hurt_counter:Number = 0;
+        private var _stars:FlxArray;
+        private var _attack_counter:Number = 0;
+
+        public function  Player(X:Number,Y:Number,Stars:FlxArray):void
+        {
+            super(ImgPlayer, X, Y, true, true);
+
+            _stars = Stars;
+            maxVelocity.x = 200;
+            maxVelocity.y = 200;
+            health = 10;
+            acceleration.y = 420;            
+            drag.x = 300;
+            width = 8;
+            height = 14;
+            offset.x = 4;
+            offset.y = 2;
+
+            addAnimation("normal", [0, 1, 2, 3], 10);
+            addAnimation("jump", [2]);
+            addAnimation("attack", [4,5,6],10);
+            addAnimation("stopped", [0]);
+            addAnimation("hurt", [2,7],10);
+            addAnimation("dead", [7, 7, 7], 5);
+            facing = true;
+        }
+        override public function update():void
+        {
+            if(dead)
+            {
+                if(finished) exists = false;
+                else
+                    super.update();
+                return;
+            }
+            if (_hurt_counter > 0)
+            {
+                _hurt_counter -= FlxG.elapsed*3;
+            }
+            if (_attack_counter > 0)
+            {
+                _attack_counter -= FlxG.elapsed*3;
+            }
+            if(FlxG.kLeft)
+            {
+                facing = false;
+                velocity.x -= _move_speed * FlxG.elapsed;
+            }
+            else if (FlxG.kRight)
+            {
+                facing = true;
+                velocity.x += _move_speed * FlxG.elapsed;                
+            }
+            if(FlxG.justPressed(FlxG.A) && velocity.y == 0)
+            {
+                velocity.y = -_jump_power;
+            }
+
+            if(FlxG.justPressed(FlxG.B) && _attack_counter <= 0)
+            {
+                _attack_counter = 1;
+                play("attack");
+                throwStar(facing);
+
+            }            
+
+            if (_hurt_counter > 0)
+            {
+                play("hurt");
+
+            }
+            else if (_attack_counter > 0)
+            {
+                play("attack");
+            }
+            else            
+            {
+                if (velocity.y != 0)
+                {
+                    play("jump");
+                }
+                else
+                {
+                    if (velocity.x == 0)
+                    {
+                        play("stopped");
+                    }
+                    else
+                    {
+                        play("normal");
+                    }
+                }
+            }
+            super.update();
+
+        }
+
+        override public function hitFloor():Boolean
+        {
+            return super.hitFloor();
+        }
+
+        override public function hurt(Damage:Number):void
+        {
+            _hurt_counter = 1;
+            return super.hurt(Damage);
+        }        
+
+        private function throwStar( dir:Boolean ):void
+        {
+            var XVelocity:Number;
+            if (dir) XVelocity = 200;
+            else XVelocity = -200;
+            for(var i:uint = 0; i < _stars.length; i++)
+                if(!_stars[i].exists)
+                {
+                    _stars[i].reset(x, y + 2,XVelocity, 0);
+                    return;
+                }
+            var star:NinjaStar = new NinjaStar(x, y + 2, XVelocity, 0);
+            star.reset(x, y,XVelocity, 0)
+            _stars.add(PlayState.lyrSprites.add(star) );    
+        }
+
+    }
+
+} </pre>
+
+p>. "Back to Contents":#contents
+
+h3(#playstateupdate). Updating the Playstate
+
+p. 1.  We need to make a few changes to _PlayState.as_ , so open that file. Somewhere in your _variable declarations_ we want to add a **new FlxArray** to hold all the _stars_ our _player_ is going to throw. 
+
+bc. private var _pStars:FlxArray;
+
+p. 2.  Somewhere within the **constructor**, before you _initialize_ the **Player object**, we want to setup this **FlxArray** :
+
+bc. _pStars = new FlxArray;
+            for (var n:int = 0; n < 40; n += 1)
+            {
+                _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
+            }
+
+p. We're going to set **_pStars** to be a new (_empty_) **FlxArray** , and then we're going to add 40 new stars to this array so that the game won't have to create them on the fly. This is the array which we checked in the **Player class** to see if we can reuse a star or if we need to make a new one.
+
+p. 3.  Next, we need to make the stars _collide_ with our _Tilemap_ so that they don't fly through walls. Inside the **update function**, after _super.update()_ , add: 
+
+bc. FlxG.collideArray2(_map,_pStars);
+
+p. This works the same as the _collision_ with the _enemies_.
+
+p. 4. Now, we also want our stars to damage the _enemies_ when they get hit. So we need to add an **overlapArray** check. 
+
+bc. FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+
+p. This works the same way that _collision_ between the _player_ and the _enemy_ works - we're just going to call a different function if any star _overlaps_ any _enemy_.
+
+p. 5.  The **StarHitsEnemy function** is going to be pretty straightforward - if a star _collides_ with an _enemy_ we want to _Kill_ that _star_ , and _hurt_ that _enemy_ . Since our enemies (right now) only have 1 health each, this will kill them, too. In the future, we could add stronger enemies that take more hits, and/or stronger weapons that deal more damage.
+
+bc. private function StarHitsEnemy(colStar:FlxSprite, colEnemy:FlxSprite):void
+        {
+            colStar.kill();
+            colEnemy.hurt(1);
+        }
+
+p. That's it! Test out your code and you should be able to press **C** to kill the enemy!
+Your _PlayState.as_ should look like this:
+
+<pre> package com.Tutorial
+{
+    import com.adamatomic.flixel.*;
+
+    public class PlayState extends FlxState
+    {
+        [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
+        [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
+
+        private var _p:Player;
+        private var _map:FlxTilemap;
+        private var _pStars:FlxArray;
+
+        private var _e:FlxArray;
+
+        public static var lyrStage:FlxLayer;
+        public static var lyrSprites:FlxLayer;
+        public static var lyrHUD:FlxLayer;
+
+        public function PlayState():void
+        {
+            super();
+
+            lyrStage = new FlxLayer;
+            lyrSprites = new FlxLayer;
+            lyrHUD = new FlxLayer;
+
+            _pStars = new FlxArray;
+            for (var n:int = 0; n < 40; n += 1)
+            {
+                _pStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
+            }
+
+            _p = new Player(48, 448, _pStars);
+            lyrSprites.add(_p);
+
+            FlxG.follow(_p,2.5);
+            FlxG.followAdjust(0.5, 0.5);
+            FlxG.followBounds(1,1,640-1,480-1);
+
+            _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            lyrStage.add(_map);
+
+            this.add(lyrStage);
+            this.add(lyrSprites);
+            this.add(lyrHUD);
+
+            _e = new FlxArray;
+            _e.add(lyrSprites.add(new Enemy(432, 320, _p)));
+        }
+
+        override public function update():void
+        {
+            super.update();
+            _map.collide(_p);
+            FlxG.collideArray2(_map, _e);
+            FlxG.overlapArray(_e, _p, EnemyHit);
+            FlxG.collideArray2(_map, _pStars);
+            FlxG.overlapArrays(_pStars, _e, StarHitsEnemy);
+        }
+
+        private function EnemyHit(E:Enemy, P:Player):void
+        {
+            FlxG.log(P._hurt_counter.toString());
+            if (P._hurt_counter <= 0)
+            {
+                if (E.x > P.x)
+                {
+                    P.velocity.x = -100;
+                    E.velocity.x = 100;
+                }
+                else
+                {
+                    P.velocity.x = 100;
+                    E.velocity.x = -100;
+                }
+                P.hurt(1);
+            }
+        }
+
+        private function StarHitsEnemy(colStar:FlxSprite, colEnemy:FlxSprite):void
+        {
+            colStar.kill();
+            colEnemy.hurt(1);
+        }
+
+    }    
+} </pre>
+
+p. At this point, you can try to add some more enemies to the game to see how it works. We're next going to cover how to give the enemies stars to throw as well.
+
+p>. "Back to Contents":#contents
