@@ -8,12 +8,11 @@ At any point in your code, even during the "FlxGame constructor":http://flixel.o
 
 h1. *How do I play music?*
 
-FlxG has some special stuff set up to help you play music without having to create or name a special looping FlxSound file yourself.  One call to "FlxG.playMusic()":http://flixel.org/docs/org/flixel/FlxG.html#playMusic%28%29 will loop a sound file for you until you tell it to stop or play a different song.
+"FlxG":http://flixel.org/docs/org/flixel/FlxG.html has some special stuff set up to help you play music without having to create or name a special looping "FlxSound":http://flixel.org/docs/org/flixel/FlxSound.html file yourself.  One call to "FlxG.playMusic()":http://flixel.org/docs/org/flixel/FlxG.html#playMusic%28%29 will loop a sound file for you until you tell it to stop or play a different song.
 
 <pre>FlxG.playMusic(MyEmbeddedSound);</pre>
 
-Q - How do I play music?
-> FlxG.playMusic();
+
 
 Q - Why isn't anything happening??
 > It's really easy to forget to call super.update() or super.render()
