@@ -1,0 +1,44 @@
+This template'll set you on your path to working with the latest version (as of writing v2.23) of Flixel in Xcode 3.2.
+
+!http://ha.reesun.me/=/xcode_fixel_template/Flixel_Template_64.png!
+*DOWNLOAD THE FLIXEL TEMPLATE INSTALLER*
+"Download":http://ha.reesun.me/=/xcode_AS3/Xcode_AS3-SH_Installer.zip // "Post relating to release":http://ha.reesun.me/flixel-template-for-xcode/
+
+!http://ha.reesun.me/=/xcode_AS3/flixelcube_preview.gif!
+*DOWNLOAD SYNTAX HIGHLIGHTING INSTALLER*
+"Download":http://ha.reesun.me/=/xcode_fixel_template/Flixel_Xcode_Template_Installer.zip // "Post relating to release":http://ha.reesun.me/as3-in-xcode/
+
+////////////////////////
+
+*TWEAKING THE TEMPLATE*
+
+# Run Template.xcodeproj from the folder that'll pop up when the install has finished.
+# In Xcode, drag the "org" folder from your Flixel download into the project and select to "Copy items into destinations group's folder" (if needed). Then select "Create Folder References for any added folder". Hit "Add".
+# You'll wanna change the path to your Flex SDK as well. You'll find that under the mxmlc target too. Be sure not to move your SDK folder once you've selected it, otherwise building just wont finish.
+# Hit save, close down the Template and head over to New Project > Other > Flixel
+
+////////////////////////
+
+*INSTRUCTIONS*
+
+* Basically, replace every PROJECT_NAME with your project's name. Look inside the .as files. That includes the file PROJECT_NAME.as and the link to that file in the mxmlc target argument.
+
+////////////////////////
+
+*Build'N'Run*
+
+If you want to be able to use Xcode's Build'N'Run system, you'll need to follow the instructions below removing quotation marks along the way.
+
+# Right click on "Executables", hover over "Add" and select "New Custom Executable".
+# In the following window, for "Executable Name", rename "Executable" to "open" and set the "Executable Path" to "/usr/bin/open"
+# In the next (Executable Info) window, set the "Path Type" to "Absolute Path", and then select the "Arguments" pane.
+# Click the + in the "Arguments" section.
+# Drag the .swf file that you built using Xcode over the field and your link will be made. 
+_EG: ~/Desktop/PROJECT_NAME/PROJECT_NAME.swf_
+# Try hitting CMD + Return for quick'n'easy Build'N'Running.
+
+////////////////////////
+
+*If you're stuck, shout out on the forum for hand.*
+
+"~Hareesun":http://ha.reesun.me/
