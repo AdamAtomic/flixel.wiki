@@ -371,7 +371,7 @@ p>. "Back to Contents":#contents
 h3(#tilemaps). Tilemaps - Creating the Game World
 
 p. Now we need something for the _player_ to stand on. Make a new _image document_ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 _block sprites_:
-!http://imgur.com/bPrhf.png!
+!http://timsworld.nfshost.com/images/tut_pics/Tiles.png!
 
 p. You might not realize it, but the first tile we want to keep 'blank'.
 The first tile is **not** going to collide with _sprites_, but the rest are. In the future, you can make some neat effects by having more than 1 _non-colliding tile_ .
