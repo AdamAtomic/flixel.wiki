@@ -2,9 +2,11 @@ I'm going to try and document the API changes and bug fixes for each release on 
 
 h1. *v2.23*
 
-<pre>> new variable FlxSound.playing
-> new variable FlxSound.name
-> new variable FlxSound.artist
+<pre>> FlxSound changes/additions:
+	- new variable 'playing'
+	- new variable 'name'
+	- new variable 'artist'
+		> NOTE: these currently only work with streamed sounds!
 > better volume hotkeys support on numpad keyboards
 > better support for wrapped text
 > FlxTilemap changes/additions
