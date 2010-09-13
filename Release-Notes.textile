@@ -1,5 +1,12 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+h1. *v2.21*
+
+<pre>worked on FlxGroup's helper functions a bit:
+- new functions countOnScreen() and getFirstNull()
+- all functions deal with null member array entries correctly now
+- new parameter Splice for remove(), defaults to false but set to true to actually remove array entry if you hate messing with 'null' entries</pre>
+
 h1. *v2.20*
 
 <pre>fixed bug with negative angles and the baked rotated sprites</pre>
