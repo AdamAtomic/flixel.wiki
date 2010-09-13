@@ -321,7 +321,7 @@ bc. override public function update():void
 
 p. We're adding a whole function at once, but don't worry, it's pretty simple.
 
-p. First, we're going to "override" the "update" function that's in FlxSprite - this means that instead of FlxSprite's update being called, we're saying "use MenuSprite's update instead".
+p. First, we're going to "override" the "update" function that's in FlxState - this means that instead of FlxState's update being called, we're saying "use MenuState's update instead".
 
 p. Next, we ask if FlxG.keys.pressed("X") is True or not. "FlxG" is a Class in Flixel that handles a lot of general pieces all at once. "keys" is a variable in FlxG that calls the FlxKeyboard class, "pressed" is a boolean function within the Keyboard class that checks if the key we are requesting to be checked ("X") has been pressed. So, we're asking "is FlxG.keys.pressed("X") True?"  If it is, for example, the player has pressed the letter X on their keyboard, we're going to perform the next section of code.
 
