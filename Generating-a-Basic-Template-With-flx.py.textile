@@ -4,19 +4,21 @@ I was getting tired of copy-pasting files when all my flixel games had the same 
 
 h1. *AUTOMATION*
 
-*Step 1:* Download "flx.py":http://www.flixel.org/flx.py from flixel.org
+*STEP 1:* Do Steps 1 and 2 *only* from the "Hello World":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx tutorial.  Stop when you get to Step 3; we're gonna automate that crap!
 
-*Step 2:* Put it in your workspace folder; that is, the folder that contains all your various flash projects:
+*STEP 2:* Download "flx.py":http://www.flixel.org/flx.py from flixel.org
+
+*STEP 3:* Put it in your workspace folder; that is, the folder that contains all your various flash projects:
 
 !http://flixel.org/flxpy_workspace.png!
 
-*STEP 3:* Open a terminal, navigate to your workspace folder, and enter this command:
+*STEP 4:* Open a terminal, navigate to your workspace folder, and enter this command:
 
 <pre>python flx.py MyNewGame</pre>
 
 _(Obviously enter the actual project name or folder name of your new project where it says MyNewGame - e.g. FlxInvaders)_
 
-*STEP 4:* That's it, there is no step 4!  You just auto-generated the basic game class, preloader, game state, and even a simple title screen:
+*STEP 5:* That's it, there is no step 5!  You just auto-generated the basic game class, preloader, game state, and even a simple title screen:
 
 !http://flixel.org/flxpy_newproj.png!
 
