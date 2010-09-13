@@ -5,11 +5,11 @@ h1. *v1.54*
 <pre>Couple of bugfixes:
 > Problems with the way FlxG allocated bitmaps and monitored the cache corrected
 	- You can allocate unique bitmaps from files now (as advertised!)
-> Bug with FlxLayer causing the pause screen to be offset oddly
+> Bug with FlxLayer causing the pause screen to be offset oddly</pre>
 
 h1. *v1.52*
 
-<pre>> Various bugfixes
+<pre>Various bugfixes
 > new function FlxTilemap.ray()
 > new variable FlxG.dilation (for slow motion!)</pre>
 
