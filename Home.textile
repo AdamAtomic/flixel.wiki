@@ -45,7 +45,7 @@ NOTE: The following tutorials are for slightly older versions of flixel and prob
 
 "Hello, World!":http://flixel.org/forums/index.php?topic=23.msg79#msg79 _(Flash Develop)_
 "Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(Flex Builder)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=15 _(FlashDevelop)_
+"Compiling the 'mode' game":http://wiki.github.com/AdamAtomic/Mode/running-mode-in-flashdevelop _(FlashDevelop)_
 "Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(MXMLC)_
 "Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(MXMLC + make)_
 
