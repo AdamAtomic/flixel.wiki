@@ -35,7 +35,7 @@ p. To create our *Player Class*, we want to first create the graphics for our **
 p. You can learn and practice making sprites, but its more of an art than a science. Here's the graphic Darthlupi created for this tutorial, feel free to use it or copy it:
 !http://timsworld.nfshost.com/images/tut_pics/Player.png!
 
-!Lets break down this image so we can see what we actually have:
+Lets break down this image so we can see what we actually have:
 !http://timsworld.nfshost.com/images/tut_pics/ninja_pic.png!
 
 p. When this graphic is going to be loaded into "Flixel":flixel, it will be assigned a number for each 16x16 block, starting at 0 - which you can see above.
@@ -378,7 +378,7 @@ The first tile is **not** going to collide with _sprites_, but the rest are. In 
 
 p. *Tiles* work similarly to the _Player's graphics_: every square block will be assigned a number, starting at 0. You can make as many tiles as you want. Save this file as "**Tiles.png**" in the **data** directory.
 
-p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the _game screen_, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
+p. Next, we're going to create our *Tilemap*. There's already a great tutorial on how to do this "here":http://flixel.org/forums/index.php?topic=211.0 . Using a *tilemap* is a simple way to create a _map_ that looks the way you want. When you setup your map, we're going to want to make it twice as wide and tall as the __game screen__, so make sure you define the tile size as 16 x 16 and that you want your map to be 40 x 30 tiles in size.
 !http://timsworld.nfshost.com/images/tut_pics/mappy_new_map.png!
 
 p. Once you start your new map, _Import_ your **tiles.png** file, and go wild! Just make sure that there are no gaps along the edge of the map - we don't want anywhere where the player can leave the map.
