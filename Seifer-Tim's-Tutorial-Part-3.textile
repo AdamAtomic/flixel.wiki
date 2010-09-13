@@ -220,6 +220,7 @@ p. 2.  Next open up _PlayState.as_ , and _embed_ our _heart image_ :
 bc. [Embed(source = '../../data/hearts.png')] private var ImgHearts:Class;
 
 p. 3.  We're going to add an **Array** to hold our _hearts_ . 
+
 bc. private var _hearts:Array;
 
 p. 4.  Next, go into the **constructor** and somewhere after we _initialize_ the _player_ , add this code to show all the _hearts_ :
@@ -230,6 +231,7 @@ bc. _hearts = new Array();
             {
                 tmpH = new FlxSprite(2 +(hCount * 10), 2)
 		tmpH.loadGraphic(ImgHearts, true, false, 8, 8);
+                tmpH.scrollFactor.x = tmpH.scrollFactor.y = 0;
                 tmpH.addAnimation("on", [0]);
                 tmpH.addAnimation("off", [1]);
                 tmpH.play("on");
