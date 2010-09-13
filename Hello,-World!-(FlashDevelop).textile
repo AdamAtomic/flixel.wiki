@@ -211,7 +211,7 @@ That will make the 'f' logo turn red, and play your own custom sound effect.  If
 
 h1. *APPENDIX B: Preloaders*
 
-Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file nd add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
+Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
 
 <pre>package
 {
