@@ -7,11 +7,11 @@ h2(#contents). Contents:
 [flixel]http://flixel.org
 
 |\3=. **PART 1** |
-|^. "I. Introduction":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#intro |^. "II. Getting Started":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#starting |^. "III. Creating the Menu":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menucreate ==<br>==    "i. MenuState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menustate |
+|^. "I. Introduction":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial#intro |^. "II. Getting Started":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial#starting |^. "III. Creating the Menu":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial#menucreate ==<br>==    "i. MenuState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial#menustate |
 |\3=. **PART 2** |
 |^. "IV. Getting Ready for the Playstate":#playcreate ==<br>==    "i. Player":#player ==<br>==    "ii. Tilemaps - Creating the Game World":#tilemaps ==<br>==    "iii. Setting up the Playstate":#playstate |^. "V. Adding the Enemy to the Game":#enemy |^. "VI. Fighting the Enemies":#playerattack ==<br>==    "i. Make the Weapon":#playerweapon ==<br>==    "ii. Equip the Player":#playerequip ==<br>== "iii. Update the PlayState":#playstateupdate |
 |\3=. **PART 3** |
-|^.  "VII. The Enemies Fight Back!":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#enemyattack |^. "VIII. Keeping Score":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#score ==<br>== "i.  Health":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#playerhealth | "IX. Spawning Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#spawn | 
+|^.  "VII. The Enemies Fight Back!":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#enemyattack |^. "VIII. Keeping Score":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#score ==<br>== "i.  Health":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#playerhealth | "IX. Spawning Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#spawn | 
 
 h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect.  
 
@@ -182,19 +182,19 @@ If we simply subtracted 0.1 from _hurt_counter that would happen much faster for
 
 p. 14. Getting keyboard input is a very important part of the **Player object**.  The _"Flixel":flixel class_ **FlxG** handles this for you by either setting the following boolean variables to true or false for pressed or not pressed:
 
-* FlxG.kLeft (for left arrow key)
-* FlxG.kRight (for right arrow key)
-* FlxG.kUp (for up arrow key)
-* FlxG.kDown (for down arrow key)
-* FlxG.A (for the X key)
-* FlxG.B (for the C key)
+* FlxG.keys.LEFT (for left arrow key)
+* FlxG.keys.RIGHT (for right arrow key)
+* FlxG.keys.UP (for up arrow key)
+* FlxG.keys.DOWN (for down arrow key)
+* FlxG.keys.X (for the X key)
+* FlxG.keys.C (for the C key)
 
 p. There is also a function that checks to see if a key has just been pressed this once:
 
-bc. FlxG.justPressed(FlxG.B)
+bc. FlxG.keys.justPressed("C")
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
-| _If you want to dig in deeper or change the keys you will need to look at the **FlxGame Class**, and look at it's **onKeyUp** and **onKeyDown** functions to see how they assignment of keys works in "**Flixel**":flixel ._ |
+| _If you want to dig in deeper or change the keys you will need to look at the **FlxKeyboard Class**, and look at it's functions to see how they assignment of keys works in "**Flixel**":flixel ._ |
 
 p. Now that you know which variables to check for to see if you are pressing a key, let's use it to move the player about.
 
@@ -202,20 +202,20 @@ p. 15. First we check to see if the left arrow or right arrow is pressed and we 
 
 p. The variable _velocity.x_ represents how much to move along the x axis when the **FlxSprite** is updated.  Notice that we use *==_move_speed * FlxG.elapsed==* again when set the _velocity.x_ .  Since we are again doing a calculation that adds over time, we are using the **FlxG.elapsed** variable make sure we are using the time since the last frame was drawn to keep it accurate for all computers.
 
-bc.             if(FlxG.kLeft)
+bc.             if(FlxG.keys.LEFT)
             {
-                facing = false;
+                facing = LEFT;
                 velocity.x -= _move_speed * FlxG.elapsed;
             }
-            else if (FlxG.kRight)
+            else if (FlxG.keys.RIGHT)
             {
-                facing = true;
+                facing = RIGHT;
                 velocity.x += _move_speed * FlxG.elapsed;                
             }
 
 p. 16. What is a platform game without jumping?
 
-bc.             if(FlxG.justPressed(FlxG.A) && velocity.y == 0)
+bc.             if (FlxG.keys.justPressed("X") && velocity.y == 0)
             {
                 velocity.y = -_jump_power;
             }
@@ -250,7 +250,7 @@ bc.             if (_hurt_counter > 0)
 bc.             super.update();
         }
 
-p. 19. The _hurt function_ is a **public function** in the **FlxSprite class** that we want to change a little, so here we _override_ it and add our changes.  We are simply adding the _hurt_counter = 1 in the event the player's hurt function called.  Also, we call the Flixel Sprite's _hurt function_ that we are _overriding_ so we don't exlude anything that is in there.
+p. 19. The _hurt function_ is a **public function** in the **FlxSprite class** that we want to change a little, so here we _override_ it and add our changes.  We are simply adding the _hurt_counter = 1 in the event the player's hurt function called.  Also, we call the Flixel Sprite's _hurt function_ that we are _overriding_ so we don't exclude anything that is in there.
 
 <pre>        override public function hurt(Damage:Number):void
         {
@@ -279,7 +279,8 @@ p. Your code should look like this:
 
         public function Player(X:Number,Y:Number):void
         {
-            super(ImgPlayer, X, Y, true, true);//Max speeds
+            super(X,Y);
+	    loadGraphic(ImgPlayer, true, true, 16, 16);
             maxVelocity.x = 200;
             maxVelocity.y = 200;
             //Set the player health
@@ -315,20 +316,21 @@ p. Your code should look like this:
                 _hurt_counter -= FlxG.elapsed*3;
             }
 
-            if(FlxG.kLeft)
-            {
-                facing = false;
-                velocity.x -= _move_speed * FlxG.elapsed;
-            }
-            else if (FlxG.kRight)
-            {
-                facing = true;
-                velocity.x += _move_speed * FlxG.elapsed;                
-            }
-            if(FlxG.justPressed(FlxG.A) && velocity.y == 0)
-            {
-                velocity.y = -_jump_power;
-            }
+            if (FlxG.keys.LEFT)
+			{
+				facing = LEFT;
+				acceleration.x -= _move_speed * FlxG.elapsed;
+			}
+			else if (FlxG.keys.RIGHT)
+			{
+				facing = RIGHT;
+				acceleration.x += _move_speed * FlxG.elapsed;
+			}
+			//jumping
+			if (FlxG.keys.justPressed("X") && velocity.y == 0)
+			{
+				velocity.y = -_jump_power;
+			}
             if (_hurt_counter > 0)
             {
                 play("hurt");
