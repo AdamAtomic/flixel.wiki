@@ -1,6 +1,22 @@
-h2(#playcreate). IV: Getting Ready for the PlayState
+h1. *Flixel Basic Platformer Game Tutorial*
+
+p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
+
+h2(#contents). Contents: 
+
+[flixel]http://flixel.org
+
+|\3=. **PART 1** |
+|^. "I. Introduction":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#intro |^. "II. Getting Started":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#starting |^. "III. Creating the Menu":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menucreate ==<br>==    "i. MenuState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menustate |
+|\3=. **PART 2** |
+|^. "IV. Getting Ready for the Playstate":#playcreate ==<br>==    "i. Player":#player ==<br>==    "ii. Tilemaps - Creating the Game World":#tilemaps ==<br>==    "iii. Setting up the Playstate":#playstate |^. "V. Adding the Enemy to the Game":#enemy |^. "VI. Fighting the Enemies":#playerattack ==<br>==    "i. Make the Weapon":#playerweapon ==<br>==    "ii. Equip the Player":#playerequip ==<br>== "iii. Update the PlayState":#playstateupdate |
+|\3=. **PART 3** |
+|^.  "VII. The Enemies Fight Back!":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#enemyattack |^. "VIII. Keeping Score":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#score ==<br>== "i.  Health":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#playerhealth | "IX. Spawning Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-3#spawn | 
 
 h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect.  
+
+
+h2(#playcreate). IV: Getting Ready for the PlayState
 
 p. As you now know, the **MenusState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
 
