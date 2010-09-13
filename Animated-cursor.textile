@@ -1,8 +1,8 @@
 Do you want to create an animated cursor?
 
-<pre>package
+<pre>package co.cc.aberustudios.FlxUtils
 {
-	import org.flixel.*;
+	import orgs.flixel.*;
 
 	[Embed(source="../../../../../media/graphics/gameCursor.png")] private var imgGameCursor:Class;
 
@@ -21,13 +21,13 @@ Do you want to create an animated cursor?
 			
 			play("normal");
 			
-			x = FlxG.mouse.x - width/2;
-			y = FlxG.mouse.y - height/2;
+			x = FlxG.mouse.x;
+			y = FlxG.mouse.y;
 		}
 	}
 }</pre>
 
-With this class you can! Customize the add animation, change embed an package and you're ready! To use the cursor, simply paste this in the state do you want to use it:
+With this class you can! Customize the add animation, change embed and you're ready! (the class goes inside a FlxUtils folder that's inside an aberustudios folder that's inside a cc folder that's inside a co folder that's inside the src folder) You can also set up an offset. To use the cursor, simply paste this in the state do you want to use it:
 
 <pre>FlxG.showCursor();</pre>
 This hides the cursor.
