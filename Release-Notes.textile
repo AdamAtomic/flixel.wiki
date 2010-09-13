@@ -51,7 +51,8 @@ h1. *v1.47*
   if the tilemap is set to auto
   	> just set auto to false after calling loadMap() if
   	  you want to change your map differently later!
-- changed setTileCallback() to setCallback()</pre>
+- changed setTileCallback() to setCallback()
+- new function getTile() is self-explanatory!</pre>
 
 h1. *v1.46*
 
