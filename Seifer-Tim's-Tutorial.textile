@@ -33,6 +33,8 @@ p. The Tutorial is going to require a few things of you if you intend to get the
 
 p. You are not going to make the next "Cave Story":http://www.miraigamer.net/cavestory/ with this tutorial. However, with some of the items presented within, and with a little ambition to learn more on your own, you should be able to create almost any type of game you want with Flixel.
 
+p>. "Back to Contents":#contents
+
 h2(#starting). *II: Getting Started*
 
 p. 1. First, you will need to download the "Flixel":flixel framework, and then you can proceed to step 2. 
@@ -208,6 +210,8 @@ p. As of right now, your complete Tutorial.as file should look like this:
     }
 }</pre>
 
+p>. "Back to Contents":#contents
+
 h2(#menucreate). *III: Creating the Menu*
 
 p. Now that we have your project starting properly, it's time to move on to making your first State - specifically a FlxState for your main Menu.
@@ -220,6 +224,8 @@ p. In this tutorial we are going to create two basic states.  The MenuState, and
 | _You can kind of think of States as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the MenuState track, and they will drive around and around in circles on that track. When we switch to the PlayState, they will teleport over to the PlayState track, which is larger and has more checkpoints and obstacles than the MenuState. When the player dies or quits the game, they get teleported back to the MenuState track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc._ |
 
 p. _If any of this confuses you, you will feel better once we dig in and start going over the states.  If at the end you are still confused, consume the pill that comes with this tutorial, and everything will feel much better._
+
+p>. "Back to Contents":#contents
 
 h3(#menustate). The Menu State
 
@@ -383,3 +389,5 @@ p. So your MenuState.as file should look like this:
 }</pre>
 
 p. Stay tuned for the next part where we discuss the PlayState, and creating your Sprites!
+
+p>. "Back to Contents":#contents
