@@ -1,5 +1,31 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+h1. *v2.30*
+
+<pre>> Flex SDK 4 text compatibility resolved
+> FlxG: new variables "framerate" and "frameratePaused"
+> FlxGame: simplified render loop, framerates improved
+> FlxGame: switched game loop to use a timer
+	- browser plugin efficiency improved
+	- AIR and Flash Player framerates improved
+> FlxPanel: fixed bug where buttons weren't working right
+> FlxPreloader: new variable "minDisplayTime"
+	- optional, display preloader even if game is loaded/loads quickly
+> FlxText: fixed "flat white rectangle" initialization problem
+> FlxText: fixed documentation problem with ShadowColor variable
+> FlxTilemap: fixed and optimized preCollide()
+	- Not much of a framerate difference as far as I can tell
+	- Corrected "walk off left side but hit right side" behavior
+> FlxTilemap: added warning message to log if setCallback() is called
+> FlxU: new functions startProfile() + endProfile()
+	- Prints execution time to debug console with given label
+	- Suggested Usage:
+		var pf:uint = FlxU.startProfile();
+		ExpensiveFunction();
+		FlxU.endProfile(pf,"Expensive Function");
+> FlxU: new variable quadTreeDivisions
+	- controls granularity of quad tree</pre>
+
 h1. *v2.23*
 
 <pre>> FlxSound changes/additions:
