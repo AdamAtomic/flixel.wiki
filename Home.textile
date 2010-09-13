@@ -43,6 +43,7 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 "Loading a level layout based on an image":http://flixel.org/forums/index.php?topic=114
 "Adding multiple, configurable keys":http://flixel.org/forums/index.php?topic=93
 "Making levels in Mappy":http://flixel.org/forums/index.php?topic=211
+"Adding a local save feature and how to use it":http://flixel.org/forums/index.php?topic=317
 
 h1. *ADVANCED TUTORIALS*
 
