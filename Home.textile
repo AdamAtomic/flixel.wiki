@@ -44,6 +44,7 @@ Very basic tutorials that explore the fundamentals of creating a functional flix
 * "Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
 * [[Using Xcode 3.2 for Flixel 2.+]]
 * "Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ (screencast)
+* "Flixel 2 Tutorial on CreativeApplications.Net":http://www.creativeapplications.net/flash/flixel-2-tutorial-flash-tutorials-games/
 
 NOTE: The following tutorials are for slightly older versions of flixel and probably need to be updated when they're ported:
 
@@ -111,6 +112,7 @@ These are complete, open-source game projects that are available for forking and
 * FlxBloom by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxBloom | "Play":http://flixel.org/flxbloom)
 * FlxBlur by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxBlur | "Play":http://flixel.org/flxblur)
 * Refuge by "noonat":http://github.com/noonat ("View code":http://github.com/noonat/refuge | "Play":http://noonat.phuce.com/refuge)
+* Flixel Primer by "Pixelate":http://github.com/pixelate ("View code":http://github.com/pixelate/flixel_primer | "Tutorial":http://www.creativeapplications.net/flash/flixel-2-tutorial-flash-tutorials-games/)
 
 
 ==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
