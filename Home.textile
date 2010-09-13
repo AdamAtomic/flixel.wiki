@@ -1,6 +1,6 @@
 ==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
 
-Welcome to the flixel wiki!  Eventually this will be the central site for every flixel tour, tutorial, tip and/or trick ever made by anyone in the history of making things.  For now, it is still in its early stages, but I'm working on setting a basic style and quality standard that should at least help get things started.  If you have already written a tutorial on the forums or on your blog, I hope you will consider taking the time to adapt it to the official wiki, where it can thrive and flourish!
+Welcome to the flixel wiki!  Here you can find tutorials, tips, and even source to full games.  If you have written a tutorial on the forums or your blog, please consider taking the time to add it here!
 
 
 *Resources*
@@ -15,7 +15,7 @@ Here is where to post about features you would like to see in upcoming flixel ve
 * "Help Forum":http://flixel.org/forums/index.php?board=1
 Still having problems? Ask the experienced users.
 * "Adobe Resources":http://www.adobe.com/support/documentation/en/flex/
-Adobe provides lot's of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
+Adobe provides lots of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
 * "Flixel badges":http://flixel.org/badges.zip
 Little logos for your website or game title screens or whatever!
 
@@ -34,17 +34,15 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 
 h1(#beginner). *BEGINNER TUTORIALS*
 
-Very basic tutorials that just explore the fundamentals of creating a functional flixel game.
+Very basic tutorials that explore the fundamentals of creating a functional flixel game.
 
-* Hello World: "Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | * "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml
+* Hello World ("Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml)
 * "Flixel Cheat Sheet":http://wiki.github.com/AdamAtomic/flixel/flixel-cheat-sheet-1-the-basics
 * "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 * [[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
 * "Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
 * [[Using Xcode 3.2 for Flixel 2.+]]
-
-NOTE: This is a new video tutorial but I dunno if anybody has actually watched it yet or not!
-"Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/
+* "Conquer the Universe With AS3 and the Flixel Game Engine: Part 1":http://active.tutsplus.com/tutorials/screencasts/conquer-the-universe-with-actionscript-3-0-and-the-flixel-game-engine-part-1/ (screencast)
 
 NOTE: The following tutorials are for slightly older versions of flixel and probably need to be updated when they're ported:
 
@@ -72,7 +70,7 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-* "Tutorial: Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
+* "Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
 
 h1(#tips). *TIP & TRICKS*
 
@@ -102,15 +100,16 @@ _NOTE: Hosted on the forums._
 
 h1(#games). *GAMES ON GITHUB*
 
-These are complete, open-source game projects that are available for fork and download here on github.
+These are complete, open-source game projects that are available for forking and downloading here on github.
 
-* "Hello, World!":http://flixel.org/helloworld
-* "Flx Invaders":http://flixel.org/flxinvaders
-* "FlxTeroids":http://flixel.org/flxteroids
-* "Mode":http://adamatomic.com/mode
-* "FlxCollisions":http://flixel.org/flxcollisions
-* "FlxBloom":http://flixel.org/flxbloom
-* "FlxBlur":http://flixel.org/flxblur
+* Hello, World! by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/HelloWorld | "Play":http://flixel.org/helloworld)
+* Flx Invaders by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/Flx-Invaders | "Play":http://flixel.org/flxinvaders)
+* FlxTeroids by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxTeroids | "Play":http://flixel.org/flxteroids)
+* Mode by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/Mode | "Play":http://adamatomic.com/mode)
+* FlxCollisions by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxCollisions | "Play":http://flixel.org/flxcollisions)
+* FlxBloom by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxBloom | "Play":http://flixel.org/flxbloom)
+* FlxBlur by "Adam Atomic":http://github.com/AdamAtomic ("View code":http://github.com/AdamAtomic/FlxBlur | "Play":http://flixel.org/flxblur)
+* Refuge by "noonat":http://github.com/noonat ("View code":http://github.com/noonat/refuge | "Play":http://noonat.phuce.com/refuge)
 
 
 ==|== "Introduction":#introduction ==|== "Beginner Tutorials":#beginner ==|== "Intermediate Tutorials":#intermediate ==|== "Advanced Tutorials":#advanced ==|== "Tips & Tricks":#tips ==|== "Games on github":#games ==|==
