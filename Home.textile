@@ -18,6 +18,8 @@ Still having problems? Ask the experienced users.
 Adobe provides lots of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
 * "Flixel badges":http://flixel.org/badges.zip
 Little logos for your website or game title screens or whatever!
+* "Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software
+A collection of pixel, tilemap, and audio editing software.
 
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
@@ -30,7 +32,6 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 * "How Colors Work in ActionScript":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/
 * "Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
 * "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
-* "Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software _(Pixel editors, Tile Map Editors, Audio)_
 
 h1(#beginner). *BEGINNER TUTORIALS*
 
