@@ -231,7 +231,7 @@ bc. _hearts = new Array();
                 tmpH.addAnimation("on", [0]);
                 tmpH.addAnimation("off", [1]);
                 tmpH.play("on");
-                _hearts.add(lyrHUD.add(tmpH));
+                _hearts.push(lyrHUD.add(tmpH));
             }
 
 p. So what this does is _loop_ through based on the _players_ **maxHealth variable** and adds a 'full' heart to the screen. In the spot that says: "(hCount * 10)", keep in mind that the _graphic_ I posted above is set to have 2 8x8 _hearts_. If your image is a different size, you will need to change this value.
