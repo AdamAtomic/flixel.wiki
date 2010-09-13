@@ -46,16 +46,17 @@ p. What this does is set this Class to compile when ever you press the play butt
 
 p. 6. You should see something that looks like this:
 
-bc. package  
+<pre> package  
       {
           public class Tutorial
           {
               public function Tutorial()
               {
+
               }
           }
       }
-
+</pre>
 p. This is the basic structure of a Class in AS3.
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
@@ -115,18 +116,19 @@ p. We do this by using "super" within the Tutorial function.
 
 p. So, underneath where it says:
 
-bc. public function Tutorial():void
+<pre> public function Tutorial():void
       {
+</pre>
 
 p. Add this line of code:
 
-bc. super(320,240,MenuState,2,0xff000000,true,0xffffffff);
+<pre> super(320,240,MenuState,2,0xff000000,true,0xffffffff);</pre>
 
 p. As you type this, FlashDevelop should pop up a tooltip to help you see what each parameter is.
 
 p. You can also look up the FlxGame Class in the Flixel documentation, and see something like this:
 
-bc. function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint, BGColor : Number, ShowFlixelLogo : Boolean, FlixelColor : Number, FlixelSound : Class, Frame : Class, ScreenOffsetX : uint, ScreenOffsetY : uint)
+<pre>function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint, BGColor : Number, ShowFlixelLogo : Boolean, FlixelColor : Number, FlixelSound : Class, Frame : Class, ScreenOffsetX : uint, ScreenOffsetY : uint)</pre>
 
 p. So, the first parameter we send over is "GameSizeX", or the width of the game in pixels. We defined it as 320. Next is "GameSizeY", or the height of the game in pixels, which we set to 240.
 
@@ -175,12 +177,14 @@ p. If you get any other errors before that, check through the steps above and ma
 
 p. As of right now, your complete Tutorial.as file should look like this:
 
-bc. package  
+<pre> package  
 {
     import org.flixel.*;
-    import com.Tutorial.MenuState;    
+    import com.Tutorial.MenuState;   
+
     [SWF(width="640", height="480", backgroundColor="#000000")]
     [Frame(factoryClass="Preloader")]
+
     public class Tutorial extends FlxGame
     {
         public function Tutorial():void
@@ -189,7 +193,7 @@ bc. package
             help("Jump", "Shoot", "Nothing");
         }  
     }
-}
+}</pre>
 
 h2(#menustate). *III: Creating the Menu*
 
@@ -208,15 +212,16 @@ h3. The Menu State
 
 p. 1. Since you already created a new class named MenuState earlier, FlashDevelop has created the basic framework for you. Open up this file now, and you'll see the following:
 
-bc. package com.Tutorial
+<pre> package com.Tutorial
 {   
     public class MenuState
     {
         public function MenuState()
         {
+
         }
     }
-}
+}</pre>
 
 p. 2. Like all AS3 classes you will want to define your package and import any classes you will need, so change the first part to look like this:
 
@@ -254,9 +259,9 @@ p. Now, we're also passing it an object. The "new FlxText()" is going to create 
 
 p. By looking up the FlxText Class and it's constructor in the "Documentation":http://www.ivansafrin.com/nanodoc/flixel/, we can see what parameters it's expecting:
 
-bc. function FlxText (X : Number, Y : Number, Width : uint, Height : uint, Text : String, Color : uint, Font : String, Size : uint, Justification : String, Angle : Number)
+bc. function FlxText (X : Number, Y : Number, Width : uint, Text : String)
 
-p. We're passing: 0,(FlxG.width/2) - 80, FlxG.width, 80, "Flixel Tutorial Game", 0xffffffff, null, 16,"center", which should place our text, "Flixel Tutorial Game", in white, at the center of the screen (roughly).
+p. We're passing: 0,(FlxG.width/2) - 80, FlxG.width, "Flixel Tutorial Game", which should place our text, "Flixel Tutorial Game", in white, at the center of the screen (roughly).
 
 p. 6. Lets also tell the player how to start the game. In a new line right under our other text, add:
 
