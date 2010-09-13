@@ -39,7 +39,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 	}
 }</pre>
 
-Looks pretty easy, right?  It is!  LET'S DO THIS!!
+Both of these files "are available right here on github":http://github.com/AdamAtomic/HelloWorld.   Looks pretty easy, right?  It is!  LET'S DO THIS!!
 
 
 h1. *STEP 1: Creating a New Project*
