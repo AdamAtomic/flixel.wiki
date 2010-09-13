@@ -1,5 +1,9 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+h1. *v2.22*
+
+<pre>fixed bug in FlxObject.overlapsPoint(), updated FlxSprite and FlxButton accordingly</pre>
+
 h1. *v2.21*
 
 <pre>worked on FlxGroup's helper functions a bit:
