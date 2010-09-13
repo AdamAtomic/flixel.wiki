@@ -957,7 +957,7 @@ p. That's it for this Class! Your _NinjaStar.as_ file should look like this:
         public function NinjaStar(X:Number, Y:Number, XVelocity:Number, YVelocity:Number ):void
         {
             super(X, Y);
-			loadGraphic(ImgStar, true, true, 16, 16);
+	    loadGraphic(ImgStar, true, true, 16, 16);
 			
             maxVelocity.x = 200;
             maxVelocity.y = 200;
@@ -988,14 +988,14 @@ p. That's it for this Class! Your _NinjaStar.as_ file should look like this:
         }
 
         override public function kill():void
-		{
-			velocity.x = 0;
-			velocity.y = 0;
-			_sparks.x = x
-			_sparks.y = y
-			_sparks.restart();
-			super.kill();
-		}
+        {
+	  velocity.x = 0;
+	  velocity.y = 0;
+	  _sparks.x = x
+	  _sparks.y = y
+	  _sparks.restart();
+	  super.kill();
+	}
 
         public function resetStar(X:Number,Y:Number,XVelocity:Number,YVelocity:Number):void
         {
