@@ -94,6 +94,7 @@ _NOTE: Hosted on the forums._
 * "FlxUtils":http://flixel.org/forums/index.php?topic=648 _(collision debugging, colored boxes and gradient backgrounds)_
 * "Ropes/Grappling hooks":http://flixel.org/forums/index.php?topic=592 _(not full source, but a very good starting point)_
 * "Exact time-based distance calculation":http://flixel.org/forums/index.php?topic=534
+* "Fast pixel precise collision detection":http://flixel.org/forums/index.php?topic=1043
 
 h1(#games). *GAMES ON GITHUB*
 
