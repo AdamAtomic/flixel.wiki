@@ -180,7 +180,7 @@ p. 5. Next, near the end of the **update function** (after ALL of the _collision
 bc.         if(_player.dead) FlxG.score = 0;
             if(_old_score != FlxG.score)
             {
-                _scoreDisplay.setText(FlxG.score.toString());
+                _scoreDisplay.text = FlxG.score.toString();
             }
 
 p. This just says: 
