@@ -2,9 +2,7 @@
 
 For example, FlxGame.as provides a basic game object that includes global volume control and a way to manage gameplay states.  FlxSprite.as provides a bunch of collision code, velocity and acceleration options, and an optimized render path (approx. 10x faster than the normal Flash vector renderer).  FlxEmitter.as provides a class for quickly and easily creating cool particle effects.
 
-*flixel* is [i]free for partial, full, personal and/or commercial use.[/i]
-
-*"Click here to play a bunch of games made with Flixel!":http://flixel.org/index.html#games *
+*flixel* is [i]free for partial, full, personal and/or commercial use.[/i]  "Click here to play a bunch of games made with Flixel!":http://flixel.org/index.html#games
 
 h1. *Features*
 
