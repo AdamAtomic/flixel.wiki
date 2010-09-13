@@ -171,7 +171,7 @@ h1. *STEP 4: Finally Printing Some Text*
 
 *STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.1.  Then, we're going to add this right below where it says "super()":
 
-<pre>add(new FlxText(0,0,100,20,"Hello, World!")); //adds a 100x20 text field at position 0,0 (upper left)</pre>
+<pre>add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide  text field at position 0,0 (upper left)</pre>
 
 *STEP 4.6:* The resulting file should look like this:
 
