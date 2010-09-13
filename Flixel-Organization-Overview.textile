@@ -55,5 +55,3 @@ I am getting pretty tired so I'll work on detailing this section later!  In the 
 !http://flixel.org/tutorials/org/16.png!
 
 !http://flixel.org/tutorials/org/17.png!
-
-!http://flixel.org/tutorials/org/18.png!
