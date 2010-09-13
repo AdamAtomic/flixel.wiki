@@ -1,0 +1,258 @@
+h1. *Flixel Basic Platformer Game Tutorial*
+
+p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
+
+h2(#contents). Contents: 
+
+[flixel]http://flixel.org
+
+|\3=. **PART 1** |
+|^. "I. Introduction":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#intro |^. "II. Getting Started":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#starting |^. "III. Creating the Menu":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menucreate ==<br>==    "i. MenuState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125#menustate |
+|\3=. **PART 2** |
+|^. "IV. Getting Ready for the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playcreate ==<br>==    "i. Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#player ==<br>==    "ii. Tilemaps - Creating the Game World":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#tilemaps ==<br>==    "iii. Setting up the Playstate":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstate |^. "V. Adding the Enemy to the Game":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#enemy |^. "VI. Fighting the Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerattack ==<br>==    "i. Make the Weapon":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerweapon ==<br>==    "ii. Equip the Player":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playerequip ==<br>== "iii. Update the PlayState":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-for-flixel-v125-part-2#playstateupdate |
+|\3=. **PART 3** |
+| "VII. The Enemies Fight Back!":#enemyattack | "VIII. Keeping Score":#score ==<br>== "i.  Health":#playerhealth | "IX. Spawning Enemies":#spawn | 
+
+h2(#enemyattack). VII: The Enemies Fight Back!
+
+p. So now we want the _enemies_ to start throwing their own _stars_ at the _player_ . For the most part this is going to work just like adding the _Player's stars_ , except we want the computer to trigger them itself. Fortunately, we can re-use the **NinjaStar class** we already wrote, we just need to hold _stars_ thrown by the _enemies_ in a _new array_ to track their _collision_ separately.
+
+p. 1.  Let's start with _PlayState.as_ . Go ahead and open this up now.
+
+p. 2.  Add a new variable declaration to define our enemy star array: [code]private var _eStars:FlxArray;[/code]
+
+p. 3.  Right beneath where we build our initial stars for the player we want to do the same for the enemy stars: 
+
+bc.             _eStars = new FlxArray;
+            for (var en:int = 0; en < 40; en += 1)
+            {
+                _eStars.add(lyrSprites.add(new NinjaStar(0,0,0,0)));
+            }
+
+p. 4.  In the place where you add your _enemy_ , we need to now also pass it the **_eStars array** (we'll change the **enemy class** later to allow this). 
+
+bc. _e.add(lyrSprites.add(new Enemy(432, 320, _p, _eStars)));
+
+p. 5.  Next, we need to make sure the _enemy stars_ collide with the _wall_ and the _player_ . Inside the **update function** add: 
+
+bc.             FlxG.collideArray2(_map, _eStars);
+            FlxG.overlapArray(_eStars, _p, StarHitsPlayer);
+
+p. 6.  Now we need to add the **StarHitsPlayer function** :
+
+bc. private function StarHitsPlayer(colStar:FlxSprite, P:Player):void
+        {
+            if (P._hurt_counter <= 0)
+            {
+                if (colStar.x > P.x)
+                {
+                    P.velocity.x = -100;
+                }
+                else
+                {
+                    P.velocity.x = 100;
+                }
+                P.hurt(1);
+                colStar.kill();
+            }
+        }
+
+p. This is basically going to work the same as when the _player_ runs into an _enemy_ : if the _player_ 's not still recovering from being _hurt_ , then it's going to be knocked back depending on which way the _star_ came from, and then take 1 _damage_ while the _star_ is destroyed.
+
+p. That's it for this file!
+Next we want to make the **Enemy class** be able to actually throw stars when they see the **Player** .
+
+1:  Open up _Enemy.as_ .
+
+2:  First we want to add a _variable_ to attach to the _stars array_ in the **PlayState** , so add this _declaration_ :
+
+bc. private var _eStars:FlxArray;
+
+p. 3.   We also want a _counter_ to prevent the _enemy_ from attacking all the time, so add this _declaration_ : 
+
+bc. private var _attack_counter:Number = 0;
+
+p. 4.  Next, we need to change the **constructor** to accept the **star FlxArray** , so change the top of the **constructor** to:
+
+bc. public function Enemy(X:Number,Y:Number,ThePlayer:Player, EnemyStars:FlxArray):void
+
+p. 5.  Within the **constructor** , right after "**super()** ", add this: 
+
+bc. _eStars = EnemyStars;
+
+p. 6.  Next we want to check the _attack counter_ and if it's more than 0, reduce it closer to 0. In the **update function**, after we check if the enemy's _dead_ or not, add: 
+
+bc. if (_attack_counter > 0)
+            {
+                _attack_counter -= FlxG.elapsed*3;
+            }
+
+p. 7.  Now we want to see if we should and can throw a _star_ . Still in **update** , add this code:
+
+bc. if(_attack_counter <= 0 && _p.y > y - 1 && _p.y < y + 1)
+            {
+                _attack_counter = 2;
+                play("attack");
+                throwStar(facing);
+            }   
+
+p. 8.  Now we need to change our logic to show animations around to look like this: 
+
+bc. if (_hurt_counter > 0)
+            {
+                play("hurt");
+            }
+            else            
+            {
+                if (_attack_counter > 0)
+                {
+                    play("attack");
+                }
+                else
+                {
+                    if (velocity.y != 0)
+                    {
+                        play("jump");
+                    }
+                    else
+                    {
+                        if (velocity.x == 0)
+                        {
+                            play("stopped");
+                        }
+                        else
+                        {
+                           play("normal");
+                        }
+                    }
+                }
+            }
+
+p. 9.  Finally we need to add our **ThrowStar function** :
+
+bc.         private function throwStar( dir:Boolean ):void
+        {
+            var XVelocity:Number;
+            if (dir) XVelocity = 150;
+            else XVelocity = -150;
+            for(var i:uint = 0; i < _eStars.length; i++)
+                if(!_eStars[i].exists)
+                {
+                    _eStars[i].reset(x, y + 2,XVelocity, 0);
+                    return;
+                }
+            var star:NinjaStar = new NinjaStar(x, y + 2, XVelocity, 0);
+            star.reset(x, y,XVelocity, 0)
+            _eStars.add(PlayState.lyrSprites.add(star) );    
+        }
+
+p. That's all! If you test it out, you'll see that the _enemy Ninja_ now throw stars back at you!
+With a few small changes to your _NinjaStar.as_ and your 2 **ThrowStar functions** , you can easily make it so that your player can differentiate between _stars_ thrown by the _player_ and _stars_ thrown by the _enemy_. I'll leave that to you to figure out.
+
+p>. "Back to Contents":#contents
+
+h2(#score). VIII: Keeping Score
+
+p. Now that we can kill enemy Ninja (and they can kill us), it might be a good idea to add a way to see how much health the player has left, as well as give them a score for killing enemies.
+"Flixel":flixel already has variables built in for score and health, all we need to do is access them and show them.
+
+h3. Score
+
+p. 1.  Open up the _PlayState.as_ file.
+
+p. 2.  We're going to add a **FlxText object** which will show the player's _score_ . So add this _variable declaration_ : 
+
+bc. private var _scoreDisplay:FlxText;
+
+p. 3.  Within the **constructor** somewhere, we want to define the **scoreDisplay object** and set it to _never scroll_ . 
+
+bc.             scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, 40, FlxG.score.toString(), 0xffffffff, null, 16, "right");
+            _scoreDisplay.scrollFactor.x = _scoreDisplay.scrollFactor.y = 0;
+            lyrHUD.add(_scoreDisplay);[/code]
+
+p. 4.  Now, within our **update function** , we want to change the _score_ text, but ONLY if its been changed. So, at the very top of the **update function** (before **super()** ) add this:
+
+bc. var _old_score:uint = FlxG.score;
+
+p. 5. Next, near the end of the **update function** (after ALL of the _collision_ checks) add this:
+
+bc.         if(_p.dead) FlxG.score = 0;
+            if(_old_score != FlxG.score)
+            {
+                _scoreDisplay.setText(FlxG.score.toString());
+            }
+
+p. This just says: 
+
+bq.. If the _player_ 's dead, make his _score_ = 0. Then, if the _score_ has been changed since last time, show the _new score_ in the **scoreDisplay object** .
+
+p. So, how do we actually change the _score_ ? Well, when an _enemy_ dies, we want to give the _player_ 10 points, so we're going to _override_ the _Kill function_ within the **enemy class**.
+
+p. 1.  Open up _Enemy.as_ , and go all the way to the bottom to add this _function_ :
+
+bc.         override public function kill():void
+        {
+            if (dead)
+                return;
+            FlxG.score += 10;
+            super.kill();
+        }
+
+p. All this says is that when this _enemy_ is going to die, give the player 10 points (As long as it's not already dead).
+
+p. That's it! Give it a try.
+
+p>. "Back to Contents":#contents
+
+h3(#playerhealth). Health
+
+p. So now we just want to let the _player_ know how close they are to being _dead_ . We're going to show a bunch of _hearts_ at the top of the _screen_ , and every time the _player_ gets _hurt_ , one of the _hearts_ will be emptied.
+
+p. 1.  First, open up your drawing program and make a simple _heart sprite_ - make one sprite for +'full'+ heart, and one for +'empty'+ .  Name this file "**hearts.png** ".
+!http://timsworld.nfshost.com/images/tut_pics/hearts.png!
+
+p. 2.  Next open up _PlayState.as_ , and _embed_ our _heart image_ : 
+
+bc. [Embed(source = '../../data/hearts.png')] private var ImgHearts:Class;
+
+p. 3.  We're going to add a **FlxArray** to hold our _hearts_ . 
+bc. private var _hearts:FlxArray;
+
+p. 4.  Next, go into the **constructor** and somewhere after we _initialize_ the _player_ , add this code to show all the _hearts_ :
+
+bc. _hearts = new FlxArray();
+            var tmpH:FlxSprite;
+            for (var hCount:Number = 0; hCount < _p._max_health; hCount++)
+            {
+                tmpH = new FlxSprite(ImgHearts, 2 + (hCount * 10), 2, true, false);
+                tmpH.scrollFactor.x = tmpH.scrollFactor.y = 0;
+                tmpH.addAnimation("on", [0]);
+                tmpH.addAnimation("off", [1]);
+                tmpH.play("on");
+                _hearts.add(lyrHUD.add(tmpH));
+            }
+
+p. So what this does is _loop_ through based on the _players_ **maxHealth variable** and adds a 'full' heart to the screen. In the spot that says: "(hCount * 10)", keep in mind that the _graphic_ I posted above is set to have 2 8x8 _hearts_. If your image is a different size, you might want to change this value.
+
+p. 5.  Now we want to _update_ our _hearts_ if the _player_ ever gets _hurt_ . So go into our **Update function** and place this at the top (before **super()** ): 
+
+bc. var _old_health:uint = _p.health;
+
+6: After **super()** and after all the _collision_ checks, we want to see if the player's _health_ changed - and if it did, we're going to _redraw_ our _hearts_ to show all the ones that are '_empty_ ': 
+
+bc.             if(_p.health != _old_health)
+            {
+                for(var i:Number = 0; i < _p._max_health; i++)
+                {
+                    if (i >= _p.health)
+                    {
+                        _hearts[i].play("off");
+                    }
+                    else
+                    {
+                        _hearts[i].play("on");
+                    }
+                }
+            }
+
+p. The final thing you want to do is to open up _Player.as_ and change **"_maxHealth"** from **"private"** to **"public"** , and then that's it! Now you can watch your _Ninja's health_ fall away with each hit!
