@@ -37,7 +37,7 @@ A new tile map editor built specifically for flixel.  Supports *flixel map forma
 Very complete tile map editor. Supports *flixel format through plug-in, layers, isometric & hexagonal* and lots more.
 
 "Tiled":http://mapeditor.org/index.html (_all platforms -- free_)
-A java based tile editor. *To use with Flixel see "this":http://pixelpracht.wordpress.com/2010/03/31/flash-tmx-parser/#comment-14*.
+A java based tile editor. *To use with Flixel see "this":http://pixelpracht.wordpress.com/2010/03/31/flash-tmx-parser/*.
 
 h2(#audio). Audio related
 
