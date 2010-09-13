@@ -201,7 +201,7 @@ Want to change the colors?  Try this:
 <pre>super(320,240,PlayState,2);
 setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound effect you include in your game</pre>
 
-That will make the 'f' logo turn red (see "Flash color format explanation":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ for more info), and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
+That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
 
 h1. *APPENDIX B: Preloaders*
 
