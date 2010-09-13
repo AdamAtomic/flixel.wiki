@@ -94,3 +94,14 @@ A complete, cross-platform solution. Supports *animations, layers*.
 
 "Pencil":http://www.pencil-animation.org/ (_windows, mac and linux -- free_)
 This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
+
+h3. Tilemap Editors
+
+"Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
+A map editor created specifically for flixel. Supports *flixel map format, layers, sprites, parallax* and more.
+
+"Mappy":http://www.tilemap.co.uk/mappy.php (_windows -- free_)
+Very complete tile map editor. Supports *flixel format through plug-in, layers, isometric & hexagonal* and lots more.
+
+"Tiled":http://mapeditor.org/index.html (_all platforms -- free_)
+A java based tile editor. *No flixel output plug-in*.
