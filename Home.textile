@@ -80,6 +80,7 @@ _NOTE: Hosted on the forums._
 "Making slopes":http://flixel.org/forums/index.php?topic=65
 "Avoid having to click on the game to give focus (HTML/JavaScript)":http://flixel.org/forums/index.php?topic=638.0
 "Automatic Flixel updates":http://flixel.org/forums/index.php?topic=668 _(windows)_
+"FlxUtils":http://flixel.org/forums/index.php?topic=648 _(colored collision box, more boxes and gradient backgrounds)_
 
 h1(#games). *GAMES ON GITHUB*
 
