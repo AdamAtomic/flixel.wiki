@@ -3,16 +3,16 @@ Welcome to the flixel wiki!  Eventually this will be the central site for every 
 h1. *TOURS & INTRODUCTIONS*
 
 "Great Guide on Where/How to Start":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
-[[ Flixel Organization Overview|flixel-organization-overview ]]
+"Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview
 
 h1. *BEGINNER TUTORIALS*
 
-[["Hello, World! [Flex Builder 3.0, OSX] | tutorial-hello-world-flex-builder-30-osx]]
+"Hello, World! [Flex Builder 3.0]":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx
 _WANTED: identical hello world process for flashdevelop_
 
 h1. *INTERMEDIATE TUTORIALS*
 
-[[ Seifer Tim's Tutorial|seifer-tims-tutorial ]]
+"Seifer Tim & Darthlupi's Tutorial":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial [forums only]
 
 h1. *ADVANCED TUTORIALS*
 
