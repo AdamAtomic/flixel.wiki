@@ -83,7 +83,7 @@ private var _max_health:int=10;
 
 p. And we also want to set a counter which we will use to 'flash' the _player_ for a few seconds after they get hurt:
 
-bc. private var _hurt_counter:Number = 0;
+bc. public var _hurt_counter:Number = 0;
 
 p. 6.  Next, we need to setup the constructor for this class. When we create a new Player object we want to be able to pass the X and Y coordinates where the player should start. So, change 
 
