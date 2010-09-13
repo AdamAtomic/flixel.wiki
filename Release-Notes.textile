@@ -5,7 +5,8 @@ h1. *v1.45*
 <pre>> FlxG.setBackgroundColor() replaced with static var FlxState.bgColor
 > new function FlxState.preProcess()
 > new demo - FlxBlur
-> updated Mode source for new background color method</pre>
+> updated Mode source for new background color method
+> misc optimizations to sprite rendering (trying to get all 'new's out of the main game loops)</pre>
 
 h1. *v1.44*
 
