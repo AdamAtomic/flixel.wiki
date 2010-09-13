@@ -99,6 +99,8 @@ _NOTE: Hosted on the forums._
 * "Syntax highlighting for Xcode":http://ha.reesun.me/as3-in-xcode/
 * "Template document for Xcode":http://ha.reesun.me/flixel-template-for-xcode/
 * "FLEX SDK Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
+* "Pathfinding":http://flixel.org/forums/index.php?topic=1514
+
 
 h1(#games). *GAMES ON GITHUB*
 
