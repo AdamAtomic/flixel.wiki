@@ -77,6 +77,7 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 * "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
 * "Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
 * "Hover Button":http://wiki.github.com/AdamAtomic/flixel/hover-buttons
+
 * "Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
 
 _NOTE: Hosted on the forums._
