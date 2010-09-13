@@ -24,4 +24,26 @@ h2. *II: Getting Started*
 
 # First, you will need to download the "Flixel":http://flixel.org/ framework, and then you can proceed to step 2.
 # Open FlashDevelop. From the menu at the top, click "Project" and choose "New Project..."
-=!http://timsworld.nfshost.com/images/tut_pics/NewProj.png!
+!http://timsworld.nfshost.com/images/tut_pics/NewProj.png!
+# Choose "AS3 Project" from the list, and give your project a name, and a location. We'll be using "Tutorial" for the name of this project.
+!http://timsworld.nfshost.com/images/tut_pics/newProjScreen.png!
+# Once Flixel has finished downloading, open and extract all the files to the "src" folder within your project's folder.
+# You can delete the Main.as file that's in your project, then make a new Class file to the "src" folder, and name it "Tutorial.as". Right-click on this file and click "Always Compile", then double-click the file to open it.
+!http://timsworld.nfshost.com/images/tut_pics/AlwaysCompile.png!
+What this does is set this Class to compile when ever you press the play button or press F5.
+# You should see something that looks like this:
+<pre>package  
+      {
+          public class Tutorial
+          {
+              public function Tutorial()
+              {
+              }
+          }
+      }</pre>
+This is the basic structure of a Class in AS3.
+
+p. You are going to want to replace package with package com.Tutorial to define the directory structure for the package.
+
+_!http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! *Programming Tip:*
+Classes are a method for making little programs that you can "call" as many times as you want and use in other parts of your code.  This is really handy in game development because game objects can be defined in separate classes and used at will.  "Read More...":http://www.adobe.com/devnet/flash/quickstart/creating_class_as3/_
