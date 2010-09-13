@@ -35,3 +35,7 @@ menuState = 'MenuState'		# Name of menu state class
 playState = 'PlayState'		# Name of play state class</pre>
 
 Most simple tweaks to the script can be done to this block without having to mess with the actual generator code.  The generator code is quite simple though, and you're more than welcome to mess with that too!  Good luck!
+
+h2. *Sassiness*
+
+Awesome script!  I've made some changes for the Mac + mxmlc + Make build chain (with Flixel's root at FLIXEL_HOME/lib) and optional support for package hierarchy in "this gist":http://gist.github.com/256756. -- "Joe Osborn":http://github.com/joeosborn
