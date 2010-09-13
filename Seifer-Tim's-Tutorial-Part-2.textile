@@ -1,5 +1,7 @@
 h2(#playcreate). IV: Getting Ready for the PlayState
 
+h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect.  
+
 p. As you now know, the **MenusState** will call the **PlayState** class when you press 'X', so we're going to need to build our **PlayState** class. The **Playstate** class is where all of the _game objects_ are added, and to some degree, controlled. This **State** is going to load, hold, and control all of the assets we need for the game - sound, scores, sprites, blocks objects etc, as well as maintain their position and behaviors.
 
 p. Before we create this wonderful _class file_, we should create some content to add to it.
