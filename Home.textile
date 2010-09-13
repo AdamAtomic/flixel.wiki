@@ -95,7 +95,6 @@ A complete, cross-platform solution. Supports *animations, layers*.
 "Pencil":http://www.pencil-animation.org/ (_windows, mac and linux -- free_)
 This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
 
-
 h2. Tilemap Editors
 
 "Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
@@ -106,3 +105,19 @@ Very complete tile map editor. Supports *flixel format through plug-in, layers, 
 
 "Tiled":http://mapeditor.org/index.html (_all platforms -- free_)
 A java based tile editor. *No flixel output plug-in*.
+
+h2. Audio related
+
+_NOTE: These are all free tools, there is so many audio software out there that listing them here would be ridiculous.
+
+"Audacity":http://audacity.sourceforge.net/ (_all platforms -- free_)
+Audio editor with multi-track support.
+
+"LMMS":http://lmms.sourceforge.net/ (_windows, linux -- free_)
+Quite complete Fruity Loops clone.
+
+"sfxr":http://www.drpetter.se/project_sfxr.html (_windows, mac -- free_)
+Very useful 8 bit sound effect generator.
+
+"Milky Tracker":http://www.milkytracker.net/ (_all platforms -- free_)
+Fast Tracker based, Protracker compatible 8 bit music tracker.
