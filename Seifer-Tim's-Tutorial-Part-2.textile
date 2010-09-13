@@ -13,7 +13,7 @@ h2(#contents). Contents:
 |\3=. **PART 3** |
 |^.  "VII. The Enemies Fight Back!":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#enemyattack |^. "VIII. Keeping Score":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#score ==<br>== "i.  Health":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#playerhealth | "IX. Spawning Enemies":http://wiki.github.com/AdamAtomic/flixel/seifer-tims-tutorial-part-3#spawn | 
 
-h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect.  
+h3. Note: This tutorial is currently being updated for flixel 1.4x, and lots of the code is still incorrect. -Rybar  
 
 
 h2(#playcreate). IV: Getting Ready for the PlayState
@@ -415,7 +415,7 @@ p. What this does is actually include a file into the finished SWF(Small Web Fil
 
 p. 5.  We also need to define 2 of the _objects_ that are going to live in our **PlayState** : the **Player** and the **map** . **Flixel** has a class called **FlxTilemap** which lets you pass it a map (like the one we created with **Mappy**), and some other _parameters_ and then draws them on the _screen_. When we define a _variable_ to hold the **FlxTilemap**, we can also do some other things (like test _collision_) with that _Object_ . The _Player object_ is going to be a **Player class** , which we created earlier. In a new row right beneath the Embeds, add: 
 
-bc. private var _p:Player;
+bc. private var _player:Player;
 private var _map:FlxTilemap;
 
 p. 6. Finally, we're going to define 3 **FlxLayers** to display our items in. **FlxLayers** let you specify the order that you want to display your graphics in. Anything placed in the topmost layer will be shown above everything in the other layers.
@@ -439,15 +439,15 @@ p. This is telling the system to make a **new FlxLayer object** for each of our 
 
 p. 9. Next, we're going to set up the **Player object**:
 
-bc.             _plr = new Player(48, 448);
+bc.             _player = new Player(48, 448);
 
-p. this is just saying that our **_plr variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
+p. this is just saying that our **_player variable** is going to be a **player object**, and it's going to start at 28,29 on the map.
 
 p. 10. Now we're going to attach the player to the Sprites layer:
 
-bc. lyrSprites.add(_p);
+bc. lyrSprites.add(_player);
 
-p. 11. Next, we want the game's _camera_ to follow the p_layer_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience:
+p. 11. Next, we want the game's _camera_ to follow the _player_. We do that by using the **FlxG function** : "_follow_". We will also want to set some options related to the _camera_ to give the player a smoother experience:
 
 bc.             FlxG.follow(_player,2.5);
             FlxG.followAdjust(0.5, 0.5);
@@ -462,7 +462,7 @@ p. 13. Finally, we attach our **layers** (in order) to the **State**:
 
 bc.             this.add(lyrStage);
             this.add(lyrSprites);
-            this.add(lyrHUD);[/code]
+            this.add(lyrHUD);
 
 p. You may notice that we did not put anything into **lyrHUD** - we'll add score and health to that layer later on.
 
@@ -471,10 +471,10 @@ p. 14. Now we need to _override_ the _update function_ of **FlxState**, so add t
 bc. override public function update():void
         {
             super.update();
-            _map.collide(_p);
+            _map.collide(_player);
         }
 
-p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **tilemap object**.
+p. This should make some sense to you by now: we're calling the **FlxState's update function** first, and then we're telling **Flixel** to _collide_ our **Player object** with our **FlxTilemap object**.
 
 p. Once this is done, you can test your project, and you should be able to run around the map you created!
 
@@ -489,7 +489,7 @@ p. At this point, your _PlayState.as_ file should look like this:
         [Embed(source = '../../data/Tiles.png')] private var ImgTiles:Class;
         [Embed(source = '../../data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
 
-        private var _p:Player;
+        private var _player:Player;
         private var _map:FlxTilemap;
 
         public static var lyrStage:FlxLayer;
@@ -504,14 +504,17 @@ p. At this point, your _PlayState.as_ file should look like this:
             lyrSprites = new FlxLayer;
             lyrHUD = new FlxLayer;
 
-            _plr = new Player(48, 448);
-            lyrSprites.add(_p);
+            _player = new Player(48, 448);
+            lyrSprites.add(_player);
 
-            FlxG.follow(_p,2.5);
+            FlxG.follow(_player,2.5);
             FlxG.followAdjust(0.5, 0.5);
             FlxG.followBounds(1,1,640-1,480-1);
 
-            _map = new FlxTilemap(new DataMap, ImgTiles, 1);
+            _map = new FlxTilemap;
+	    _map.loadMap(new DataMap, ImgTiles, 16)
+            _map.drawIndex = 1;
+            _map.collideIndex = 1;
             lyrStage.add(_map);
 
             this.add(lyrStage);
@@ -522,7 +525,7 @@ p. At this point, your _PlayState.as_ file should look like this:
         override public function update():void
         {
             super.update();
-            _map.collide(_p);
+            _map.collide(_player);
         }
     }    
 } </pre>
@@ -564,20 +567,21 @@ bc.         private var _move_speed:int = 400;
         private var _hurt_counter:Number = 0;
         private var _can_jump:Boolean = true;
         private var _last_jump:Number = 0;
-        private var _p:FlxSprite;        
+        private var _player:FlxSprite;        
         public function Enemy(X:Number,Y:Number,ThePlayer:FlxSprite):void
         {
-            super(ImgEnemy, X, Y, true, true);//Max speeds
-             _plr = ThePlayer;
+            super(X, Y);
+	    loadGraphic(ImgEnemy, true, true, 16, 16);
+             _player = ThePlayer;
             maxVelocity.x = 200;
             maxVelocity.y = 200;
 
 p.  There are _four differences_ here from how we setup our **Player Class** : 
 
 * The **_can_jump** and **_last_jump** variables that will be used to tell the _Enemy_ if it is ok to jump now or not.
-* The **_p** variable which is set to the type of **FlxSprite**.  This allows the variable to hold the _id, index or value_ of a **FlxSprite Class**.  This one in particular is going to hold the value of the Player class that is added in PlayState.
+* The **_player** variable which is set to the type of **FlxSprite**.  This allows the variable to hold the _id, index or value_ of a **FlxSprite Class**.  This one in particular is going to hold the value of the Player class that is added in PlayState.
 * In the **constructor** we are passing a _variable_ **ThePlayer** defined as a **FlxSprite** that will allow us to pass the _id_ of the **Player object** to this Class from the **PlayState class** .
-* Below the call of _super_, **FlxSprite's constructor**, we see where we assign _ThePlayer_ to private variable **_p** we initialized earlier.
+* Below the call of _super_, **FlxSprite's constructor**, we see where we assign _ThePlayer_ to private variable **_player** we initialized earlier.
 
 p. We can now use it throughout the class to do checks against the player!
 
@@ -614,13 +618,13 @@ bc.         override public function update():void
                 _hurt_counter -= FlxG.elapsed*3;
             }
 
-7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_plr variable** that holds the _Player's id_ that we added to the **PlayState**.
+7:  In this next section we are going to add _horizontal movement_ for the _Enemy_.  Notice that we are using the **_player variable** that holds the _Player's id_ that we added to the **PlayState**.
 
 p. What we are doing here is saying that if the _Player's X coordinate_ is less than the _Enemy's X coordinate_ then we need to move the _Enemy_ to the left and change the **facing** for animations.
 
-bc.             if(_p.x < x)
+bc.             if(_player.x < x)
             {
-                facing = false;
+                facing = LEFT;
                 velocity.x -= _move_speed * FlxG.elapsed;
             }
 
@@ -628,7 +632,7 @@ p.  If it is not, then we need to move the _Enemy_ to the right and change the *
 
 bc.             else
             {
-                facing = true;
+                facing = RIGHT;
                 velocity.x += _move_speed * FlxG.elapsed;                
             }
 
@@ -691,7 +695,7 @@ bc. if (_hurt_counter > 0)
 
 p. 10. Next we will want to _override_ the **hitFloor function** that is part of the **FlxCore Class**, which **FlxSprite** extends.  The function is called when ever there is a _collision_ against a block on the top side.  We are _overriding_ to set the **_can_jump variable** to _true_ .  Now the **Enemy** can jump again!  We also want to return the value of **FlxSprite's hitFloor** so we call the **super.hitFloor()** .
 
-bc. override public function hitFloor():Boolean
+bc. override public function hitFloor(Contact:FlxCore=null):Boolean
         {
             _can_jump = true;
             return super.hitFloor();
@@ -715,7 +719,7 @@ p. This is what your final _Enemy.as_ class file will look like:
     public class Enemy extends FlxSprite
     {
         [Embed(source='../../data/Enemy.png')] private var ImgEnemy:Class;
-        private var _p:Player;
+        private var _player:Player;
         private var _move_speed:int = 400;
         private var _jump_power:int = 800;   
         private var _max_health:int = 10;
@@ -724,8 +728,9 @@ p. This is what your final _Enemy.as_ class file will look like:
         private var _last_jump:Number = 0;
         public function Enemy(X:Number,Y:Number,ThePlayer:Player):void
         {
-            super(ImgEnemy, X, Y, true, true);//Max speeds
-            _plr = ThePlayer;
+            super(X, Y);
+	    loadGraphic(ImgEnemy, true, true, 16, 16);
+            _player = ThePlayer;
             maxVelocity.x = 200;
             maxVelocity.y = 200;
             health = 1;
@@ -764,14 +769,14 @@ p. This is what your final _Enemy.as_ class file will look like:
             {
                 _can_jump = false;
             }
-            if(_p.x < x)
+            if(_player.x < x)
             {
-                facing = false;
+                facing = LEFT;
                 velocity.x -= _move_speed * FlxG.elapsed;
             }
             else
             {
-                facing = true;
+                facing = RIGHT;
                 velocity.x += _move_speed * FlxG.elapsed;                
             }
             if(_p.y < y && _can_jump)
@@ -805,7 +810,7 @@ p. This is what your final _Enemy.as_ class file will look like:
             super.update();
         }
 
-        override public function hitFloor():Boolean
+        override public function hitFloor(Contact:FlxCore=null):Boolean
         {
             _can_jump = true;
             return super.hitFloor();
