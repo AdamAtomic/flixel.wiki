@@ -16,7 +16,9 @@ h1. *AUTOMATION*
 
 _(Obviously enter the actual project name or folder name of your new project where it says MyNewGame - e.g. FlxInvaders)_
 
-*STEP 4:* That's it, there is no step 4!  You just auto-generated the basic game class, preloader, game state, and even a simple title screen.
+*STEP 4:* That's it, there is no step 4!  You just auto-generated the basic game class, preloader, game state, and even a simple title screen:
+
+!http://flixel.org/flxpy_newproj.png!
 
 h1. *CUSTOMIZATION*
 
