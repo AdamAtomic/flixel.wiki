@@ -67,7 +67,7 @@ h1. *STEP 2: Adding Flixel to your Project*
 
 !http://flixel.org/tutorials/flashdevelop_helloworld/05.jpg!
 
-*STEP 2.3:* To add flixel to your actionscript project, you need to press the Add Classpath... button, which will pop up a directory tree browser. Use it to locate the flixel folder and click 'OK' to add it to your project.
+*STEP 2.3:* To add flixel to your actionscript project, you need to press the Add Classpath... button, which will pop up a directory tree browser. Use it to locate the flixel folder and click 'OK' to add it to your project. NOTE: the folder you point to is the one containing the org\flixel directory structure, *not* the one inside the org folder.
 
 !http://flixel.org/tutorials/flashdevelop_helloworld/06.jpg!
 
