@@ -191,6 +191,8 @@ p. In this Tutorial we are going to create two basic states.  The **MenuState**,
 | _You can kind of think of **States** as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the **MenuState** track, and they will drive around and around in circles on that track. When we switch to the **PlayState**, they will teleport over to the **PlayState** track, which is larger and has more checkpoints and obstacles than the **MenuState**. When the player dies or quits the game, they get teleported back to the **MenuState** track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc. ==<br>==
 If any of this confuses you, you will feel better once we dig in and start going over the states.  If at the end you are still confused, consume the pill that comes with this Tutorial, and everything will feel much better._ |
 
+p>. "Back to Contents":#contents
+
 h3(#menustate). The Menu State
 
 p. 1.  Since you already created a new class named *MenuState* earlier, **FlashDevelop** has created the basic framework for you. Open up this file now, and you'll see the following:
