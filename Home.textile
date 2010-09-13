@@ -24,10 +24,10 @@ NOTE: This is a new video tutorial but I dunno if anybody has actually watched i
 NOTE: The following tutorials are for slightly older versions of flixel and probably need to be updated when they're ported:
 
 "Hello, World!":http://flixel.org/forums/index.php?topic=23.msg79#msg79 _(Flash Develop)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(v1.25, Flex Builder)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=15 _(v1.25, FlashDevelop)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(v1.25, MXMLC)_
-"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(v1.25, MXMLC + make)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=14 _(Flex Builder)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=15 _(FlashDevelop)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=22 _(MXMLC)_
+"Compiling the 'mode' game":http://flixel.org/forums/index.php?topic=57 _(MXMLC + make)_
 
 h1. *FLIXEL GAMES ON GITHUB*
 
