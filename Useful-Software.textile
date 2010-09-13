@@ -1,0 +1,53 @@
+h1(#software). *USEFUL SOFTWARE*
+
+A list of useful programs and utilities that might help your game development.
+
+h2. Pixel Editors
+
+"Graphics Gale":http://www.humanbalance.net/gale/us/ (_windows -- free_)
+A very popular pixel editor and great overall tool. Supports *animation, layers, onion skin, palettes* and more.
+
+"Cosmigo Pro Motion":http://cosmigo.com/promotion/index.php (_windows -- US$ 78.00_)
+Huge set of features: *animation, layers, onion skin, palettes, tilemaps*.
+
+"Tile Studio":http://tilestudio.sourceforge.net/ (_windows -- free_)
+Both a pixel editor and tilemap editor (*doesn't export to flixel tilemap format*). It seems development has stopped... but the current version is quite complete.
+
+"Pixen":http://opensword.org/pixen/ (_mac -- free_)
+Very complete editor for mac. Supports *animations, layers, onion skin, palettes* and more.
+
+"Allegro Sprite Editor":http://www.aseprite.org/ (_windows, mac and compilable on anything else -- free_)
+A complete, cross-platform solution. Supports *animations, layers, palettes*.
+
+"Pencil":http://www.pencil-animation.org/ (_windows, mac and linux -- free_)
+This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
+
+h2. Tilemap Editors
+
+"Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
+A map editor created specifically for flixel. Supports *flixel map format, layers, sprites, parallax* and more.
+
+"Mappy":http://www.tilemap.co.uk/mappy.php (_windows -- free_)
+Very complete tile map editor. Supports *flixel format through plug-in, layers, isometric & hexagonal* and lots more.
+
+"Tiled":http://mapeditor.org/index.html (_all platforms -- free_)
+A java based tile editor. *No flixel output plug-in*.
+
+h2. Audio related
+
+_NOTE: These are all free tools, there is so many audio software out there that listing them here would be ridiculous._
+
+"Audacity":http://audacity.sourceforge.net/ (_all platforms -- free_)
+Audio editor with multi-track support.
+
+"LMMS":http://lmms.sourceforge.net/ (_windows, linux -- free_)
+Quite complete Fruity Loops clone.
+
+"Musagi":http://www.drpetter.se/project_musagi.html (_windows -- free_)
+From the author of sfxr, this is a sophisticated sequencer/synthesizer to compose and arrange songs.
+
+"sfxr":http://www.drpetter.se/project_sfxr.html (_windows, mac -- free_)
+Very useful 8 bit sound effect generator.
+
+"Milky Tracker":http://www.milkytracker.net/ (_all platforms -- free_)
+Fast Tracker based, Protracker compatible 8 bit music tracker.
