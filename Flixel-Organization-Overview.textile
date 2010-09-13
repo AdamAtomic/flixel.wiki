@@ -32,7 +32,7 @@ Those are the most basic organizational elements of flixel!  You have a FlxGame 
 
 !http://flixel.org/tutorials/org/07.png!
 
-Let's talk about *the game loop*.  The game loop is just that, a loop of code that calls the same functions each time the game updates, which in flixel is usually anywhere from 30 to 90 seconds.  In flixel, the game loop tends to be exposed as two critical functions that are intended to be overridden: *update()* and *render()*.  Generally speaking, update() handles things like updating motion & physics and deciding what key inputs to use.  render() tends to focus on actual drawing and animation routines.  In almost every flixel class you create or modify, you will be overriding the update() routine to perform custom logic or behavior.
+Let's talk about *the game loop*.  The game loop is just that, a loop of code that calls the same functions each time the game updates, which in flixel is usually anywhere from 30 to 90 times per second.  In flixel, the game loop tends to be exposed as two critical functions that are intended to be overridden: *update()* and *render()*.  Generally speaking, update() handles things like updating motion & physics and deciding what key inputs to use.  render() tends to focus on actual drawing and animation routines.  In almost every flixel class you create or modify, you will be overriding the update() routine to perform custom logic or behavior.
 
 !http://flixel.org/tutorials/org/08.png!
 
