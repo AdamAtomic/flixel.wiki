@@ -1,0 +1,35 @@
+_NOTE: This article assumes that you have Python installed.  Most Macs ship with Python, but if you are on windows you may need to install it.  Check out "the official Python downloads page":http://www.python.org/download/ for more information._
+
+I was getting tired of copy-pasting files when all my flixel games had the same basic structure, so this morning I wrote a little py script that can go through and do most of that dirty work on its own.  I've uploaded it and put together this little walkthrough so that you guys can use it to cheat too!
+
+h1. *AUTOMATION*
+
+*Step 1:* Download "flx.py":http://www.flixel.org/flx.py from flixel.org
+
+*Step 2:* Put it in your workspace folder; that is, the folder that contains all your various flash projects:
+
+!http://flixel.org/flxpy_workspace.png!
+
+*STEP 3:* Open a terminal, navigate to your workspace folder, and enter this command:
+
+<pre>python flx.py MyNewGame</pre>
+
+_(Obviously enter the actual project name or folder name of your new project where it says MyNewGame - e.g. FlxInvaders)_
+
+*STEP 4:* That's it, there is no step 4!  You just auto-generated the basic game class, preloader, game state, and even a simple title screen.
+
+h1. *CUSTOMIZATION*
+
+If you're feeling sassy, you can open the script in a text editor and easily customize it to your liking.  At the top of the script you'll notice a bunch of presets:
+
+<pre>#BASIC SCRIPT PRESETS
+width = 320					# Width of your game in 'true' pixels (ignoring zoom)
+height = 240				# Height of your game in 'true' pixels
+zoom = 2					# How chunky you want your pixels
+src = 'src/'				# Name of the source folder under the project folder (if there is one!)
+preloader = 'Preloader'		# Name of the preloader class
+flexBuilder = True			# Whether or not to generate a Default.css file
+menuState = 'MenuState'		# Name of menu state class
+playState = 'PlayState'		# Name of play state class</pre>
+
+Most simple tweaks to the script can be done to this block without having to mess with the actual generator code.  The generator code is quite simple though, and you're more than welcome to mess with that too!  Good luck!
