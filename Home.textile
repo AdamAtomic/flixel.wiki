@@ -16,7 +16,8 @@ Here is where to post about features you would like to see in upcoming flixel ve
 Still having problems? Ask the experienced users.
 * "Adobe Resources":http://www.adobe.com/support/documentation/en/flex/
 Adobe provides lot's of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
-* "Flixel badges":http://flixel.org/badges.zip _(little logos for title screen or website)_
+* "Flixel badges":http://flixel.org/badges.zip
+Little logos for your website or game title screens or whatever!
 
 h1(#introduction). *TOURS & INTRODUCTIONS*
 
