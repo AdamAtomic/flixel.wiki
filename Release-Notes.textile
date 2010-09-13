@@ -1,5 +1,20 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  TLDR: it's a change list!
 
+h1. *v2.35* (currently on dev + beta only)
+
+<pre>> FlxEmitter: smarter default delay value
+	- 3 seconds for explosions
+	- 0.1 seconds for streams
+> FlxG.showBounds
+	- set to 'true' to show bounding boxes
+	- still misses some objects, re-toggling usually fixes
+	- NO automatic hotkey for this option/behavior, but code is easy
+		> if(FlxG.keys.justPressed("B")) FlxG.showBounds = !FlxG.showBounds;
+> FlxU: changed default quad tree world size + position
+	- now set to FlxG.width by FlxG.height at 0,0
+> FlxSprite: optimized loadRotatedGraphic()
+> FlxText: now supports non-embedded fonts</pre>
+
 h1. *v2.34*
 
 <pre>>fixed focus lost/gained mouse cursor behavior
