@@ -96,7 +96,8 @@ _NOTE: Hosted on the forums._
 * "Ropes/Grappling hooks":http://flixel.org/forums/index.php?topic=592 _(not full source, but a very good starting point)_
 * "Exact time-based distance calculation":http://flixel.org/forums/index.php?topic=534
 * "Fast pixel precise collision detection":http://flixel.org/forums/index.php?topic=1043
-* "Syntaxe highlighting for Xcode":http://ha.reesun.me/as3-in-xcode/
+* "Syntax highlighting for Xcode":http://ha.reesun.me/as3-in-xcode/
+* "Template Documents for Xcode":http://ha.reesun.me/flixel-template-for-xcode/
 
 h1(#games). *GAMES ON GITHUB*
 
