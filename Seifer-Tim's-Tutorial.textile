@@ -202,8 +202,7 @@ bc.. package
         public function Tutorial():void
         {
              super(320, 240, MenuState, 2)
-		     super.setLogoFX(0xFFFFFFFF);
-             help("Jump", "Shoot", "Nothing");
+	     super.setLogoFX(0xFFFFFFFF);
         }  
     }
 }
