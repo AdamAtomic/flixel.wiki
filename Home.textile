@@ -75,7 +75,7 @@ h1(#software). *USEFUL SOFTWARE*
 
 A list of useful programs and utilities that might help your game development.
 
-h3. Pixel Editors
+h2. Pixel Editors
 
 "Graphics Gale":http://www.humanbalance.net/gale/us/ (_windows -- free_)
 A very popular pixel editor and great overall tool. Supports *animation, layers, onion skin, palettes* and more.
@@ -96,7 +96,7 @@ A complete, cross-platform solution. Supports *animations, layers*.
 This isn't really oriented on pixel editing, but works fine for it. Supports *vectors, advanced animation, layers, palettes* and more.
 
 
-h3. Tilemap Editors
+h2. Tilemap Editors
 
 "Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
 A map editor created specifically for flixel. Supports *flixel map format, layers, sprites, parallax* and more.
