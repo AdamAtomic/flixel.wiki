@@ -35,9 +35,11 @@ p. For our Tutorial, and probably for most games made with "**Flixel**":flixel, 
 p. To create our *Player Class*, we want to first create the graphics for our **Player**. Open up your _"Image Editor"(Photoshop, Gimp, etc.)_, and create a _new document_ that is 128 x 16 pixels. Our Player is not going to be a 128 pixel wide graphic on the screen - he's only really going to be 16 x 16, however, "**Flixel**":flixel makes it very easy to create animations by splitting up images into equal-size squares. We're going to create 8 frames of our player's animation.
 
 p. You can learn and practice making sprites, but its more of an art than a science. Here's the graphic Darthlupi created for this tutorial, feel free to use it or copy it:
+
 !http://timsworld.nfshost.com/images/tut_pics/Player.png!
 
-!Lets break down this image so we can see what we actually have:
+Lets break down this image so we can see what we actually have:
+
 !http://timsworld.nfshost.com/images/tut_pics/ninja_pic.png!
 
 p. When this graphic is going to be loaded into "Flixel":flixel, it will be assigned a number for each 16x16 block, starting at 0 - which you can see above.
@@ -373,6 +375,7 @@ p>. "Back to Contents":#contents
 h3(#tilemaps). Tilemaps - Creating the Game World
 
 p. Now we need something for the _player_ to stand on. Make a new _image document_ that's 48x16 Pixels. We're going to keep it simple and just make 2 different 16 x 16 _block sprites_:
+
 !http://timsworld.nfshost.com/images/tut_pics/Tiles.png!
 
 p. You might not realize it, but the first tile we want to keep 'blank'.
