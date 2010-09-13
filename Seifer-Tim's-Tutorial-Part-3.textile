@@ -39,7 +39,7 @@ bc. _e.push(lyrSprites.add(new Enemy(432, 320, _player, _eStars)));
 p. 5.  Next, we need to make sure the _enemy stars_ collide with the _wall_ and the _player_ . Inside the **update function** add: 
 
 bc.             _map.collideArray( _eStars);
-            FlxG.overlapArray(_eStars, _p, StarHitsPlayer);
+            FlxG.overlapArray(_eStars, _player, StarHitsPlayer);
 
 p. 6.  Now we need to add the **StarHitsPlayer function** :
 
@@ -92,7 +92,7 @@ bc. if (_attack_counter > 0)
 
 p. 7.  Now we want to see if we should and can throw a _star_ . Still in **update** , add this code:
 
-bc. if(_attack_counter <= 0 && _p.y > y - 1 && _p.y < y + 1)
+bc. if(_attack_counter <= 0 && _player.y > y - 1 && _player.y < y + 1)
             {
                 _attack_counter = 2;
                 play("attack");
@@ -242,7 +242,7 @@ p. So what this does is _loop_ through based on the _players_ **maxHealth variab
 
 p. 5.  Now we want to _update_ our _hearts_ if the _player_ ever gets _hurt_ . So go into our **Update function** and place this at the top (before **super()** ): 
 
-bc. var _old_health:uint = _p.health;
+bc. var _old_health:uint = _player.health;
 
 p. 6. After **super()** and after all the _collision_ checks, we want to see if the player's _health_ changed - and if it did, we're going to _redraw_ our _hearts_ to show all the ones that are '_empty_ ': 
 
