@@ -1,0 +1,40 @@
+Do you want to create an animated cursor?
+
+<pre>package blahblahblah
+{
+	import org.flixel.*;
+
+	[Embed blahblahblah]
+
+	public class AnimatedCursor extends FlxSprite
+	{
+		public function AnimatedCursor()
+		{
+			super();
+			loadGraphic(embedblahblahblah, true);
+			addAnimation("normal", [0, 1,etc], 5);
+		}
+		
+		override public function update():void
+		{
+			super.update();
+			
+			play("normal");
+			
+			x = FlxG.mouse.x - width/2;
+			y = FlxG.mouse.y - height/2;
+		}
+	}
+}</pre>
+
+With this class you can! Customize the add animation, change embed an package and you're ready! To use the cursor, simply paste this in the state do you want to use it:
+
+<pre>FlxG.showCursor();</pre>
+This hides the cursor.
+
+<pre>add(new AnimatedCursor());</pre>
+This adds a new instance of our AnimatedCursor class.
+
+And now you're done!
+
+Hope you like it!
