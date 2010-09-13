@@ -1,10 +1,12 @@
 h1. *Flixel Basic Game Tutorial*
 
-h3. Note: This tutorial is being updated for flixel 1.4x.  Currently Parts I-III (this page) are complete. 
+bq. **+Please Note:+  _This tutorial is being updated for flixel 1.4x (at the time of this writing: 1.47).  Currently Parts I-III (this page) are complete._**
 
 p. by "SeiferTim":http://timsworld.nfhost.com & "DarthLupi":http://www.darthlupi.com
 
 h2(#contents). Contents:
+
+[flixel]http://www.flixel.org/
 
 |\3=. **PART 1** |
 |^. "I. Introduction":#intro |^. "II. Getting Started":#starting |^. "III. Creating the Menu":#menucreate ==<br>==    "i. MenuState":#menustate |
@@ -15,14 +17,14 @@ h2(#contents). Contents:
 
 h2(#intro). *I. Introduction*
 
-p. The goal of this Tutorial is to walk you through the process of starting a very basic Flixel Platform Game, while explaining and demonstrating some of the key functions and pieces of Flixel so that you can utilize them for future projects of your own. We will also explore some of the avenues to further expand on the basic concepts to help you explore and learn on your own.
+p. The goal of this Tutorial is to walk you through the process of starting a very basic +Flixel Platform Game+, while explaining and demonstrating some of the key functions and pieces of "Flixel":flixel so that you can utilize them for future projects of your own. We will also explore some of the avenues to further expand on the basic concepts to help you explore and learn on your own.
 
-p. Do not be overwhelmed with any of the information in the Getting Started section.  Once you understand the basic concepts we cover there the rest of the tutorial will come together for you nicely.
+p. Do not be overwhelmed with any of the information in the +Getting Started+ section.  Once you understand the basic concepts we cover there, the rest of the tutorial will come together for you nicely.  Don't expect to simply copy and paste code from this tutorial either, as it is meant to give you a base, and get you accustomed to entering code within FlashDevelop as well.  There will be full code segments early on for you to check yourself with to make sure you are starting properly, but by the end you should be accustomed to the process enough to enter code without it.  Due to this purpose, actual files will not be made available for download.
 
 p. The Tutorial is going to require a few things of you if you intend to get the most out it:
 
 * A computer ( or a very fast abacus )
-* FlashDevelop installed and configured
+* "FlashDevelop":http://www.flashdevelop.org/community/viewtopic.php?f=11&t=5669 installed and configured
 ** "Flash Develop Configuration Guide":http://www.flashdevelop.org/wikidocs/index.php?title=Configuration
 * Image-editing software that can export PNGs.
 ** "PhotoShop":http://www.adobe.com/products/photoshop/photoshop/
@@ -33,17 +35,17 @@ p. You are not going to make the next "Cave Story":http://www.miraigamer.net/cav
 
 h2(#starting). *II: Getting Started*
 
-p. 1. First, you will need to download the "Flixel":http://flixel.org/ framework, and then you can proceed to step 2. 
+p. 1. First, you will need to download the "Flixel":flixel framework, and then you can proceed to step 2. 
 
-p. 2. Open FlashDevelop. From the menu at the top, click "Project" and choose "New Project..."
+p. 2. Open "FlashDevelop":http://www.flashdevelop.org/community/viewtopic.php?f=11&t=5669 . From the menu at the top, click "Project" and choose "New Project..."
 !http://timsworld.nfshost.com/images/tut_pics/NewProj.png!
 
 p. 3. Choose "AS3 Project" from the list, and give your project a name, and a location. We'll be using "Tutorial" for the name of this project.
 !http://timsworld.nfshost.com/images/tut_pics/newProjScreen.png!
 
-p. 4. Once Flixel has finished downloading, open and extract all the files to the "src" folder within your project's folder.
+p. 4. Once Flixel has finished downloading, open and extract all the files to the **+src+** folder within your project's folder.
 
-p. 5. You can delete the Main.as file that's in your project, then make a new Class file to the "src" folder, and name it "Tutorial.as". Right-click on this file and click "Always Compile", then double-click the file to open it.
+p. 5. You can delete the _Main.as_ file that's in your project, then make a new Class file to the **+src+** folder, and name it **+Tutorial.as+** . Right-click on this file and click "Always Compile", then double-click the file to open it.
 !http://timsworld.nfshost.com/images/tut_pics/AlwaysCompile.png!
 
 p. What this does is set this Class to compile when ever you press the play button or press F5.
@@ -73,13 +75,13 @@ bc. import org.flixel.*;
 p. For this tutorial, we're going to import everything - but in the future, you'll want to actually pick the pieces you want to use.
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
-| _Importing a file is basically making all of it's contents available to the rest of your program.  I this case we use the * which loads everything in the Flixel directory to be used by our game._ |
+| _Importing a class file is basically making all of it's contents available to the rest of your program.  In this case we use the asterisk (*) which loads all of the classes in the Flixel directory to be used by our game._ |
 
 p. 8. Next, we need to define the size of the movie, so in a new line under the import, add:
 
 bc. [SWF(width = "640", height = "480", backgroundColor = "#000000")]
 
-p. This tells the project that we're going to make a SWF file that is 640 pixels wide by 480 pixels high with a black background. Basically, you set the game's display here.  This is not the true resolution.  This is set later.  Think of this as the window size.
+p. This tells the project that we're going to make a SWF file that is 640 pixels wide by 480 pixels high with a black background. Basically, you set the game's display settings here.  This is not the true resolution of the graphics.  Those will be set later.  Think of these settings as the window size.
 
 p. 9. In the next line, we'll add the preloader:
 
@@ -94,7 +96,7 @@ bc. extends FlxGame
 p. What this does it tells the project that the Tutorial Class is basically the same as the FlxGame class, but with a different name, and your own stuff added to it.  
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
-| _Think of extending classes like drawing with tracing paper. The FlxGame class, the class being extended, is drawn on the bottom layer, and the Tutorial class is on a piece of tracing paper on top of the FlxGame class. You can see all the lines on the bottom layer, and you can draw your own lines without actually changing the bottom layer, and if some time in the future FlxGame is changed - someone draws on the bottom layer - then those changes would be added to your class without any hassle._ |
+| _Think of extending classes like drawing with tracing paper. The FlxGame class, which is the original class being extended, is drawn on the bottom layer, and the Tutorial class is on a piece of tracing paper on top of the FlxGame class. You can see all the lines on the bottom layer, and you can draw your own lines without actually changing the bottom layer.  If at some time in the future FlxGame is changed - someone draws on the bottom layer - then those changes would be added to your class without any hassle. Other classes still using only the original class will not be affected by classes extending from it._ |
 
 p. 11. Next, we simply want to make the Tutorial constructor function within the class return data with a type of void. So change the line that says:
 
@@ -110,7 +112,7 @@ bc. public function Tutorial():void
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
 | _This function is called a constructor. The constructor is used to setup initial behavior for a class.  Every time a class is initially called into action, the constructor fires off once. The constructor should be the first function in a  class, and shares  the name of class.  It can be used to declare variables and even call other functions or classes._ |
 
-p. 11. Since we set the Tutorial Class to ALWAYS COMPILE, the first class your program will fire off is the Tutorial class.   It's going to automatically call the Tutorial function within it, since that is the constructor of the class.
+p. 11. Since we set the Tutorial Class to "Always Compile", the first class your program will fire off is the Tutorial class.   It's going to automatically call the Tutorial function within it, since that is the constructor of the class.
 
 p. Now we are going make use of the fact that we extended FlxGame with the Tutorial class.  To do that we are going to need to call super(), which is a function defined within FlxGame.  What super() does, without any other function specified, is call the constructor of the class you are extending.
 
@@ -123,7 +125,6 @@ p. So, underneath where it says:
 bc. public function Tutorial():void
       {
 
-
 p. Add these 2 lines of code:
 
 bc. super(320,240,MenuState,2);
@@ -133,11 +134,11 @@ p. As you type this, FlashDevelop should pop up a tooltip to help you see what e
 
 p. You can also look up the FlxGame Class in the Flixel documentation, and see something like this:
 
-bc.function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint)
+bq. function FlxGame (GameSizeX : uint, GameSizeY : uint, InitialState : Class, Zoom : uint)
 
-p. So, the first parameter we send over is "GameSizeX", or the width of the game in pixels. We defined it as 320. Next is "GameSizeY", or the height of the game in pixels, which we set to 240.
+p. So, the first parameter we send over is "GameSizeX", or the width of the game in pixels. We defined it as 320. Next is "GameSizeY", or the height of the game in pixels, which we set to 240.  If you'll notice, these numbers are half the numbers used in the settings for the window.  This is the game's true resolution.
 
-p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big.
+p. "InitialState" is going to be the State class we want to start our game with - in our case it will be "MenuState" - we'll need to create this later. "Zoom" we've set to 2, which is going to make everything we put in our game twice as big.  Now our true resolution will fill the size of the window we had created at the beginning.  Keep this in mind when making your own games.  Your true resolution and your zoom will determine the size of the window you need to create.
 
 p. Next, we call the setLogoFX function in FlxGame. This controls the appearance of the Flixel Logo that appears when the game first starts. We're setting the color to white.
 
@@ -145,7 +146,7 @@ bc. super.setLogoFX(0xFFFFFFFF);
 
 p. Colors in Flixel are usually expressed in this way: "0xAARRGGBB" where "AA" is the "alpha transparency", "RR" is red, "GG" is green, and "BB" is blue.  When the game starts, we want to see the Flixel logo as white on black. 
 
-p. _(Note: For a more in depth explanation of colors in Actionscript, visit "this article":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ )_
+bq. **Note** _For a more in depth explanation of colors in Actionscript, visit "this article":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/_
 
 p. 13, On the next line, we'll add the "help" command to tell our players what buttons do what:
 
@@ -207,24 +208,24 @@ p. As of right now, your complete Tutorial.as file should look like this:
     }
 }</pre>
 
-h2(#menustate). *III: Creating the Menu*
+h2(#menucreate). *III: Creating the Menu*
 
 p. Now that we have your project starting properly, it's time to move on to making your first State - specifically a FlxState for your main Menu.
 
 p. Before we jump into creating a state we should first explain what a state is used for.  States are Classes that are used primarily as central control points for the different portions of your game.  They handle the creation of new drawing surfaces, adding in game objects, changing scores, displaying menus, etc.
 
-p. In this tutorial we are going to create two basic states.  The MenuState, and the PlayState.  The MenuState we will use to create a simple menu for the game, and the PlayState will house all of the logic for object creation, score keeping, and collision checking.
+p. In this tutorial we are going to create two basic states.  The MenuState, and the PlayState.  The MenuState will be used to create a simple menu for the game, and the PlayState will house all of the logic for object creation, score keeping, and collision checking.
 
 |/2^. !http://timsworld.nfshost.com/images/tut_pics/lightbulb.png! | **Programming Tip:** |
 | _You can kind of think of States as separate race-tracks that are adjacent to each other. When the player starts the game, they will start on the MenuState track, and they will drive around and around in circles on that track. When we switch to the PlayState, they will teleport over to the PlayState track, which is larger and has more checkpoints and obstacles than the MenuState. When the player dies or quits the game, they get teleported back to the MenuState track, until they want to start playing again.  You can have a large number of different states for your game, if you want - you can have a menu state, a load screen state, the game state, an inventory state, etc._ |
 
 p. _If any of this confuses you, you will feel better once we dig in and start going over the states.  If at the end you are still confused, consume the pill that comes with this tutorial, and everything will feel much better._
 
-h3. The Menu State
+h3(#menustate). The Menu State
 
 p. 1. Since you already created a new class named MenuState earlier, FlashDevelop has created the basic framework for you. Open up this file now, and you'll see the following:
 
-<pre> package com.Tutorial
+<pre>package com.Tutorial
 {   
     public class MenuState
     {
@@ -261,7 +262,7 @@ bc. override public function MenuState():void
 
 p. 5. Next, we're going to display the name of our game on the Menu, with something that tells the player how to start the game. When you have a better grasp of using Sprites, sounds, and special effects, you can put a logo or something else on the menu screen. For now, we'll just use the FlxText Class. Within the MenuState Constructor, add this code:
 
-bc. var txt:FlxText
+bc. 	var txt:FlxText
 	txt = new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, "Flixel Tutorial Game")
 	txt.setFormat(null,16,0xFFFFFFFF,"center")
 	this.add(txt);
@@ -272,27 +273,29 @@ p. First, we declare a variable to store our FlxText initialization.  This is ne
 
 p. By looking up the FlxText Class and it's constructor in the "Documentation":http://www.ivansafrin.com/nanodoc/flixel/, we can see what parameters it's expecting:
 
-bc. function FlxText (X : Number, Y : Number, Width : uint, Text : String)
+bq. public function **FlxText**  (**X**  : Number, **Y**  : Number, **Width**  : uint, **Text**  : String)
 
-p. We're passing: 0,(FlxG.width/2) - 80, FlxG.width, "Flixel Tutorial Game", which should place our text, "Flixel Tutorial Game", near the center of the screen. Next, we call FlxText's setFormat function to set the height, color and alignment of the text:
+p. We're passing: +0+ ,+(FlxG.width/2) - 80+ , +FlxG.width+ , and +"Flixel Tutorial Game"+ , which should place our text, "Flixel Tutorial Game", near the center of the screen. 
 
-bc. txt.setFormat(null, 8, 0xFFFFFFFF, "center");
+p.  Next, we'll look at what setFormat is doing.  FlxText's setFormat function asks for its own parameters in order to set the style:
 
-p. Last, "this.add()" is essentially saying "take something and attach it to 'this'". "This" is sort of a shortcut to refer to the current object in AS3. In our case, "This" refers to the instance of MenuState that is currently open and running through this Constructor.
+bq. public function **setFormat**  (**Font**  : String , **Size**  : Number , **Color**  : uint , **Alignment** : String)
 
+p.  This time we are passing: +null+ , +16+ , +0xFFFFFFFF+ , and +"center"+ . We want to use the default font used within flixel, so we send a "null" value which is essentially saying "don't change the value".  The text should appear as 16 pixel white text centered.  Note that it is 16 "pixels" tall, don't confuse this with font point size when using your own fonts.
 
+p. Lastly, "this.add(txt)" is essentially saying "take something and attach it to 'this' ". "This" is sort of a shortcut to refer to the current object in AS3. In our case, "This" refers to the instance of MenuState that is currently open and running through this Constructor, and we are telling it to take the current state of our FlxText object "txt" and display it in the position we've specified.
 
 p. 6. Lets also tell the player how to start the game. In a new line right under our other text, add:
 
-bc. txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
+bc. 	txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
 	txt.setFormat(null, 8, 0xFFFFFFFF, "center");
 	this.add(txt);
 
-p. This should add the text "PRESS X TO START" near the bottom of the screen in white, and in a smaller point size. That's all we want to do in MenuState's Constructor.
+p. This should add the text "PRESS X TO START" near the bottom of the screen in white, and in a smaller pixel size. That's all we want to do in MenuState's Constructor.
 
 p. 7. We now need to tell the game what to do each time it 'updates'. Most programs have some sort of system loop that is always running while the program is running - usually a large number of iterations per second. This loop, in its simplest form, goes something like this:
 
-bc. Start:
+bq. Start:
 wait for something to happen
 Go back to start
 
@@ -347,21 +350,21 @@ p. If you try out your game now, you'll be able to see the menu come up, and fla
 
 p. So your MenuState.as file should look like this:
 
-<pre> package com.Tutorial
+<pre>package com.Tutorial
 {
     import org.flixel.*;
     public class MenuState extends FlxState
     {
         override public function MenuState():void
-        {
-			var txt:FlxText
-			txt = new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, "Flixel Tutorial Game")
-			txt.setFormat(null,16,0xFFFFFFFF,"center")
-			this.add(txt);
+	{
+		var txt:FlxText
+		txt = new FlxText(0, (FlxG.width / 2) - 80, FlxG.width, "Flixel Tutorial Game")
+		txt.setFormat(null,16,0xFFFFFFFF,"center")
+		this.add(txt);
 			
-			txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
-			txt.setFormat(null, 8, 0xFFFFFFFF, "center");
-			this.add(txt);
+		txt = new FlxText(0, FlxG.height  -24, FlxG.width, "PRESS X TO START")
+		txt.setFormat(null, 8, 0xFFFFFFFF, "center");
+		this.add(txt);
         }
         override public function update():void
         {
