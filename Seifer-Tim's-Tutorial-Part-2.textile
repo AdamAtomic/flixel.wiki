@@ -421,7 +421,7 @@ p. 4.  Next, we need to _Embed_ the assets we want to use in the _state_. In our
 bc. [Embed(source = '../../org/flixel/data/Tiles.png')] private var ImgTiles:Class;
 [Embed(source = '../../org/flixel/data/map.txt', mimeType = "application/octet-stream")] private var DataMap:Class;
 
-p. You can this as an example map.txt:
+p. You can use this as an example map.txt:
 
 bc. 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
