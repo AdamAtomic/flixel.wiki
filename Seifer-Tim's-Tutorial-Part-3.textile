@@ -167,10 +167,10 @@ bc. private var _scoreDisplay:FlxText;
 
 p. 3.  Within the **constructor** somewhere, we want to define the **scoreDisplay object** and set it to __never scroll__ . 
 
-bc.            _scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, FlxG.score.toString());
-	    _scoreDisplay.setFormat(null, 16, 0xffffffff, "right");
-            _scoreDisplay.scrollFactor = new Point(0, 0);
-            lyrHUD.add(_scoreDisplay);
+bc. _scoreDisplay = new FlxText(FlxG.width - 50, 2, 48, FlxG.score.toString());
+_scoreDisplay.setFormat(null, 16, 0xffffffff, "right");
+_scoreDisplay.scrollFactor.x = _scoreDisplay.scrollFactor.y = 0;
+lyrHUD.add(_scoreDisplay);
 
 p. 4.  Now, within our **update function** , we want to change the _score_ text, but ONLY if its been changed. So, at the very top of the **update function** (before **super()** ) add this:
 
@@ -178,7 +178,7 @@ bc. var _old_score:uint = FlxG.score;
 
 p. 5. Next, near the end of the **update function** (after ALL of the _collision_ checks) add this:
 
-bc.         if(_player.dead) FlxG.score = 0;
+bc.       if(_player.dead) FlxG.score = 0;
             if(_old_score != FlxG.score)
             {
                 _scoreDisplay.text = FlxG.score.toString();
@@ -224,7 +224,7 @@ p. 4.  Next, go into the **constructor** and somewhere after we _initialize_ the
 
 bc. _hearts = new Array();
             var tmpH:FlxSprite;
-            for (var hCount:Number = 0; hCount < _p._max_health; hCount++)
+            for (var hCount:Number = 0; hCount < _player._max_health; hCount++)
             {
                 tmpH = new FlxSprite(2 +(hCount * 10), 2)
 		tmpH.loadGraphic(ImgHearts, true, false, 8, 8);
@@ -242,11 +242,11 @@ bc. var _old_health:uint = _p.health;
 
 p. 6. After **super()** and after all the _collision_ checks, we want to see if the player's _health_ changed - and if it did, we're going to _redraw_ our _hearts_ to show all the ones that are '_empty_ ': 
 
-bc.             if(_p.health != _old_health)
+bc.             if(_player.health != _old_health)
             {
-                for(var i:Number = 0; i < _p._max_health; i++)
+                for(var i:Number = 0; i < _player._max_health; i++)
                 {
-                    if (i >= _p.health)
+                    if (i >= _player.health)
                     {
                         _hearts[i].play("off");
                     }
@@ -357,7 +357,7 @@ bc.         private var _spawners:Array;
 p. 2.  The last thing to modify in the **PlayState class** is adding a _Spawner_ to a _layer_ .  We need to pass in the **Array** that contains the _Enemies_ , the _variable_ representing the _Player_ , and finally the **Array** that holds the _EnemyStars_ .  To do this we have to add the following the very end of the **PlayState constructor** .
 
 bc.            _spawners = new Array;
-            _spawners.push(lyrStage.add(new Spawner(432, 320, _e,_p,_eStars)));   
+            _spawners.push(lyrStage.add(new Spawner(432, 320, _e,_player,_eStars)));   
 
 p. Run it, and enjoy the many new enemies!
 
