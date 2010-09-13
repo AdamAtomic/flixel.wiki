@@ -13,7 +13,7 @@ This template'll set you on your path to working with the latest version (as of 
 
 If you're just getting started out, you'll want to download the latest version of the FLEX SDK, this is what compiles and blends you're Flixel game together. 
 
-"FLEX SDK DOWNLOAD":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
+"Download":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk
 
 ////////////////////////
 *TWEAKING THE TEMPLATE*
