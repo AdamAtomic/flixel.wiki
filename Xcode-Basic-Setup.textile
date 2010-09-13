@@ -41,7 +41,7 @@ It's finally time to build!
 * click "Build -> Build" or just press cmd-b
 If there are no errors, you should now have a swf file in your projects folder.
 
-*Optional* -- If you would like to be able to launch your generated SWF with XCode's built-in "Run" feature, follow these steps in your project:
+*Optional* -- If you would like to be able to launch your game's swf with XCode's built-in Run feature, follow these steps in your project:
 
 * Right click on "Executables", select "Add" and select "New Custom Executable".
 * In the following window, for Executable Name, rename "Executable" to "open".  Set the Executable Path to "/usr/bin/open"
