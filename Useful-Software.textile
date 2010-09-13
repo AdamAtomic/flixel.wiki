@@ -1,4 +1,3 @@
-h1(#software). *USEFUL SOFTWARE*
 
 A list of useful programs and utilities that might help your game development.
 
