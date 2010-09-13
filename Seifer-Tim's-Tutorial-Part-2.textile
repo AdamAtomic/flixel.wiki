@@ -480,8 +480,8 @@ bc. lyrSprites.add(_player);
 p. 11. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
 
 bc.            _map = new FlxTilemap;
+            _map.drawIndex = 1; // drawIndex need to be set before loadMap()
 	    _map.loadMap(new DataMap, ImgTiles, 16)
-            _map.drawIndex = 1;
             _map.collideIndex = 1;
             lyrStage.add(_map);
 
