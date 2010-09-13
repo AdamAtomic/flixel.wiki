@@ -1,5 +1,11 @@
 I'm going to try and document the API changes and bug fixes for each release on this page.  I may miss whole releases occasionally, especially if they just have bug fixes or something, but hopefully most of the major stuff will be accounted for here.  Also, hopefully there won't be too many major changes after v1.4, but if there are, this is where you'll find them (if I remember).
 
+h1. *v1.33* _(in progress)_
+
+<pre>FlxCore has a destroy() function called by FlxLayer
+
+FlxButton overrides this function to fix the event problem it was having</pre>
+
 h1. *v1.32*
 
 <pre>Fade, flash and collision bug fixes</pre>
