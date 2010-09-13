@@ -84,7 +84,7 @@ A very popular pixel editor and great overall tool. Supports *animation, layers,
 Huge set of features: *animation, layers, onion skin, palettes, tilemaps*.
 
 "Tile Studio":http://tilestudio.sourceforge.net/ (_windows -- free_)
-Both a pixel editor and tile editor (*doesn't export to flixel tilemap format*). It seems development has stopped... but the current version is quite complete.
+Both a pixel editor and tilemap editor (*doesn't export to flixel tilemap format*). It seems development has stopped... but the current version is quite complete.
 
 "Pixen":http://opensword.org/pixen/ (_mac -- free_)
 Very complete editor for mac. Supports *animations, layers, onion skin, palettes* and more.
