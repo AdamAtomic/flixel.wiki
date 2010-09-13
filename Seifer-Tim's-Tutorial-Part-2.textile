@@ -456,8 +456,9 @@ bc.             FlxG.follow(_player,2.5);
 
 p. 12. Next, we're going to create our **Tilemap object**, and place it into **lyrStage**:
 
-bc.            _map = new FlxTilemap;
-			_map.loadMap(new DataMap, ImgTiles, 16)
+bc.            	_map = new FlxTilemap;
+		_map.loadMap(new DataMap, ImgTiles, 16);
+		_lyrStage.add(_map);
 
 p. 13. Finally, we attach our **layers** (in order) to the **State**:
 
