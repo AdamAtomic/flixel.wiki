@@ -21,6 +21,7 @@ h1. *Features*
 • Simple buttons
 • Utilities for looping music and playing sound FX
 • Simple special effects like screen flashes and fades
+• Save game data between sessions using a local shared object
 
 
 h1. *Who can use flixel?*
