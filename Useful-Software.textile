@@ -27,6 +27,9 @@ This is a really useful utility that convert Flash IDE animations (in SWF format
 
 h2(#tile). Tilemap Editors
 
+"DAME":http://dambots.com/dame-editor/ (_windows, mac, linux -- free_)
+Created with Flixel in mind, this tilemap editor looks very promising. Supports *lots of stuff*.
+
 "Flan":http://www.tbam.com.ar/utility--flan.php (_windows, mac -- free for non-commercial use_)
 A map editor created specifically for flixel. Supports *flixel map format, layers, sprites, parallax* and more.
 
@@ -60,8 +63,3 @@ Very useful 8 bit sound effect generator. An "online version":http://www.superfl
 
 "Milky Tracker":http://www.milkytracker.net/ (_all platforms -- free_)
 Fast Tracker based, Protracker compatible 8 bit music tracker.
-
-h2(#general). General
-
-"Mac-How.net":http://www.mac-how.net/ (_Mac OS -- free_)
-A compliation of user created how-to's for Mac users.
