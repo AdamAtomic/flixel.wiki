@@ -4,8 +4,7 @@ This template'll set you on your path to working with the latest version (as of 
 "*DOWNLOAD THE FLIXEL TEMPLATE INSTALLER*":http://ha.reesun.me/=/xcode_fixel_template/Flixel_Xcode_Template_Installer.zip?link_t=flixel
 
 !http://ha.reesun.me/=/xcode_AS3/flixelcube_preview.gif!
-*DOWNLOAD SYNTAX HIGHLIGHTING INSTALLER*
-"Download":http://ha.reesun.me/=/xcode_AS3/Xcode_AS3-SH_Installer.zip?link_t=flixel
+"*DOWNLOAD SYNTAX HIGHLIGHTING INSTALLER*":http://ha.reesun.me/=/xcode_AS3/Xcode_AS3-SH_Installer.zip?link_t=flixel
 
 ////////////////////////
 *FLEX SDK DOWNLOAD*
