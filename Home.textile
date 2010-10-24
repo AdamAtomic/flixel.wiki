@@ -110,6 +110,7 @@ _NOTE: Hosted on the forums._
 * "State loading screen":http://flixel.org/forums/index.php?topic=1535
 * "Dialog class":http://flixel.org/forums/index.php?topic=1835
 * "Moving TileBlocks":http://flixel.org/forums/index.php?topic=1836
+* "Loading external images for use with FlxSprites":http://www.iokat.com/posts/3/loading-external-images-for-use-with-flixel-sprites
 
 
 h1(#games). *GAMES ON GITHUB*
