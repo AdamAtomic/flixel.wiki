@@ -76,14 +76,14 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-* "Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/tutorial-multiple-rooms
+* "Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/wiki/Tutorial:-Multiple-Rooms
 
 h1(#tips). *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
-* "MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/mochiservices
-* "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/what-version-am-i-running
+* "MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/wiki/MochiServices-
+* "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/wiki/What-version-am-I-running%3F
 * "Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
 * [[Hover buttons]]
 * [[Make a game with multiple languages]]
