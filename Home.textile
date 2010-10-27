@@ -2,11 +2,10 @@
 
 Welcome to the flixel wiki!  Here you can find tutorials, tips, and even source to full games.  If you have written a tutorial on the forums or your blog, please consider taking the time to add it here!
 
-
 *Resources*
 * "Official Documentation":http://flixel.org/docs/
 Official ASDocs for the flixel framework.
-* "Release Notes":http://wiki.github.com/AdamAtomic/flixel/release-notes 
+* [[Release Notes]]
 Stay up to date with flixel changes.
 * "Bug Tracking":http://github.com/AdamAtomic/flixel/issues
 Experiencing a bug, or want to help wipe them out?
@@ -18,7 +17,7 @@ Still having problems? Ask the experienced users.
 Adobe provides lots of documentation on ActionScript 3, and sometimes your problems might be related to ActionScript itself. Definitely check-out the "Programming ActionScript 3.0" manual.
 * "Flixel badges":http://flixel.org/badges.zip
 Little logos for your website or game title screens or whatever!
-* "Useful Software":http://wiki.github.com/AdamAtomic/flixel/useful-software
+* [[Useful Software]]
 A collection of pixel, tilemap, and audio editing software.
 * "Flash Game Dojo":http://flashgamedojo.com/
 A site community-powered knowledge base for actionscript and game dev in general.
@@ -27,7 +26,7 @@ h1(#introduction). *TOURS & INTRODUCTIONS*
 
 Articles that explore the most basic fundamentals of the creation of Flash games, and flixel games in particular.
 
-* "What is Flixel?":http://wiki.github.com/AdamAtomic/flixel/what-is-flixel
+* [[What is Flixel?]]
 * "Create a Flash platform game with Flixel and Adobe Flex":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx
 * "Getting Started with ActionScript + Flixel":http://evolutionlive.blogspot.com/2009/10/where-to-start-with-as3-flashdevelop.html
 * "ActionScript Fundamentals":http://www.senocular.com/flash/tutorials/as3withmxmlc/ _(you can skip the MXMLC part!)_
@@ -41,7 +40,7 @@ h1(#beginner). *BEGINNER TUTORIALS*
 Very basic tutorials that explore the fundamentals of creating a functional flixel game.
 
 * Hello World ("Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml)
-* "Flixel Cheat Sheet":http://wiki.github.com/AdamAtomic/flixel/Flixel-Cheat-Sheet-1:-The-Basics
+* [[Flixel Cheat Sheet 1: The Basics]]
 * "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 * [[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
 * "Making a platform game with Flex and Flixel":http://www.brighthub.com/hubfolio/matthew-casperson/blog/archive/2009/12/02/creating-a-flash-platform-game-with-flixel-and-flex.aspx _(with moving platforms)_
@@ -63,7 +62,7 @@ h1(#intermediate). *INTERMEDIATE TUTORIALS*
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
 * "Flixel Cheat Sheet 2: Advanced Flixel-Fu":http://wiki.github.com/AdamAtomic/flixel/Flixel-Cheat-Sheet-2:-Advanced-Flixel-Fu
-* "Generating a Basic Template With flx.py":http://github.com/AdamAtomic/flixel/wiki/Generating-a-Basic-Template-With-flx.py
+* [[Generating a Basic Template With flx.py]]
 
 _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
