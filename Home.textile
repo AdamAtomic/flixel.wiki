@@ -33,13 +33,13 @@ Articles that explore the most basic fundamentals of the creation of Flash games
 * "Flixel 2.0 Tutorial":http://www.creativeapplications.net/flash/flixel-2-tutorial-flash-tutorials-games/
 * "How Colors Work in ActionScript":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/
 * "Fall 2009 Workshop - Part 1":http://www.ustream.tv/recorded/2178123 _(basic organization + code tour)_
-* "Flixel Organization Overview":http://wiki.github.com/AdamAtomic/flixel/flixel-organization-overview _(condensed from the workshop)_
+* [[Flixel Organization Overview]] _(condensed from the workshop)_
 
 h1(#beginner). *BEGINNER TUTORIALS*
 
 Very basic tutorials that explore the fundamentals of creating a functional flixel game.
 
-* Hello World ("Flex Builder":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx | "FlashDevelop":http://wiki.github.com/AdamAtomic/flixel/hello-world-flashdevelop | "MXMLC":http://wiki.github.com/AdamAtomic/flixel/hello-world-mxml)
+* Hello, World! : [[Flex Builder 3.0, OSX|Hello, World! (Flex Builder 3.0, OSX)]] | [[Flash Develop|Hello, World! (FlashDevelop)]] | [[Flex SDK/mxmlc|Hello, World! (mxml)]] (command line compiler)
 * [[Flixel Cheat Sheet 1: The Basics]]
 * "Fall 2009 Workshop - Part 2":http://www.ustream.tv/recorded/2178772 _(changing mode, various design topics)_
 * [[Flixel Basic Game Tutorial|Seifer Tim's Tutorial]]
