@@ -61,7 +61,7 @@ h1(#intermediate). *INTERMEDIATE TUTORIALS*
 
 More advanced tutorials involving levels, enemies, and other classic game objects.
 
-* "Flixel Cheat Sheet 2: Advanced Flixel-Fu":http://wiki.github.com/AdamAtomic/flixel/Flixel-Cheat-Sheet-2:-Advanced-Flixel-Fu
+* [[Flixel Cheat Sheet 2: Advanced Flixel Fu]]
 * [[Generating a Basic Template With flx.py]]
 
 _NOTE: Bored?  Port and update a tutorial for the wiki!_
@@ -75,15 +75,15 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-* "Multiple Rooms":http://wiki.github.com/AdamAtomic/flixel/wiki/Tutorial:-Multiple-Rooms
+* [[How to make multiple rooms in one PlayStateTutorial:-Multiple-Rooms]]
 
 h1(#tips). *TIP & TRICKS*
 
 Miscellaneous snippets of code that are designed to solve one problem or another.
 
-* "MochiServices integration example":http://wiki.github.com/AdamAtomic/flixel/wiki/MochiServices-
-* "What version am I running?":http://wiki.github.com/AdamAtomic/flixel/wiki/What-version-am-I-running%3F
-* "Performance Tricks":http://wiki.github.com/AdamAtomic/flixel/performance-tricks
+* [[MochiServices integration example|Mochi Services]]
+* [[What version am I running?]]
+* [[Performance Tricks]]
 * [[Hover buttons]]
 * [[Make a game with multiple languages]]
 * [[Animated cursor]]
