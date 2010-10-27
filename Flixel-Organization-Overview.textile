@@ -1,8 +1,8 @@
-h1. *INTRODUCTION*
+h2. *INTRODUCTION*
 
 The object of this page is to provide a relatively simple tour of the basic organization and objects that make up the flixel API.  First we'll go over basically how a normal flixel game is organized, then we'll check out some of the important flixel classes.
 
-h1. *ORGANIZATION*
+h2. *ORGANIZATION*
 
 The two core classes that are at the heart of all flixel games are FlxG and FlxGame:
 
@@ -38,7 +38,7 @@ Let's talk about *the game loop*.  The game loop is just that, a loop of code th
 
 One last thing before we move on to taking a tour of some other specific helpful classes or objects in the flixel API.  FlxState is not _just_ a container for FlxSprites or other objects; FlxState also can have its constructor and update() functions overridden to execute unique or custom behaviors.  Things you might stuff in there would include things like loading or generating level data, checking lists of objects against each other to see if they collide or overlap, switching between states, and displaying any HUD or menu items that might be necessary.
 
-h1. *IMPLEMENTATION*
+h2. *IMPLEMENTATION*
 
 I am getting pretty tired so I'll work on detailing this section later!  In the meantime here are the slides:
 
