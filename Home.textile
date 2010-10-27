@@ -89,6 +89,7 @@ Miscellaneous snippets of code that are designed to solve one problem or another
 * [[Make a game with multiple languages]]
 * [[Animated cursor]]
 * "Improved, ready-to-use data structures":http://code.google.com/p/polygonal/wiki/DataStructures _(documentation included in download)_
+* [[Porting Guide for v1.5x to v2.0]]
 
 _NOTE: Hosted on the forums._
 * "Multi-rowed spritesheets":http://flixel.org/forums/index.php?topic=182 _(pre version 1.34)_
