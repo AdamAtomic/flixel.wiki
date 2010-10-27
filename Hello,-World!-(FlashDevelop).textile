@@ -1,10 +1,10 @@
-h1. *NOTES & DISCLAIMERS*
+h2. *NOTES & DISCLAIMERS*
 
 So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
 
 _NOTE: This is a FlashDevelop version of "Adam's Hello, World! tutorial":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx._
 
-h1. *INTRO: What are we doing?*
+h2. *INTRO: What are we doing?*
 
 The first, most basic project you can make is, of course, Hello World!  I am going to walk you through all the menus and line changes, but ultimately we are creating these two files:
 
@@ -41,7 +41,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 Both of these files "are available right here on github":http://github.com/AdamAtomic/HelloWorld.   Looks pretty easy, right?  It is!  LET'S DO THIS!!
 
 
-h1. *STEP 1: Creating a New Project*
+h2. *STEP 1: Creating a New Project*
 
 *STEP 1.1:*  Open FlashDevelop, and create a new project by clicking Project->NewProject...:
 
@@ -56,7 +56,7 @@ h1. *STEP 1: Creating a New Project*
 !http://flixel.org/tutorials/flashdevelop_helloworld/03.jpg!
 
 
-h1. *STEP 2: Adding Flixel to your Project*
+h2. *STEP 2: Adding Flixel to your Project*
 
 *STEP 2.1:* High fives, bro!  You just created your first flixel project.  It will run, but nothing will happen.  And it isn't even really a flixel project yet.  We're going to remedy that right now by right-clicking on our new project and selecting Properties from the dropdown:
 
@@ -75,7 +75,7 @@ h1. *STEP 2: Adding Flixel to your Project*
 !http://flixel.org/tutorials/flashdevelop_helloworld/07.jpg!
 
 
-h1. *STEP 3: Basic Game Setup*
+h2. *STEP 3: Basic Game Setup*
 
 *STEP 3.1:* Alright, flixel is part of your project now.  Let's get some text drawing on screen!  FlashDevelop is going to generate a main class file, in this case Main.as, but we're better off with a new file. To add it, right-click on the src folder and choose Add->New Class...:
 
@@ -141,7 +141,7 @@ h1. *STEP 3: Basic Game Setup*
 }</pre>
 
 
-h1. *STEP 4: Finally Printing Some Text*
+h2. *STEP 4: Finally Printing Some Text*
 
 *STEP 4.1:* Almost done!  All we have to do is create a FlxState object.  FlxStates are states of the game; usually divided into things like menus, gameplay, game over screens, etc.  To create a new FlxState, add a new class file just like you did with HelloWorld.as, but this time call it PlayState.
 
@@ -191,7 +191,7 @@ h1. *STEP 4: Finally Printing Some Text*
 !http://flixel.org/tutorials/flashdevelop_helloworld/09.jpg!
 
 
-h1. *APPENDIX A: Preloaders*
+h2. *APPENDIX A: Preloaders*
 
 Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
 
