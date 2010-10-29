@@ -75,7 +75,7 @@ _NOTE: Bored?  Port and update a tutorial for the wiki!_
 
 h1(#advanced). *ADVANCED TUTORIALS*
 
-* [[How to make multiple rooms in one PlayStateTutorial:-Multiple-Rooms]]
+* [[How to make multiple rooms in one PlayState|Tutorial:-Multiple-Rooms]]
 
 h1(#tips). *TIP & TRICKS*
 
