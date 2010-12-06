@@ -27,7 +27,7 @@ This is a really useful utility that convert Flash IDE animations (in SWF format
 
 h2(#tile). Tilemap Editors
 
-"Flevel":http://www.flevelapp.com/ (_browser -- free_)
+"Flevel":http://www.iokat.com/flevel/ (_browser -- free_)
 A simple tilemap editor made in Flixel that runs in your browser. Supports *flixel map format, layers, sprites* and more.
 
 "DAME":http://dambots.com/dame-editor/ (_windows, mac, linux -- free_)
