@@ -31,7 +31,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 
 	public class PlayState extends FlxState
 	{
-		override public function create()
+		override public function create():void
 		{
 			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
