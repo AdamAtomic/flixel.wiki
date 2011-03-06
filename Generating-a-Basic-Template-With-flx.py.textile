@@ -4,9 +4,9 @@ I was getting tired of copy-pasting files when all my flixel games had the same 
 
 h1. *AUTOMATION*
 
-*STEP 1:* Do Steps 1 and 2 *only* from the "Hello World":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx tutorial.  That is, create a new project and add the flixel API to the build path.  *Stop when you get to Step 3.* We're going to automate.
+*STEP 1:* Do Steps 1 and 2 *only* from the "Hello World":https://github.com/AdamAtomic/flixel/wiki/Hello%2C-World!-%28Flex-Builder-3.0%2C-OSX%29 tutorial.  That is, create a new project and add the flixel API to the build path.  *Stop when you get to Step 3.* We're going to automate.
 
-*STEP 2:* Download "flx.py":http://www.flixel.org/flx.py from flixel.org
+*STEP 2:* Download "flx.py":https://github.com/AdamAtomic/flixel/raw/master/flx.py from flixel.org
 
 *STEP 3:* Put it in your workspace folder; that is, the folder that contains all your various flash projects:
 
