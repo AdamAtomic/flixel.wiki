@@ -44,6 +44,6 @@ _EG: ~/Desktop/PROJECT_NAME/PROJECT_NAME.swf_
 
 ////////////////////////
 
-_If you're stuck, shout out on the forum for a hand. If you think the code in the installers could be updated, give me a shout through "my site":http://ha.reesun.me/ and I'll get to it._
+_If you're stuck, shout out on the forum for a hand._
 
 "~Hareesun":http://ha.reesun.me/
