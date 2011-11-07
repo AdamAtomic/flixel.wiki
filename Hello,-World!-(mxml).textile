@@ -105,7 +105,7 @@ p. *STEP 3.3:* Next, we need access to flixel. Add the following line just after
 
 <pre>package {
 	import org.flixel.*; //Allows you to refer to flixel objects in your code
-	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+	[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file
 
 	public class HelloWorld extends FlxGame
 	{
@@ -203,6 +203,6 @@ Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it
 
 HelloWorld must be spelled and capitalized exactly the way your main class is spelled and capitalized.  If your main class is HelloGlobe, then className should be set to "HelloGlobe".  Finally, underneath the size macro in your main class (see Step 3.3), add this line of code:
 
-<pre>[Frame(factoryClass="Preloader")] //Tells flixel to use the default preloader</pre>
+<pre>[Frame(factoryClass="Preloader")]; //Tells flixel to use the default preloader</pre>
 
 Now your project will automatically display the default flixel preloader each time it loads, although it will be awfully hard to see it since there isn't much to load in a Hello World app!
