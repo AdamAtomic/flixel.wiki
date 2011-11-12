@@ -49,13 +49,13 @@ h2. *STEP 0: Installing mxmlc*
 
  *STEP 0.1: Download Flex, you can get if from "here":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk.
  *STEP 0.2: Open the terminal. You want to edit a file calle ".bash_profile"
-```as
+```bash
  pico .bash_profile
 ```
 I use pico, but you can use another editor if you like.
 
  *STEP 0.3*: Write this in the file:
-```as
+```bash
  PATH=$PATH:/usr/local/bin:/path/to/flex/bin
 ```
 where /path/to/flex is the path to where you put the flex folder
