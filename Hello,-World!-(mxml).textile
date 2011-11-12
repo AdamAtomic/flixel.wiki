@@ -12,7 +12,7 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 
 <pre>package {
 	import org.flixel.*; //Allows you to refer to flixel objects in your code
-	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+	[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file
 
 	public class HelloWorld extends FlxGame
 	{
@@ -91,7 +91,7 @@ p. *STEP 3.3:* Next, we need access to flixel. Add the following line just after
 
 *STEP 3.4:* Then, right below that line, we should decide how big to make our project using this weird macro thing:
 
-<pre>[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file</pre>
+<pre>[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file</pre>
 
 *STEP 3.5:* Then we are going to alter the class declaration to extend FlxGame instead of Sprite:
 
