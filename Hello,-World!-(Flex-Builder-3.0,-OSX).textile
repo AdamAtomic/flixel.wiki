@@ -10,9 +10,10 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 
 *HelloWorld.as*
 
-<pre>package {
+```as
+package {
 	import org.flixel.*; //Allows you to refer to flixel objects in your code
-	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+	[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file
 
 	public class HelloWorld extends FlxGame
 	{
@@ -21,11 +22,13 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 			super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
 		}
 	}
-}</pre>
+}
+```
 
 *PlayState.as*
 
-<pre>package
+```as
+package
 {
 	import org.flixel.*;
 
@@ -36,7 +39,8 @@ The first, most basic project you can make is, of course, Hello World!  I am goi
 			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
-}</pre>
+}
+```
 
 Both of these files "are available right here on github":http://github.com/AdamAtomic/HelloWorld.   Looks pretty easy, right?  It is!  LET'S DO THIS!!
 
@@ -91,7 +95,8 @@ h2. *STEP 3: Basic Game Setup*
 
 *STEP 3.1:* Alright, flixel is part of your project now.  Let's get some text drawing on screen!  Eclipse is going to generate a main class file, in this case HelloWorld.as, that is going to look something like this:
 
-<pre>package {
+```as
+package {
 	import flash.display.Sprite;
 
 	public class HelloWorld extends Sprite
@@ -100,29 +105,39 @@ h2. *STEP 3: Basic Game Setup*
 		{
 		}
 	}
-}</pre>
+}
+```
 
 *STEP 3.2:* First, we need access to flixel, so we are going to replace that line about importing the flash sprite class with this line:
 
-<pre>import org.flixel.*; //Allows you to refer to flixel objects in your code</pre>
+```as
+import org.flixel.*; //Allows you to refer to flixel objects in your code
+```
 
 *STEP 3.3:* Then, right below that line, we should decide how big to make our project using this weird macro thing:
 
-<pre>[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file</pre>
+```as
+[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file
+```
 
 *STEP 3.4:* Then we are going to alter the class declaration to extend FlxGame instead of Sprite:
 
-<pre>public class HelloWorld extends FlxGame</pre>
+```as
+public class HelloWorld extends FlxGame
+```
 
 *STEP 3.5:* Finally, we need add this line of code to the constructor of our main class:
 
-<pre>super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState</pre>
+```as
+super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
+```
 
 *STEP 3.6:* The resulting file should look exactly like this:
 
-<pre>package {
+```as
+package {
 	import org.flixel.*; //Allows you to refer to flixel objects in your code
-	[SWF(width="640", height="480", backgroundColor="#000000")] //Set the size and color of the Flash file
+	[SWF(width="640", height="480", backgroundColor="#000000")]; //Set the size and color of the Flash file
 
 	public class HelloWorld extends FlxGame
 	{
@@ -131,7 +146,8 @@ h2. *STEP 3: Basic Game Setup*
 			super(320,240,PlayState,2); //Create a new FlxGame object at 320x240 with 2x pixels, then load PlayState
 		}
 	}
-}</pre>
+}
+```
 
 
 h2. *STEP 4: Finally Printing Some Text*
@@ -150,7 +166,8 @@ h2. *STEP 4: Finally Printing Some Text*
 
 *STEP 4.4:* Your new file should look something like this:
 
-<pre>package
+```as
+package
 {
 	import org.flixel.FlxState;
 
@@ -161,15 +178,19 @@ h2. *STEP 4: Finally Printing Some Text*
 			super();
 		}
 	}
-}</pre>
+}
+```
 
 *STEP 4.5:* We're not changing or adding much here.  First, it saves annoyance if you change the import to just pull in all of flixel like in Step 3.1.  Then, we're going to replace that "public function" block with our own, called create, with one line of code in it:
 
-<pre>add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)</pre>
+```as
+add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
+```
 
 *STEP 4.6:* The resulting file should look like this:
 
-<pre>package
+```as
+package
 {
 	import org.flixel.*;
 
@@ -180,7 +201,8 @@ h2. *STEP 4: Finally Printing Some Text*
 			add(new FlxText(0,0,100,"Hello, World!")); //adds a 100px wide text field at position 0,0 (upper left)
 		}
 	}
-}</pre>
+}
+```
 
 *STEP 4.7:* That's it!  Hit the run button to build your file and read those sweet, chunky words:
 
@@ -191,13 +213,17 @@ h2. *APPENDIX A: The Flixel Logo*
 
 Don't want to show the flixel logo? No problem.  Just add this line after the FlxGame constructor:
 
-<pre>super(320,240,PlayState,2);
-showLogo = false;</pre>
+```as
+super(320,240,PlayState,2);
+showLogo = false;
+```
 
 Want to change the colors?  Try this:
 
-<pre>super(320,240,PlayState,2);
-setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound effect you include in your game</pre>
+```as
+super(320,240,PlayState,2);
+setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound effect you include in your game
+```
 
 That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
 
@@ -206,7 +232,8 @@ h2. *APPENDIX B: Preloaders*
 
 Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file (like in Step 4.1) and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
 
-<pre>package
+```as
+package
 {
 
         import org.flixel.FlxPreloader
@@ -219,11 +246,14 @@ Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it
 			super();
 		}
 	}
-}</pre>
+}
+```
 
 HelloWorld must be spelled and capitalized exactly the way your main class is spelled and capitalized.  If your main class is HelloGlobe, then className should be set to "HelloGlobe".  Finally, underneath the size macro in your main class (see Step 3.3), add this line of code:
 
-<pre>[Frame(factoryClass="Preloader")] //Tells flixel to use the default preloader</pre>
+```as
+[Frame(factoryClass="Preloader")]; //Tells flixel to use the default preloader
+```
 
 Now your project will automatically display the default flixel preloader each time it loads, although it will be awfully hard to see it since there isn't much to load in a Hello World app!
 
@@ -232,4 +262,6 @@ h2. *APPENDIX C: That Annoying Default.css Warning*
 
 This is Flex Builder-specific, as far as I know.  But if you use the flixel preloader, Flex Builder will get cranky that you haven't specified a default CSS file for some reason.  This is really easy to get rid of if you find it as annoying as I do!  First, in your source folder, create a new file called Default.css.  It can be totally empty.  Then, open up the .actionScriptProperties file in Eclipse and find the additionalCompilerArguments="" clause on the third line, and add this inside the quotes:
 
-<pre>-defaults-css-url Default.css</pre>
+```
+-defaults-css-url Default.css
+```
