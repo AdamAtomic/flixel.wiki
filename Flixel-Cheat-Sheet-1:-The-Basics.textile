@@ -19,7 +19,7 @@ h1. *How do I change the background color?*
 
 At any point in your code, even during the "FlxGame constructor":http://flixel.org/docs/org/flixel/FlxGame.html#FlxGame() , you can set "FlxState.bgColor":http://flixel.org/docs/org/flixel/FlxState.html#bgColor to anything you want.  The color format is 0xAARRGGBB; "click here if you need more explanation":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ of the Flash color format.
 
-<pre>FlxState.bgColor = 0xff783629;</pre>
+<pre>FlxG.bgColor = 0xff783629;</pre>
 
 h1. *How do I play music?*
 
