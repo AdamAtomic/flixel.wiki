@@ -1,7 +1,6 @@
 This is a class that extends FlxButton. You can call it whenever a button is Hovered.
 
-<pre>
-<code>
+```as
 package co.cc.aberustudios.FlxExtends
 {
 	import org.flixel.FlxButton;
@@ -45,7 +44,6 @@ package co.cc.aberustudios.FlxExtends
 		}
 	}
 }
-</code>
-</pre>
+```
 
 p>. Contributed by Rolpege
