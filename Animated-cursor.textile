@@ -1,6 +1,7 @@
 Do you want to create an animated cursor?
 
-<pre>package co.cc.aberustudios.FlxUtils
+```as
+package co.cc.aberustudios.FlxUtils
 {
 	import orgs.flixel.*;
 
@@ -25,14 +26,19 @@ Do you want to create an animated cursor?
 			y = FlxG.mouse.y;
 		}
 	}
-}</pre>
+}
+```
 
 With this class you can! Customize the add animation, change embed and you're ready! (the class goes inside a FlxUtils folder that's inside an aberustudios folder that's inside a cc folder that's inside a co folder that's inside the src folder) You can also set up an offset. To use the cursor, simply paste this in the state do you want to use it:
 
-<pre>FlxG.showCursor();</pre>
+```as
+FlxG.showCursor();
+```
 This hides the cursor.
 
-<pre>add(new AnimatedCursor());</pre>
+```as
+add(new AnimatedCursor());
+```
 This adds a new instance of our AnimatedCursor class.
 
 And now you're done!
