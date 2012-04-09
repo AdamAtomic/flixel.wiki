@@ -13,7 +13,7 @@ Huge set of features: *animation, layers, onion skin, palettes, tilemaps*.
 "Tile Studio":http://tilestudio.sourceforge.net/ (_windows -- free_)
 Both a pixel editor and tilemap editor (*doesn't export to flixel tilemap format*). It seems development has stopped... but the current version is quite complete.
 
-"Pixen":http://opensword.org/pixen/ (_mac -- free_)
+"Pixen":http://pixenapp.com/ (_mac -- free_)
 Very complete editor for mac. Supports *animations, layers, onion skin, palettes* and more.
 
 "Allegro Sprite Editor":http://www.aseprite.org/ (_windows, mac and compilable on anything else -- free_)
