@@ -1,10 +1,10 @@
-h2. *NOTES & DISCLAIMERS*
+## *NOTES & DISCLAIMERS*
 
 So this has been a long time coming, but I am working on providing and maintaining some simple projects that people can use as starters or templates for experimenting with flixel.  'mode', the de facto flixel game, is sort of absurdly complicated and was/is really more of a code testbed than a good example or introduction to flixel.  This should be remedied in the very near future with some nice new github projects that you can use as basic development templates.
 
 _NOTE: This is the mxmlc version of "Adam's Hello, World! tutorial":http://wiki.github.com/AdamAtomic/flixel/tutorial-hello-world-flex-builder-30-osx._
 
-h2. *INTRO: What are we doing?*
+## *INTRO: What are we doing?*
 
 The first, most basic project you can make is, of course, Hello World!  I am going to walk you through all the menus and line changes, but ultimately we are creating these two files:
 
@@ -45,10 +45,11 @@ package
 Both of these files "are available right here on github":http://github.com/AdamAtomic/HelloWorld.   Looks pretty easy, right?  It is!  LET'S DO THIS!!
 
 
-h2. *STEP 0: Installing mxmlc*
+## *STEP 0: Installing mxmlc*
 
- *STEP 0.1: Download Flex, you can get if from "here":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk.
- *STEP 0.2: Open the terminal. You want to edit a file calle ".bash_profile"
+ *STEP 0.1*: Download Flex, you can get if from "here":http://www.adobe.com/cfusion/entitlement/index.cfm?e=flex3sdk.
+
+ *STEP 0.2*: Open the terminal. You want to edit a file calle ".bash_profile"
 ```bash
  pico .bash_profile
 ```
@@ -64,11 +65,11 @@ where /path/to/flex is the path to where you put the flex folder
 
  *STEP 0.5*: Restart your terminal. 
 
-h2. *STEP 1: Creating a New Project*
+## *STEP 1: Creating a New Project*
 
  Create a folder a give it whatever name you want. I suggest you give it the name of your game.
 
-h2. *STEP 2: Adding Flixel to your Project*
+## *STEP 2: Adding Flixel to your Project*
 
 Ok, so you have a folder. Yay!
 Now you might want to have flixel in it.
@@ -76,7 +77,7 @@ copy the "org" folder and paste it inside your project's foler.
 
 Yay! now you have flixel in your project.
 
-h2. *STEP 3: Basic Game Setup*
+## *STEP 3: Basic Game Setup*
 
 Alright, flixel is part of your project now.  Let's get some text drawing on screen!  
 
@@ -84,7 +85,8 @@ Alright, flixel is part of your project now.  Let's get some text drawing on scr
 
 *STEP 3.2:* First, we need to write a couple of default lines which will be part of all our actionscript files:
 
-bc.. package {
+```as
+package {
         public class HelloWorld
         {
                 public function HelloWorld()
@@ -92,8 +94,9 @@ bc.. package {
                 }
         }
 }
+```
 
-p. *STEP 3.3:* Next, we need access to flixel. Add the following line just after @package {@:
+*STEP 3.3:* Next, we need access to flixel. Add the following line just after @package {@:
 
 ```as
 import org.flixel.*; //Allows you to refer to flixel objects in your code
@@ -135,7 +138,7 @@ package {
 ```
 
 
-h2. *STEP 4: Finally Printing Some Text*
+## *STEP 4: Finally Printing Some Text*
 
 *STEP 4.1:* Almost done!  All we have to do is create a FlxState object.  FlxStates are states of the game; usually divided into things like menus, gameplay, game over screens, etc.  To create a new FlxState, simply create  a new file and call it PlayState.as
 
@@ -181,7 +184,7 @@ package
 }
 ```
 
-h2. *STEP 5:* Building And Running:
+## *STEP 5:* Building And Running:
 
 Almost done!
 
@@ -197,7 +200,7 @@ mxmlc HelloWorld.as
 This should create a "HelloWorld.swf" file. That's it, youre done!
 
 
-h2. *APPENDIX A: The Flixel Logo*
+## *APPENDIX A: The Flixel Logo*
 
 Don't want to show the flixel logo? No problem.  Just add this line after the FlxGame constructor:
 
@@ -216,7 +219,7 @@ setLogoFX(0xffff0000,MyLogoSound); //MyLogoSound refers to an embedded sound eff
 That will make the 'f' logo turn red, and play your own custom sound effect.  If that color format looks weird, don't freak!  It's actually pretty simple.  It's hex, like web colors, but it's in a funny order.  It's not Red, Green, Blue, then Alpha (RGBA), it's Alpha then Red, Green, Blue, which takes the hex format of 0xAARRGGBB.  You can find "a more in-depth explanation here":http://myflex.wordpress.com/2007/09/07/about-hex-color-codes-in-flex-as3/ .
 
 
-h2. *APPENDIX B: Preloaders*
+## *APPENDIX B: Preloaders*
 
 Preloaders in AS3 are a little bit messed up, so flixel takes care of MOST of it for you.  However, you need to make a new file (like in Step 4.1) and add some code to it to help flixel finish the job.  The class we need to create should be called, for the sake of simplicity, *Preloader.as*, and reside in your normal source folder.  Paste or edit the file to look like this:
 
