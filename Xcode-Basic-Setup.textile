@@ -27,7 +27,7 @@ If you have it in a different place change it to your location.
 *5 - Create your project*
 Now that we have the template setup, it's time to create a project.
 
-* click "File -> New Project" or cmd-shit-n
+* click "File -> New Project" or cmd-shift-n
 * give a name to your project and put it where you want
 
 *6 - Adapt the code to your project's name*
