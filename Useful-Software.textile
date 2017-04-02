@@ -25,6 +25,9 @@ This isn't really oriented on pixel editing, but works fine for it. Supports *ve
 "SWF2SpriteSheet":http://flixel.org/forums/index.php?topic=1467 (_windows, mac, and linux --US $10.00_) (_TRIALS AVAILABLE_) 
 This is a really useful utility that convert Flash IDE animations (in SWF format) to a PNG sprite sheet.
 
+"Slate":https://github.com/mitchcurtis/slate (_windows, mac and linux -- free_)
+A simple bitmap editor for 2D tilesets, whose goal is to simplify the creation of seamless tilesets.
+
 h2(#tile). Tilemap Editors
 
 "Flevel":http://www.iokat.com/flevel/ (_browser -- free_)
